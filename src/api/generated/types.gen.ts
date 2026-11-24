@@ -1616,6 +1616,113 @@ export type NewMember = {
 };
 
 /**
+ * OutboxCount
+ */
+export type OutboxCount = {
+    /**
+     * Target
+     */
+    target: 'okta' | 'salesforce';
+    /**
+     * Status
+     */
+    status: 'pending' | 'in_progress' | 'done' | 'failed';
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * OutboxOut
+ */
+export type OutboxOut = {
+    /**
+     * Id
+     */
+    id: number;
+    person: OutboxPerson;
+    /**
+     * Target
+     */
+    target: 'okta' | 'salesforce';
+    /**
+     * Action
+     */
+    action: 'update' | 'deactivate' | 'profile_changed';
+    /**
+     * Status
+     */
+    status: 'pending' | 'in_progress' | 'done' | 'failed';
+    /**
+     * Attempts
+     */
+    attempts: number;
+    /**
+     * Last Error
+     *
+     * Short reason from the last failed attempt; never a secret
+     */
+    last_error: string | null;
+    /**
+     * Next Attempt At
+     *
+     * Pending: when it will be tried again. In progress: the deadline
+     */
+    next_attempt_at: string | null;
+    /**
+     * Done At
+     */
+    done_at: string | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     *
+     * When it last changed, which for a failed row is its last attempt
+     */
+    updated_at: string;
+};
+
+/**
+ * OutboxPerson
+ */
+export type OutboxPerson = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Bpguid
+     */
+    bpguid: string;
+    /**
+     * Name
+     *
+     * First and last name, or the username if there is none
+     */
+    name: string;
+};
+
+/**
+ * OutboxSummary
+ */
+export type OutboxSummary = {
+    /**
+     * Failed
+     *
+     * All failed rows, for the badge
+     */
+    failed: number;
+    /**
+     * Counts
+     */
+    counts: Array<OutboxCount>;
+};
+
+/**
  * OwnedDepartment
  */
 export type OwnedDepartment = {
@@ -1723,6 +1830,20 @@ export type PageGrantOut = {
      * Items
      */
     items: Array<GrantOut>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
+ * Page[OutboxOut]
+ */
+export type PageOutboxOut = {
+    /**
+     * Items
+     */
+    items: Array<OutboxOut>;
     /**
      * Total
      */
@@ -2313,6 +2434,32 @@ export type ReportOut = {
      * Messages
      */
     messages: Array<string>;
+};
+
+/**
+ * ResendFilter
+ */
+export type ResendFilter = {
+    /**
+     * Target
+     *
+     * Required, so one click can't resend everything
+     */
+    target: 'okta' | 'salesforce';
+    /**
+     * Action
+     */
+    action?: 'update' | 'deactivate' | 'profile_changed' | null;
+};
+
+/**
+ * Resent
+ */
+export type Resent = {
+    /**
+     * Resent
+     */
+    resent: number;
 };
 
 /**
@@ -6680,3 +6827,202 @@ export type PreviewServiceLookupResponses = {
 };
 
 export type PreviewServiceLookupResponse = PreviewServiceLookupResponses[keyof PreviewServiceLookupResponses];
+
+export type ListOutboxData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Status
+         *
+         * Default: the failed ones. `all` for every status
+         */
+        status?: 'pending' | 'in_progress' | 'done' | 'failed' | 'all';
+        /**
+         * Target
+         */
+        target?: 'okta' | 'salesforce' | null;
+        /**
+         * Action
+         */
+        action?: 'update' | 'deactivate' | 'profile_changed' | null;
+        /**
+         * User Id
+         */
+        user_id?: number | null;
+        /**
+         * Page
+         *
+         * 1-based page number
+         */
+        page?: number;
+        /**
+         * Per Page
+         *
+         * Items per page (max 100)
+         */
+        per_page?: number;
+        /**
+         * Sort
+         *
+         * Comma-separated fields; a leading minus sorts descending
+         */
+        sort?: string | null;
+        /**
+         * Q
+         *
+         * Free-text search
+         */
+        q?: string | null;
+    };
+    url: '/v1/admin/outbox';
+};
+
+export type ListOutboxErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListOutboxError = ListOutboxErrors[keyof ListOutboxErrors];
+
+export type ListOutboxResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageOutboxOut;
+};
+
+export type ListOutboxResponse = ListOutboxResponses[keyof ListOutboxResponses];
+
+export type OutboxSummaryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/outbox/summary';
+};
+
+export type OutboxSummaryResponses = {
+    /**
+     * Successful Response
+     */
+    200: OutboxSummary;
+};
+
+export type OutboxSummaryResponse = OutboxSummaryResponses[keyof OutboxSummaryResponses];
+
+export type ResendOutboxRowsData = {
+    body: ResendFilter;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/outbox/resend';
+};
+
+export type ResendOutboxRowsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ResendOutboxRowsError = ResendOutboxRowsErrors[keyof ResendOutboxRowsErrors];
+
+export type ResendOutboxRowsResponses = {
+    /**
+     * Successful Response
+     */
+    200: Resent;
+};
+
+export type ResendOutboxRowsResponse = ResendOutboxRowsResponses[keyof ResendOutboxRowsResponses];
+
+export type DismissOutboxRowData = {
+    body?: never;
+    path: {
+        /**
+         * Outbox Id
+         */
+        outbox_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/outbox/{outbox_id}';
+};
+
+export type DismissOutboxRowErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DismissOutboxRowError = DismissOutboxRowErrors[keyof DismissOutboxRowErrors];
+
+export type DismissOutboxRowResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DismissOutboxRowResponse = DismissOutboxRowResponses[keyof DismissOutboxRowResponses];
+
+export type GetOutboxRowData = {
+    body?: never;
+    path: {
+        /**
+         * Outbox Id
+         */
+        outbox_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/outbox/{outbox_id}';
+};
+
+export type GetOutboxRowErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetOutboxRowError = GetOutboxRowErrors[keyof GetOutboxRowErrors];
+
+export type GetOutboxRowResponses = {
+    /**
+     * Successful Response
+     */
+    200: OutboxOut;
+};
+
+export type GetOutboxRowResponse = GetOutboxRowResponses[keyof GetOutboxRowResponses];
+
+export type ResendOutboxRowData = {
+    body?: never;
+    path: {
+        /**
+         * Outbox Id
+         */
+        outbox_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/outbox/{outbox_id}/resend';
+};
+
+export type ResendOutboxRowErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ResendOutboxRowError = ResendOutboxRowErrors[keyof ResendOutboxRowErrors];
+
+export type ResendOutboxRowResponses = {
+    /**
+     * Successful Response
+     */
+    200: OutboxOut;
+};
+
+export type ResendOutboxRowResponse = ResendOutboxRowResponses[keyof ResendOutboxRowResponses];

@@ -22,6 +22,7 @@ export type FilterDef = {
   field: string;
   label: string;
   options: { value: string; label: string }[];
+  clearable?: boolean; // default true; false when "no value" would mean something other than "all"
 };
 
 type Props<T> = {
@@ -37,18 +38,22 @@ type Props<T> = {
   rowLink?: ((row: T) => string) | null; // where the first column links to; null: no link
   deleteLabel?: string | null; // null: no delete button
   extraQuery?: CrudFilter[]; // fixed filters, e.g. one person's permissions
+  initialFilters?: CrudFilter[]; // filters set when the page opens (the person can change them)
+  description?: ReactNode; // a line or two under the title
+  rowActions?: (row: T) => ReactNode; // extra buttons on each row, before the delete button
+  onRowsChanged?: () => void; // after a row is deleted
 };
 
 export function ResourceList<T extends BaseRecord>({
   resource, title, columns, filters = [], searchPlaceholder = "Search", initialSort = [], rowLabel, actions,
-  addLabel = "Add", rowLink, deleteLabel = "Delete", extraQuery,
+  addLabel = "Add", rowLink, deleteLabel = "Delete", extraQuery, initialFilters, description, rowActions, onRowsChanged,
 }: Props<T>) {
   const linkTo = rowLink === undefined ? (row: T) => `/${resource}/edit/${row.id}` : rowLink;
   const table = useTable<T>({
     resource,
     pagination: { pageSize: 25 },
     sorters: { initial: initialSort },
-    filters: extraQuery ? { permanent: extraQuery } : undefined,
+    filters: extraQuery || initialFilters ? { permanent: extraQuery, initial: initialFilters } : undefined,
     syncWithLocation: !extraQuery,
   });
   const { tableQuery, result, currentPage, setCurrentPage, pageCount, sorters, setSorters, setFilters } = table;
@@ -79,12 +84,13 @@ export function ResourceList<T extends BaseRecord>({
           {addLabel !== null && <Button component={Link} to={`/${resource}/create`}>{addLabel}</Button>}
         </Group>
       </Group>
+      {description && <Text size="sm" c="dimmed">{description}</Text>}
 
       <Group align="end">
         <TextInput label="Search" placeholder={searchPlaceholder} value={search}
                    onChange={(e) => setSearch(e.currentTarget.value)} w={260} />
         {filters.map((f) => (
-          <Select key={f.field} label={f.label} data={f.options} clearable placeholder="All" w={180}
+          <Select key={f.field} label={f.label} data={f.options} clearable={f.clearable ?? true} placeholder="All" w={180}
                   value={filterValue(f.field)}
                   onChange={(value) => setFilters([{ field: f.field, operator: "eq", value: value ?? undefined }], "merge")} />
         ))}
@@ -106,7 +112,7 @@ export function ResourceList<T extends BaseRecord>({
                 ) : c.label}
               </Table.Th>
             ))}
-            {deleteLabel !== null && <Table.Th />}
+            {(deleteLabel !== null || rowActions) && <Table.Th />}
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
@@ -121,15 +127,20 @@ export function ResourceList<T extends BaseRecord>({
                   ) : c.render ? c.render(row) : String(row[c.key] ?? "")}
                 </Table.Td>
               ))}
-              {deleteLabel !== null && (
+              {(deleteLabel !== null || rowActions) && (
                 <Table.Td w={1}>
-                  <DeleteButton resource={resource} id={row.id!} label={rowLabel(row)} verb={deleteLabel} />
+                  <Group gap="xs" wrap="nowrap" justify="flex-end">
+                    {rowActions?.(row)}
+                    {deleteLabel !== null && (
+                      <DeleteButton resource={resource} id={row.id!} label={rowLabel(row)} verb={deleteLabel} onDeleted={onRowsChanged} />
+                    )}
+                  </Group>
                 </Table.Td>
               )}
             </Table.Tr>
           ))}
           {!tableQuery.isLoading && result.data.length === 0 && (
-            <Table.Tr><Table.Td colSpan={columns.length + (deleteLabel !== null ? 1 : 0)}><Text c="dimmed">Nothing found.</Text></Table.Td></Table.Tr>
+            <Table.Tr><Table.Td colSpan={columns.length + (deleteLabel !== null || rowActions ? 1 : 0)}><Text c="dimmed">Nothing found.</Text></Table.Td></Table.Tr>
           )}
         </Table.Tbody>
       </Table>
@@ -142,7 +153,9 @@ export function ResourceList<T extends BaseRecord>({
   );
 }
 
-function DeleteButton({ resource, id, label, verb }: { resource: string; id: string | number; label: string; verb: string }) {
+function DeleteButton({ resource, id, label, verb, onDeleted }: {
+  resource: string; id: string | number; label: string; verb: string; onDeleted?: () => void;
+}) {
   const { mutate, mutation } = useDelete();
   const [open, setOpen] = useState(false);
   return (
@@ -156,7 +169,7 @@ function DeleteButton({ resource, id, label, verb }: { resource: string; id: str
         <Text size="sm" mb="xs">{verb} “{label}”?</Text>
         <Group gap="xs">
           <Button size="xs" color="bmpRed" loading={mutation.isPending}
-                  onClick={() => mutate({ resource, id }, { onSettled: () => setOpen(false) })}>
+                  onClick={() => mutate({ resource, id }, { onSuccess: () => onDeleted?.(), onSettled: () => setOpen(false) })}>
             {verb}
           </Button>
           <Button size="xs" variant="default" onClick={() => setOpen(false)}>Cancel</Button>

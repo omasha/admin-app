@@ -1,7 +1,7 @@
 // Choices shown in selects. The values are the API's own (src/api/generated/types.gen.ts);
 // `satisfies` makes the build fail if the API's list changes and these don't.
 
-import type { ContentBlockIn, EmbeddedFormIn, GrantIn, ServiceClientIn, UserSummary, WidgetIn } from "../api/generated/types.gen";
+import type { ContentBlockIn, EmbeddedFormIn, GrantIn, OutboxOut, ServiceClientIn, UserSummary, WidgetIn } from "../api/generated/types.gen";
 
 type Option<V> = { value: V; label: string };
 
@@ -48,6 +48,26 @@ export const permissions = [
   { value: "staff_admin", label: "Staff admin",
     description: "Everything: content, forms and permissions, as well as all of the above." },
 ] satisfies (Option<GrantIn["permission"]> & { description: string })[];
+
+// Failed syncs (the outbox): what each row is for, in words staff would use.
+export const outboxTargets = [
+  { value: "okta", label: "Okta" },
+  { value: "salesforce", label: "Salesforce" },
+] satisfies Option<OutboxOut["target"]>[];
+
+export const outboxActions = [
+  { value: "update", label: "update the account" },
+  { value: "deactivate", label: "deactivate the account" },
+  { value: "profile_changed", label: "tell it the profile changed" },
+] satisfies Option<OutboxOut["action"]>[];
+
+export const outboxStatuses = [
+  { value: "failed", label: "Failed" },
+  { value: "pending", label: "Waiting (will be tried)" },
+  { value: "in_progress", label: "Being sent" },
+  { value: "done", label: "Done" },
+  { value: "all", label: "All" },
+];
 
 // What a system calling the service API can be given (service/auth.py in portal-api-v2).
 export const serviceScopes = [

@@ -24,6 +24,7 @@ export const resourcePermission: Record<string, Needs> = {
   "user-profiles": "fuser_details",
   grants: "staff_admin",
   "service-clients": "staff_admin",
+  outbox: "staff_admin", // failed syncs: names, errors from the other system, and resends that write to it
   stats: "staff_admin", // counts of people (by year attended, country, state); never names
 };
 

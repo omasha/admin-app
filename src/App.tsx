@@ -15,6 +15,7 @@ import { ContentBlockForm, ContentBlockList } from "./pages/contentBlocks";
 import { EmbeddedFormForm, EmbeddedFormList } from "./pages/embeddedForms";
 import { GrantCreate, GrantList } from "./pages/grants";
 import { ServiceClientForm, ServiceClientList } from "./pages/serviceClients";
+import { OutboxList } from "./pages/outbox";
 import { StatsPage } from "./pages/stats";
 import { UserEdit, UserList, UserPassword, UserShow } from "./pages/users";
 import { WidgetForm, WidgetList } from "./pages/widgets";
@@ -63,6 +64,7 @@ export function App() {
           { name: "user-profiles" },
           { name: "grants", list: "/grants", create: "/grants/create" },
           { name: "stats", list: "/stats" },
+          { name: "outbox", list: "/outbox" },
         ]}
         options={{ syncWithLocation: true, warnWhenUnsavedChanges: true, disableTelemetry: true }}
       >
@@ -108,6 +110,9 @@ export function App() {
               <Route element={<Guarded resource="grants" action="create" />}>
                 <Route path="create" element={<GrantCreate />} />
               </Route>
+            </Route>
+            <Route path="/outbox" element={<Guarded resource="outbox" action="list" />}>
+              <Route index element={<OutboxList />} />
             </Route>
             <Route path="/stats" element={<Guarded resource="stats" action="list" />}>
               <Route index element={<StatsPage />} />

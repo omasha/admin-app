@@ -2,6 +2,7 @@ import { NavLink as RouterNavLink, Outlet, useLocation } from "react-router";
 import { CanAccess, useGetIdentity, useLogout } from "@refinedev/core";
 import { AppShell, Badge, Button, Group, NavLink, Stack, Text, Title } from "@mantine/core";
 
+import { useOutboxSummary } from "../api/outbox";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 type Identity ={ name: string; email: string };
@@ -15,8 +16,20 @@ export const sections = [
   { resource: "users", label: "People" },
   { resource: "grants", label: "Permissions" },
   { resource: "service-clients", label: "Systems with access" },
+  { resource: "outbox", label: "Failed syncs" },
   { resource: "stats", label: "Statistics" },
 ];
+
+/** The "Failed syncs" menu item, with a red count when something needs attention. Only mounted for
+ *  people allowed to see the screen, so only they ask the API for the count. */
+function FailedSyncsLink({ label }: { label: string }) {
+  const { data } = useOutboxSummary();
+  const failed = data?.failed ?? 0;
+  return (
+    <NavLink component={RouterNavLink} to="/outbox" label={label}
+             rightSection={failed > 0 ? <Badge color="bmpRed" size="sm" aria-label={`${failed} failed`}>{failed}</Badge> : null} />
+  );
+}
 
 export function Layout() {
   const { data: identity } = useGetIdentity<Identity>();
@@ -40,7 +53,8 @@ export function Layout() {
         <Stack gap={2}>
           {sections.map((s) => (
             <CanAccess key={s.resource} resource={s.resource} action="list">
-              <NavLink component={RouterNavLink} to={`/${s.resource}`} label={s.label} />
+              {s.resource === "outbox" ? <FailedSyncsLink label={s.label} />
+                : <NavLink component={RouterNavLink} to={`/${s.resource}`} label={s.label} />}
             </CanAccess>
           ))}
         </Stack>

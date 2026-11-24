@@ -79,6 +79,13 @@ export const resources: Record<string, ResourceCalls> = {
     remove: asCall(sdk.deleteServiceClient),
     idParam: "service_client_id",
   },
+  // Failed syncs to Okta and Salesforce: look, and dismiss. Resend has its own calls (src/api/outbox.ts).
+  outbox: {
+    list: asCall(sdk.listOutbox),
+    get: asCall(sdk.getOutboxRow),
+    remove: asCall(sdk.dismissOutboxRow),
+    idParam: "outbox_id",
+  },
   // Permissions: give (create) and take away (remove); nothing to edit.
   grants: {
     list: asCall(sdk.listGrants),
