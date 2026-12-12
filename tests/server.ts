@@ -6,7 +6,7 @@ export const API = "http://localhost:3999";
 
 export const staffMe = {
   // As the API sends it: staff_admin includes the other permissions.
-  bpguid: "FFD8D6CC-91B4-DD73-264F-EC63D7C6838B", username: "staff", permissions: ["fuser", "fuser_details", "staff_admin"],
+  bpguid: "FFD8D6CC-91B4-DD73-264F-EC63D7C6838B", username: "staff", permissions: ["forms_admin", "fuser", "fuser_details", "staff_admin"],
   account: { id: 1, bpguid: "g-1", email: "staff@example.org", first_name: "Sam", last_name: "Staff", status: "active" },
 };
 

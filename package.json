@@ -36,7 +36,11 @@
     "@tiptap/starter-kit": "^3.32.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^7.18.5"
+    "react-router": "^7.18.5",
+    "survey-core": "^3.3.1",
+    "survey-creator-core": "^3.3.1",
+    "survey-creator-react": "^3.3.1",
+    "survey-react-ui": "^3.3.1"
   },
   "devDependencies": {
     "@hey-api/openapi-ts": "^0.99.0",

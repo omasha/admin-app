@@ -58,6 +58,30 @@ export const resources: Record<string, ResourceCalls> = {
     remove: asCall(sdk.deleteEmbeddedForm),
     idParam: "form_id",
   },
+  // BMP Forms (surveyjs/BMPFORMS_PLAN.md). "update" is the rename; the builder's own calls
+  // (autosave, clone, history, images) are in src/api/bmpforms.ts.
+  bmpforms: {
+    list: asCall(sdk.listBmpForms),
+    get: asCall(sdk.getBmpForm),
+    create: asCall(sdk.createBmpForm),
+    update: asCall(sdk.renameBmpForm),
+    remove: asCall(sdk.deleteBmpForm),
+    idParam: "form_id",
+  },
+  "bmpforms-responses": {
+    list: asCall(sdk.listBmpFormResponses),
+    get: asCall(sdk.getBmpFormResponse),
+    remove: asCall(sdk.deleteBmpFormResponse),
+    idParam: "response_id",
+  },
+  cycles: {
+    list: asCall(sdk.listPortalCycles),
+    get: asCall(sdk.getPortalCycle),
+    create: asCall(sdk.createPortalCycle),
+    update: asCall(sdk.updatePortalCycle),
+    remove: asCall(sdk.deletePortalCycle),
+    idParam: "cycle_id",
+  },
   // People (fuser): no create or delete here. Their profile is a resource of its own because it
   // needs a different permission (fuser_details) and comes from its own route.
   // (no list: the people search is its own call, src/api/people.ts)

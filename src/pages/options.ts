@@ -31,6 +31,7 @@ export const formSources = [
   { value: "surveygizmo", label: "Alchemer (SurveyGizmo)" },
   { value: "salesforce", label: "Salesforce" },
   { value: "link-only", label: "Link only (not embedded)" },
+  { value: "bmpforms", label: "BMP Forms (built here)" },
 ] satisfies Option<EmbeddedFormIn["source"]>[];
 
 export const embedTypes = [
@@ -45,8 +46,10 @@ export const permissions = [
     description: "Search accounts and see the account summary: name, email, username, bpguid, status." },
   { value: "fuser_details", label: "Find people + see profiles",
     description: "Also see the whole profile, and change a person's username, email or password (in Okta too)." },
+  { value: "forms_admin", label: "Forms admin",
+    description: "Only BMP Forms: build forms, see and search every submission, manage the Embedded forms list, see the cycles." },
   { value: "staff_admin", label: "Staff admin",
-    description: "Everything: content, forms and permissions, as well as all of the above." },
+    description: "Everything: content, forms, cycles and permissions, as well as all of the above." },
 ] satisfies (Option<GrantIn["permission"]> & { description: string })[];
 
 // Failed syncs (the outbox): what each row is for, in words staff would use.
