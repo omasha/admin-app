@@ -1,11 +1,15 @@
 import { NavLink as RouterNavLink, Outlet, useLocation } from "react-router";
 import { CanAccess, useGetIdentity, useLogout } from "@refinedev/core";
-import { AppShell, Badge, Button, Group, NavLink, Stack, Text, Title } from "@mantine/core";
+import { AppShell, Badge, Box, Button, Group, NavLink, Stack, Text, Title } from "@mantine/core";
 
 import { useOutboxSummary } from "../api/outbox";
 import { ErrorBoundary } from "./ErrorBoundary";
 
 type Identity ={ name: string; email: string };
+
+/** A place at the foot of the menu where a page can put a small note (createPortal into it), e.g.
+ *  the BMP Forms builder's SurveyJS licence notice. */
+export const SIDEBAR_NOTES_ID = "sidebar-notes";
 
 // The menu, in order. Each shows only to people allowed to list it; "/" opens the first one
 // the person may use (pages/auth.tsx, StartPage).
@@ -61,6 +65,7 @@ export function Layout() {
             </CanAccess>
           ))}
         </Stack>
+        <Box id={SIDEBAR_NOTES_ID} mt="auto" />
       </AppShell.Navbar>
       <AppShell.Main>
         {/* Keyed by path: a crash on one page clears when the person navigates elsewhere. */}

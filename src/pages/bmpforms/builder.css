@@ -1,0 +1,9 @@
+/* Survey Creator's licence notice is shown at the foot of the menu instead (builder.tsx). */
+.bmp-builder .svc-creator__banner {
+  display: none;
+}
+
+.bmp-licence-note a {
+  color: inherit;
+  text-decoration: underline;
+}

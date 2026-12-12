@@ -18,6 +18,8 @@ vi.mock("survey-creator-react", () => ({
     theme = {};
     toolbarItems = [];
     survey = { title: "" };
+    showLicenseBanner = true;
+    licenseText = 'Please purchase a <a href="https://surveyjs.io">SurveyJS</a> licence.';
     onUploadFile = { add: () => {}, remove: () => {} };
     saveSurveyFunc?: unknown;
     constructor() { creators.push(this as never); }
@@ -88,6 +90,14 @@ describe("BMP Forms", () => {
     await user.click(within(locked).getByRole("button", { name: "Clone DMV application" }));
     await waitFor(() => expect(cloned).toBe(1));
     expect(await screen.findByRole("textbox", { name: "Form name" })).toHaveValue("Copy of DMV application");
+  });
+
+  it("shows SurveyJS's licence notice in small print under the menu", async () => {
+    server.use(http.get(`${API}/v1/admin/bmpforms/1`, () => HttpResponse.json(form())));
+    renderAt("/bmpforms/edit/1");
+    const note = await screen.findByText(/Please purchase a/);
+    expect(note.closest("#sidebar-notes")).not.toBeNull();
+    expect(within(note).getByRole("link", { name: "SurveyJS" })).toHaveAttribute("href", "https://surveyjs.io");
   });
 
   it("opens a locked form read-only, with the reason", async () => {

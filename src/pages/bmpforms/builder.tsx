@@ -7,6 +7,7 @@
 // tries the form out; History and Clone are in the bar.
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router";
 import { Alert, Anchor, Button, Group, List, Loader, Stack, Text, TextInput } from "@mantine/core";
 import { Serializer, setLicenseKey, type ITheme } from "survey-core";
@@ -16,10 +17,12 @@ import { registerSurveyTheme } from "survey-creator-core";
 import { SurveyCreator, SurveyCreatorComponent } from "survey-creator-react";
 import "survey-core/survey-core.css";
 import "survey-creator-core/survey-creator-core.css";
+import "./builder.css";
 
 import { bmpforms, isLocked } from "../../api/bmpforms";
 import type { BmpFormOut } from "../../api/generated/types.gen";
 import { env } from "../../config/env";
+import { SIDEBAR_NOTES_ID } from "../../components/Layout";
 import { exportFileName } from "./exportName";
 import { LockBadge } from "./list";
 
@@ -58,6 +61,10 @@ export function BmpFormBuilder() {
   );
   const saveChain = useRef<Promise<unknown>>(Promise.resolve());
   const locked = !!form?.locked;
+  // Without a licence key, Survey Creator shows a SurveyJS notice across the bottom of the builder.
+  // It's shown in small print at the foot of the menu instead (builder.css hides the original).
+  const [notes, setNotes] = useState<HTMLElement | null>(null);
+  useEffect(() => setNotes(document.getElementById(SIDEBAR_NOTES_ID)), []);
 
   useEffect(() => {
     // JSON Editor tab, Download: name the file after the form and the time, not "survey.json".
@@ -189,9 +196,15 @@ export function BmpFormBuilder() {
         </details>
       )}
 
-      <div style={{ flex: 1, minHeight: 500 }} data-testid="survey-creator">
+      <div className="bmp-builder" style={{ flex: 1, minHeight: 500 }} data-testid="survey-creator">
         <SurveyCreatorComponent creator={creator} />
       </div>
+      {notes && creator.showLicenseBanner && createPortal(
+        // The text and its link are SurveyJS's own (creator.licenseText), as the builder would show them.
+        <Text size="xs" c="dimmed" p="xs" lh={1.3} className="bmp-licence-note"
+              dangerouslySetInnerHTML={{ __html: creator.licenseText }} />,
+        notes,
+      )}
     </Stack>
   );
 }
