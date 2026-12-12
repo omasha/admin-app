@@ -1,5 +1,5 @@
 // A BMP form's history: every saved version (one person's saves within 10 minutes share one),
-// newest first, with a read-only preview. Restoring puts an earlier version's questions and theme
+// newest first, with a read-only preview. Restoring puts an earlier version's questions
 // back; the current one stays in the history. Not while the form is open for answers.
 
 import { useEffect, useState } from "react";
@@ -73,7 +73,7 @@ export function BmpFormHistory() {
                   </Button>
                 )}
               </Group>
-              <Paper withBorder><FormView definition={selected.definition} theme={selected.theme} /></Paper>
+              <Paper withBorder><FormView definition={selected.definition} /></Paper>
             </Stack>
           )}
         </Grid.Col>

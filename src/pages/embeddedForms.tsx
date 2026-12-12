@@ -92,7 +92,7 @@ const toPayload = (v: Values): EmbeddedFormIn => {
     title: v.title, name_in_link: orNull(v.name_in_link), source: v.source as EmbeddedFormIn["source"],
     embed_type: linkOnly || bmp ? null : v.embed_type, embed_url: bmp ? null : v.embed_url,
     bmpform_id: bmp && v.bmpform_id ? Number(v.bmpform_id) : null, url_path: orNull(v.url_path),
-    profile_fields: orNull(v.profile_fields), instructions: orNull(v.instructions),
+    profile_fields: bmp ? null : orNull(v.profile_fields), instructions: orNull(v.instructions),
     sample_link: orNull(v.sample_link), opens_at: orNull(v.opens_at), opens_label: orNull(v.opens_label),
     closes_at: orNull(v.closes_at), closes_label: orNull(v.closes_label), embed_closed: v.embed_closed,
     display_order: num(v.display_order), list_display: v.list_display, list_art_display: v.list_art_display,
@@ -157,8 +157,9 @@ export function EmbeddedFormForm({ action }: { action: "create" | "edit" }) {
         {!bmp && <NumberInput label="Frame height (px)" min={0} {...form.getInputProps("height")} />}
         <TextInput label="CSS class" {...form.getInputProps("css_class")} />
       </Group>
-      <TextInput label="Profile fields to pass in" description="Prefill, kept as today's comma-separated list"
-                 {...form.getInputProps("profile_fields")} />
+      {/* BMP Forms fill questions from the profile on the server ("Fill from profile" in the builder). */}
+      {!bmp && <TextInput label="Profile fields to pass in" description="Prefill, kept as today's comma-separated list"
+                          {...form.getInputProps("profile_fields")} />}
       <TextInput label="Sample link" description="https://… or mailto:…" {...form.getInputProps("sample_link")} />
       <Switch label="Published" {...form.getInputProps("published", { type: "checkbox" })} />
     </FormPage>

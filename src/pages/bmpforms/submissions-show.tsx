@@ -50,7 +50,7 @@ export function SubmissionShow() {
         </Anchor>
       </Text>
       <Paper withBorder>
-        <FormView definition={answer.form_version.definition} theme={answer.form_version.theme} data={answer.data} />
+        <FormView definition={answer.form_version.definition} data={answer.data} />
       </Paper>
     </Stack>
   );

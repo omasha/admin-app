@@ -29,13 +29,12 @@ export const bmpforms = {
     run<BmpFormOut>(sdk.renameBmpForm({ path: { form_id: id }, body: { title } })),
   saveDefinition: (id: number, definition: Json) =>
     run<BmpFormOut>(sdk.saveBmpFormDefinition({ path: { form_id: id }, body: { definition } })),
-  saveTheme: (id: number, theme: Json) =>
-    run<BmpFormOut>(sdk.saveBmpFormTheme({ path: { form_id: id }, body: { theme } })),
   versions: (id: number) => run<VersionSummary[]>(sdk.listBmpFormVersions({ path: { form_id: id } })),
   version: (id: number, versionId: number) =>
     run<VersionOut>(sdk.getBmpFormVersion({ path: { form_id: id, version_id: versionId } })),
   restore: (id: number, versionId: number) =>
     run<BmpFormOut>(sdk.restoreBmpFormVersion({ path: { form_id: id, version_id: versionId } })),
+  profileFields: () => run<{ value: string; label: string }[]>(sdk.listBmpFormProfileFields()),
   uploadImage: (id: number, file: File) =>
     run<FileOut>(sdk.uploadBmpFormImage({ path: { form_id: id }, body: { file } })),
 };

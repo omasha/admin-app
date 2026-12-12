@@ -15,7 +15,6 @@ vi.mock("survey-creator-react", () => ({
   SurveyCreator: class {
     readOnly = false;
     JSON = {};
-    theme = {};
     toolbarItems = [];
     survey = { title: "" };
     showLicenseBanner = true;
@@ -28,14 +27,13 @@ vi.mock("survey-creator-react", () => ({
   SurveyCreatorComponent: ({ creator }: { creator: { readOnly: boolean } }) =>
     <div>Survey Creator{creator.readOnly ? " (read-only)" : ""}</div>,
 }));
-vi.mock("survey-creator-core", () => ({ registerSurveyTheme: () => {} }));
 
 const lock = { entry_id: 3, entry_title: "DMV 2027", closes_at: "2027-05-01T17:00:00",
                detail: "Open for answers in “DMV 2027” until 1 May 2027. Clone it to work on a new version." };
 const form = (over: Record<string, unknown> = {}) => ({
   id: 1, title: "DMV application", created_at: "2026-12-01T10:00:00", updated_at: "2026-12-10T10:00:00",
   created_by_name: "Sam Staff", cloned_from: null, entries: [{ id: 3, title: "DMV 2027" }], locked: null, answers: 0,
-  definition: { pages: [] }, theme: {}, ...over,
+  definition: { pages: [] }, ...over,
 });
 const cycle = (over: Record<string, unknown> = {}) => ({
   id: 7, name: "2027", starts_on: "2026-09-08", ends_on: "2027-08-20", is_current: true, answers: 4,

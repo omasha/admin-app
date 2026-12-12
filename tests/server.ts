@@ -62,4 +62,6 @@ export const server = setupServer(
   http.get(`${API}/v1/admin/grants`, () => HttpResponse.json({ items: [], total: 0 })),
   // The menu badge asks for this on every page (nothing failed unless a test says so).
   http.get(`${API}/v1/admin/outbox/summary`, () => HttpResponse.json({ failed: 0, counts: [] })),
+  // The BMP Forms builder loads its "Fill from profile" choices.
+  http.get(`${API}/v1/admin/bmpforms/profile-fields`, () => HttpResponse.json([{ value: "first_name", label: "First name" }])),
 );

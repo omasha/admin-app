@@ -236,12 +236,6 @@ export type AnsweredVersion = {
     definition: {
         [key: string]: unknown;
     };
-    /**
-     * Theme
-     */
-    theme: {
-        [key: string]: unknown;
-    };
 };
 
 /**
@@ -318,12 +312,6 @@ export type BmpFormCreate = {
     definition?: {
         [key: string]: unknown;
     } | null;
-    /**
-     * Theme
-     */
-    theme?: {
-        [key: string]: unknown;
-    };
 };
 
 /**
@@ -374,12 +362,6 @@ export type BmpFormOut = {
      * Definition
      */
     definition: {
-        [key: string]: unknown;
-    };
-    /**
-     * Theme
-     */
-    theme: {
         [key: string]: unknown;
     };
 };
@@ -463,12 +445,6 @@ export type BmpFormToFill = {
         [key: string]: unknown;
     };
     /**
-     * Theme
-     */
-    theme: {
-        [key: string]: unknown;
-    };
-    /**
      * Open
      *
      * Whether answers are taken now
@@ -504,6 +480,14 @@ export type BmpFormToFill = {
      * Has Last Cycle Answer
      */
     has_last_cycle_answer: boolean;
+    /**
+     * Prefill
+     *
+     * {question name: value} for "Fill from profile" questions: set them in the form (they win over a saved answer's values). The server sets them again when the answer is sent
+     */
+    prefill: {
+        [key: string]: string;
+    };
 };
 
 /**
@@ -2833,6 +2817,20 @@ export type ProfileDetails = {
 };
 
 /**
+ * ProfileFieldChoice
+ */
+export type ProfileFieldChoice = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
+};
+
+/**
  * ProfileFields
  *
  * What a participant fills in, at signup and when editing. Lengths are today's WordPress
@@ -3535,18 +3533,6 @@ export type TemplateRef = {
 };
 
 /**
- * ThemeIn
- */
-export type ThemeIn = {
-    /**
-     * Theme
-     */
-    theme: {
-        [key: string]: unknown;
-    };
-};
-
-/**
  * Tile
  */
 export type Tile = {
@@ -3732,12 +3718,6 @@ export type VersionOut = {
      * Definition
      */
     definition: {
-        [key: string]: unknown;
-    };
-    /**
-     * Theme
-     */
-    theme: {
         [key: string]: unknown;
     };
 };
@@ -8113,6 +8093,24 @@ export type GetBmpFormResponseResponses = {
 
 export type GetBmpFormResponseResponse = GetBmpFormResponseResponses[keyof GetBmpFormResponseResponses];
 
+export type ListBmpFormProfileFieldsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/bmpforms/profile-fields';
+};
+
+export type ListBmpFormProfileFieldsResponses = {
+    /**
+     * Response Listbmpformprofilefields
+     *
+     * Successful Response
+     */
+    200: Array<ProfileFieldChoice>;
+};
+
+export type ListBmpFormProfileFieldsResponse = ListBmpFormProfileFieldsResponses[keyof ListBmpFormProfileFieldsResponses];
+
 export type ListBmpFormsData = {
     body?: never;
     path?: never;
@@ -8337,36 +8335,6 @@ export type SaveBmpFormDefinitionResponses = {
 };
 
 export type SaveBmpFormDefinitionResponse = SaveBmpFormDefinitionResponses[keyof SaveBmpFormDefinitionResponses];
-
-export type SaveBmpFormThemeData = {
-    body: ThemeIn;
-    path: {
-        /**
-         * Form Id
-         */
-        form_id: number;
-    };
-    query?: never;
-    url: '/v1/admin/bmpforms/{form_id}/theme';
-};
-
-export type SaveBmpFormThemeErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type SaveBmpFormThemeError = SaveBmpFormThemeErrors[keyof SaveBmpFormThemeErrors];
-
-export type SaveBmpFormThemeResponses = {
-    /**
-     * Successful Response
-     */
-    200: BmpFormOut;
-};
-
-export type SaveBmpFormThemeResponse = SaveBmpFormThemeResponses[keyof SaveBmpFormThemeResponses];
 
 export type ListBmpFormVersionsData = {
     body?: never;

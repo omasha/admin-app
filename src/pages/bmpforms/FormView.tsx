@@ -9,7 +9,7 @@
 // not loaded at all (it could be someone else's server, or a tracking image).
 
 import { useMemo } from "react";
-import { Model, type ITheme } from "survey-core";
+import { Model } from "survey-core";
 import { Survey } from "survey-react-ui";
 import "survey-core/survey-core.css";
 import { getAccessToken } from "../../auth/okta";
@@ -46,10 +46,9 @@ async function fetchAsDataUrl(url: string): Promise<string> {
   });
 }
 
-export function FormView({ definition, theme, data }: { definition: Json; theme: Json; data?: Json }) {
+export function FormView({ definition, data }: { definition: Json; data?: Json }) {
   const model = useMemo(() => {
     const m = new Model(definition);
-    if (Object.keys(theme).length) m.applyTheme(theme as ITheme);
     m.onDownloadFile.add((_, options) => {
       const url = ourFileUrl(options.content);
       if (!url) return options.callback("error");
@@ -64,6 +63,6 @@ export function FormView({ definition, theme, data }: { definition: Json; theme:
     m.mode = "display";
     m.showCompletePage = false;
     return m;
-  }, [definition, theme, data]);
+  }, [definition, data]);
   return <Survey model={model} />;
 }

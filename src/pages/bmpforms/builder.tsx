@@ -10,10 +10,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router";
 import { Alert, Anchor, Button, Group, List, Loader, Stack, Text, TextInput } from "@mantine/core";
-import { Serializer, setLicenseKey, type ITheme } from "survey-core";
+import { Serializer, setLicenseKey } from "survey-core";
 import { lintSurvey, type ILintFinding } from "survey-core/linter";
-import SurveyTheme from "survey-core/themes";
-import { registerSurveyTheme } from "survey-creator-core";
 import { SurveyCreator, SurveyCreatorComponent } from "survey-creator-react";
 import "survey-core/survey-core.css";
 import "survey-creator-core/survey-creator-core.css";
@@ -28,8 +26,7 @@ import { LockBadge } from "./list";
 
 if (env.surveyjsLicenseKey) setLicenseKey(env.surveyjsLicenseKey);
 
-// The built-in form themes (Default, Sharp, Borderless… light and dark) in the Themes tab.
-registerSurveyTheme(SurveyTheme);
+// No Themes tab: every form takes the portal's look (portal-client-v2 bmpFormTheme.ts).
 
 // The server-made Status ID (portal-api-v2 bmpforms/response_ids.py): kept in the form's JSON,
 // removed from the copy respondents load, shown only with the answers. Survey settings > Response ID.
@@ -40,6 +37,28 @@ if (!Serializer.findProperty("survey", "statusIdTemplate")) {
     category: "Response ID",
     visibleIndex: 0,
   });
+}
+
+// "Fill from profile": a question can be filled in from the person's profile. The portal shows the
+// value, and the server sets it again from the profile on every send (bmpforms/profile_fill.py).
+// Its choices come from the API (GET /v1/admin/bmpforms/profile-fields), loaded once.
+const profileChoices: { value: string; text: string }[] = [];
+if (!Serializer.findProperty("question", "bmpProfileField")) {
+  Serializer.addProperty("question", {
+    name: "bmpProfileField",
+    displayName: "Fill from profile",
+    category: "Profile",
+    visibleIndex: 0,
+    choices: () => [{ value: "", text: "No" }, ...profileChoices],
+  });
+}
+let profileChoicesLoaded: Promise<void> | null = null;
+function loadProfileChoices() {
+  profileChoicesLoaded ??= bmpforms.profileFields().then(
+    (fields) => { profileChoices.splice(0, profileChoices.length, ...fields.map((f) => ({ value: f.value, text: f.label }))); },
+    () => { profileChoicesLoaded = null; },
+  );
+  return profileChoicesLoaded;
 }
 
 type SaveState = "saved" | "saving" | "error";
@@ -57,7 +76,7 @@ export function BmpFormBuilder() {
   const [cloning, setCloning] = useState(false);
   // Made once: a new one would throw away what's being edited.
   const [creator] = useState(
-    () => new SurveyCreator({ autoSaveEnabled: true, showThemeTab: true, showTranslationTab: false }),
+    () => new SurveyCreator({ autoSaveEnabled: true, showThemeTab: false, showTranslationTab: false }),
   );
   const saveChain = useRef<Promise<unknown>>(Promise.resolve());
   const locked = !!form?.locked;
@@ -74,9 +93,9 @@ export function BmpFormBuilder() {
   }, [creator]);
 
   useEffect(() => {
+    loadProfileChoices();
     bmpforms.get(id).then((f) => {
       creator.JSON = f.definition;
-      if (Object.keys(f.theme).length) creator.theme = f.theme as ITheme;
       creator.readOnly = !!f.locked;
       setForm(f);
       setName(f.title);
@@ -109,11 +128,7 @@ export function BmpFormBuilder() {
       setFindings(lintSurvey(definition).findings);
       enqueue(() => bmpforms.saveDefinition(id, definition), (ok) => callback(saveNo, ok));
     };
-    creator.saveThemeFunc = (saveNo: number, callback: (no: number, ok: boolean) => void) => {
-      const theme = creator.theme as unknown as Json;
-      enqueue(() => bmpforms.saveTheme(id, theme), (ok) => callback(saveNo, ok));
-    };
-    // Images added in the designer or the Themes tab (logo, background) are kept by the API.
+    // Images added in the designer are kept by the API.
     const onUpload = (_: unknown, options: { files: File[]; callback: (status: string, url?: string) => void }) => {
       bmpforms.uploadImage(id, options.files[0]).then(
         (f) => options.callback("success", f.url),
