@@ -123,17 +123,18 @@ export function SalesforceTab({ creator }: { creator: SurveyCreator }) {
       <Table withTableBorder verticalSpacing="xs" style={{ minWidth: 980 }}>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th w="26%">Salesforce field</Table.Th>
             <Table.Th w="14%">Gets its value from</Table.Th>
-            <Table.Th w="30%">Value</Table.Th>
-            <Table.Th w="16%">Default value</Table.Th>
+            <Table.Th w="28%">Value</Table.Th>
+            <Table.Th w="3%" />
+            <Table.Th w="26%">Salesforce field</Table.Th>
+            <Table.Th w="15%">Default value</Table.Th>
             <Table.Th w="10%">Only on create</Table.Th>
             <Table.Th w="4%" />
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
           {mapping.rows.length === 0 && (
-            <Table.Tr><Table.Td colSpan={6}><Text size="sm" c="dimmed">No fields mapped yet.</Text></Table.Td></Table.Tr>
+            <Table.Tr><Table.Td colSpan={7}><Text size="sm" c="dimmed">No fields mapped yet.</Text></Table.Td></Table.Tr>
           )}
           {mapping.rows.map((row, i) => (
             <Row key={i} row={row} index={i} readOnly={readOnly} fieldList={fieldList} field={byField.get(row.sfField)}
@@ -212,16 +213,6 @@ function Row({ row, readOnly, fieldList, field, questions, portalValues, warning
     <>
       <Table.Tr style={warnings.length ? { borderBottom: "none" } : undefined}>
         <Table.Td>
-          {fieldList ? (
-            <Select aria-label="Salesforce field" size="xs" searchable disabled={readOnly} data={fieldData}
-                    value={row.sfField || null} placeholder="Pick a field" nothingFoundMessage="No such field"
-                    onChange={(v) => onChange({ sfField: v ?? "" })} />
-          ) : (
-            <TextInput aria-label="Salesforce field" size="xs" disabled={readOnly} placeholder="API name, e.g. License_Number__c"
-                       value={row.sfField} onChange={(e) => onChange({ sfField: e.currentTarget.value.trim() }, true)} />
-          )}
-        </Table.Td>
-        <Table.Td>
           <Select aria-label="Gets its value from" size="xs" disabled={readOnly} allowDeselect={false}
                   data={[{ value: "form", label: "The form" }, { value: "fixed", label: "A fixed value" }]}
                   value={row.source === "fixed" ? "fixed" : "form"}
@@ -253,6 +244,17 @@ function Row({ row, readOnly, fieldList, field, questions, portalValues, warning
           )}
           {row.source === "fixed" && valueBox(row.value, (v) => onChange({ value: v }, !pickable), "Fixed value")}
         </Table.Td>
+        <Table.Td ta="center" c="dimmed" aria-hidden>→</Table.Td>
+        <Table.Td>
+          {fieldList ? (
+            <Select aria-label="Salesforce field" size="xs" searchable disabled={readOnly} data={fieldData}
+                    value={row.sfField || null} placeholder="Pick a field" nothingFoundMessage="No such field"
+                    onChange={(v) => onChange({ sfField: v ?? "" })} />
+          ) : (
+            <TextInput aria-label="Salesforce field" size="xs" disabled={readOnly} placeholder="API name, e.g. License_Number__c"
+                       value={row.sfField} onChange={(e) => onChange({ sfField: e.currentTarget.value.trim() }, true)} />
+          )}
+        </Table.Td>
         <Table.Td>
           {row.source !== "fixed" && valueBox(row.default, (v) => onChange({ default: v || undefined }, !pickable), "Default value")}
         </Table.Td>
@@ -268,7 +270,7 @@ function Row({ row, readOnly, fieldList, field, questions, portalValues, warning
       </Table.Tr>
       {warnings.length > 0 && (
         <Table.Tr>
-          <Table.Td colSpan={6} pt={0}>
+          <Table.Td colSpan={7} pt={0}>
             {warnings.map((w) => <Text key={w} size="xs" c="bmpOrange.8">⚠ {w}</Text>)}
           </Table.Td>
         </Table.Tr>
