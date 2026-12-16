@@ -4,7 +4,8 @@
 // Every change is saved as it's made (one save at a time, in order). While the form is open for
 // answers it opens read-only with the reason; if it opens for answers while someone has it here,
 // their next save is refused (409 form_locked) and the page switches to read-only. The Preview tab
-// tries the form out; History and Clone are in the bar.
+// tries the form out; the Salesforce tab says where answers go in Salesforce (SalesforceTab.tsx);
+// History and Clone are in the bar.
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -13,6 +14,7 @@ import { Alert, Anchor, Button, Group, List, Loader, Stack, Text, TextInput } fr
 import { Serializer, setLicenseKey } from "survey-core";
 import { lintSurvey, type ILintFinding } from "survey-core/linter";
 import { SurveyCreator, SurveyCreatorComponent } from "survey-creator-react";
+import { ReactElementFactory } from "survey-react-ui";
 import "survey-core/survey-core.css";
 import "survey-creator-core/survey-creator-core.css";
 import "./builder.css";
@@ -23,6 +25,8 @@ import { env } from "../../config/env";
 import { SIDEBAR_NOTES_ID } from "../../components/Layout";
 import { exportFileName } from "./exportName";
 import { LockBadge } from "./list";
+import { SalesforceTab } from "./SalesforceTab";
+import { PROPERTY as SALESFORCE_PROPERTY } from "./salesforceMapping";
 
 if (env.surveyjsLicenseKey) setLicenseKey(env.surveyjsLicenseKey);
 
@@ -52,6 +56,16 @@ if (!Serializer.findProperty("question", "bmpProfileField")) {
     choices: () => [{ value: "", text: "No" }, ...profileChoices],
   });
 }
+// The Salesforce mapping (portal-api-v2 bmpforms/salesforce_map.py): kept in the form's JSON, edited
+// only on the Salesforce tab, never shown to respondents.
+if (!Serializer.findProperty("survey", SALESFORCE_PROPERTY)) {
+  Serializer.addProperty("survey", { name: SALESFORCE_PROPERTY, visible: false });
+}
+ReactElementFactory.Instance.registerElement(
+  "svc-tab-salesforce",
+  (props: { creator: SurveyCreator }) => <SalesforceTab creator={props.creator} />,
+);
+
 let profileChoicesLoaded: Promise<void> | null = null;
 function loadProfileChoices() {
   profileChoicesLoaded ??= bmpforms.profileFields().then(
@@ -76,7 +90,17 @@ export function BmpFormBuilder() {
   const [cloning, setCloning] = useState(false);
   // Made once: a new one would throw away what's being edited.
   const [creator] = useState(
-    () => new SurveyCreator({ autoSaveEnabled: true, showThemeTab: false, showTranslationTab: false }),
+    () => {
+      const c = new SurveyCreator({ autoSaveEnabled: true, showThemeTab: false, showTranslationTab: false });
+      c.addTab({
+        name: "salesforce",
+        title: "Salesforce",
+        iconName: "icon-config",
+        componentName: "svc-tab-salesforce",
+        plugin: { model: undefined as never, activate: () => {}, deactivate: () => true },
+      });
+      return c;
+    },
   );
   const saveChain = useRef<Promise<unknown>>(Promise.resolve());
   const locked = !!form?.locked;

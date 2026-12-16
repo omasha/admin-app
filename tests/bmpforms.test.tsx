@@ -23,6 +23,7 @@ vi.mock("survey-creator-react", () => ({
     saveSurveyFunc?: unknown;
     constructor() { creators.push(this as never); }
     getPlugin() { return undefined; }
+    addTab() {}
   },
   SurveyCreatorComponent: ({ creator }: { creator: { readOnly: boolean } }) =>
     <div>Survey Creator{creator.readOnly ? " (read-only)" : ""}</div>,

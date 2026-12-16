@@ -2478,6 +2478,20 @@ export type PersonOut = {
 };
 
 /**
+ * PicklistValue
+ */
+export type PicklistValue = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
+};
+
+/**
  * PoolChanges
  *
  * New totals per item type, e.g. {"quantities": {"12": 100, "13": 40}}.
@@ -3108,6 +3122,104 @@ export type RolledUpOut = {
      * Delivery Method
      */
     delivery_method: string;
+};
+
+/**
+ * SalesforceField
+ */
+export type SalesforceField = {
+    /**
+     * Name
+     *
+     * API name, e.g. License_Number__c
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Type
+     *
+     * Salesforce's type: string, textarea, boolean, picklist, multipicklist, reference, date, datetime, double, url…
+     */
+    type: string;
+    /**
+     * Length
+     *
+     * Most characters, for text fields
+     */
+    length: number | null;
+    /**
+     * Required
+     *
+     * Must have a value when a record is created
+     */
+    required: boolean;
+    /**
+     * Createable
+     */
+    createable: boolean;
+    /**
+     * Updateable
+     */
+    updateable: boolean;
+    /**
+     * Picklist
+     */
+    picklist: Array<PicklistValue>;
+    /**
+     * Reference To
+     */
+    reference_to: Array<string>;
+};
+
+/**
+ * SalesforceObject
+ */
+export type SalesforceObject = {
+    /**
+     * Name
+     *
+     * API name, e.g. DMV_Applications__c
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Custom
+     */
+    custom: boolean;
+};
+
+/**
+ * SalesforceObjectFields
+ */
+export type SalesforceObjectFields = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Fields
+     */
+    fields: Array<SalesforceField>;
+};
+
+/**
+ * SalesforceObjects
+ */
+export type SalesforceObjects = {
+    /**
+     * Objects
+     */
+    objects: Array<SalesforceObject>;
 };
 
 /**
@@ -8111,6 +8223,95 @@ export type ListBmpFormProfileFieldsResponses = {
 
 export type ListBmpFormProfileFieldsResponse = ListBmpFormProfileFieldsResponses[keyof ListBmpFormProfileFieldsResponses];
 
+export type ListSalesforceObjectsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Refresh
+         *
+         * Ask Salesforce again
+         */
+        refresh?: boolean;
+    };
+    url: '/v1/admin/bmpforms/salesforce/objects';
+};
+
+export type ListSalesforceObjectsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSalesforceObjectsError = ListSalesforceObjectsErrors[keyof ListSalesforceObjectsErrors];
+
+export type ListSalesforceObjectsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SalesforceObjects;
+};
+
+export type ListSalesforceObjectsResponse = ListSalesforceObjectsResponses[keyof ListSalesforceObjectsResponses];
+
+export type GetSalesforceObjectFieldsData = {
+    body?: never;
+    path: {
+        /**
+         * Name
+         *
+         * The object's API name
+         */
+        name: string;
+    };
+    query?: {
+        /**
+         * Refresh
+         *
+         * Ask Salesforce again
+         */
+        refresh?: boolean;
+    };
+    url: '/v1/admin/bmpforms/salesforce/objects/{name}';
+};
+
+export type GetSalesforceObjectFieldsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetSalesforceObjectFieldsError = GetSalesforceObjectFieldsErrors[keyof GetSalesforceObjectFieldsErrors];
+
+export type GetSalesforceObjectFieldsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SalesforceObjectFields;
+};
+
+export type GetSalesforceObjectFieldsResponse = GetSalesforceObjectFieldsResponses[keyof GetSalesforceObjectFieldsResponses];
+
+export type ListSalesforcePortalValuesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/bmpforms/salesforce/portal-values';
+};
+
+export type ListSalesforcePortalValuesResponses = {
+    /**
+     * Response Listsalesforceportalvalues
+     *
+     * Successful Response
+     */
+    200: Array<ProfileFieldChoice>;
+};
+
+export type ListSalesforcePortalValuesResponse = ListSalesforcePortalValuesResponses[keyof ListSalesforcePortalValuesResponses];
+
 export type ListBmpFormsData = {
     body?: never;
     path?: never;
@@ -8564,7 +8765,14 @@ export type UploadBmpFormAnswerFileData = {
          */
         entry_id: number;
     };
-    query?: never;
+    query?: {
+        /**
+         * Question
+         *
+         * The file question it's for: checked against its file types and size (422 `invalid_answer`)
+         */
+        question?: string | null;
+    };
     url: '/v1/bmpforms/entries/{entry_id}/files';
 };
 

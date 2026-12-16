@@ -6,7 +6,8 @@ import { useQuery } from "@tanstack/react-query";
 import type { HttpError } from "@refinedev/core";
 import * as sdk from "./generated/sdk.gen";
 import type {
-  BmpFormOut, BmpFormSummary, EmbeddedFormOut, FileOut, PortalCycleOut, VersionOut, VersionSummary,
+  BmpFormOut, BmpFormSummary, EmbeddedFormOut, FileOut, PortalCycleOut, SalesforceObjectFields, SalesforceObjects,
+  VersionOut, VersionSummary,
 } from "./generated/types.gen";
 import { toHttpError } from "./client";
 
@@ -37,6 +38,12 @@ export const bmpforms = {
   profileFields: () => run<{ value: string; label: string }[]>(sdk.listBmpFormProfileFields()),
   uploadImage: (id: number, file: File) =>
     run<FileOut>(sdk.uploadBmpFormImage({ path: { form_id: id }, body: { file } })),
+  // The Salesforce tab: objects and fields come from Salesforce through bmapi-server.
+  salesforceObjects: (refresh = false) =>
+    run<SalesforceObjects>(sdk.listSalesforceObjects({ query: { refresh } })),
+  salesforceObject: (name: string, refresh = false) =>
+    run<SalesforceObjectFields>(sdk.getSalesforceObjectFields({ path: { name }, query: { refresh } })),
+  portalValues: () => run<{ value: string; label: string }[]>(sdk.listSalesforcePortalValues()),
 };
 
 /** True when the API refused because the form is open for answers (it's read-only then). */
