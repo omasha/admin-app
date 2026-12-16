@@ -1,6 +1,8 @@
 import { NavLink as RouterNavLink, Outlet, useLocation } from "react-router";
 import { CanAccess, useGetIdentity, useLogout } from "@refinedev/core";
-import { AppShell, Badge, Box, Button, Group, NavLink, Stack, Text, Title } from "@mantine/core";
+import { useEffect } from "react";
+import { AppShell, Badge, Box, Burger, Button, Group, NavLink, Stack, Text, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 
 import { useOutboxSummary } from "../api/outbox";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -42,16 +44,23 @@ export function Layout() {
   const { data: identity } = useGetIdentity<Identity>();
   const { mutate: logout } = useLogout();
   const { pathname } = useLocation();
+  // On narrow screens the menu is hidden behind a button; it closes again once a page is picked.
+  const [menuOpen, { toggle: toggleMenu, close: closeMenu }] = useDisclosure(false);
+  useEffect(closeMenu, [pathname]);
   return (
-    <AppShell header={{ height: 56 }} navbar={{ width: 220, breakpoint: "sm" }} padding="lg">
+    <AppShell header={{ height: 56 }} navbar={{ width: 220, breakpoint: "sm", collapsed: { mobile: !menuOpen } }}
+              padding={{ base: "sm", sm: "lg" }}>
       <AppShell.Header px="md">
-        <Group h="100%" justify="space-between">
-          <Group gap="xs">
-            <Title order={4}>Burner Profiles Admin</Title>
-            <Badge variant="light" color="bmpOrange">prototype</Badge>
+        <Group h="100%" justify="space-between" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
+            <Burger opened={menuOpen} onClick={toggleMenu} hiddenFrom="sm" size="sm" aria-label="Menu" />
+            <Title order={4} style={{ whiteSpace: "nowrap" }}>
+              Burner Profiles Admin
+            </Title>
+            <Badge variant="light" color="bmpOrange" visibleFrom="xs">prototype</Badge>
           </Group>
-          <Group gap="sm">
-            <Text size="sm">{identity?.name}</Text>
+          <Group gap="sm" wrap="nowrap">
+            <Text size="sm" visibleFrom="md">{identity?.name}</Text>
             <Button size="xs" variant="default" onClick={() => logout()}>Log out</Button>
           </Group>
         </Group>

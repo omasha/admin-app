@@ -1,7 +1,7 @@
 // Widgets (API_ENDPOINTS §3): list, add, edit.
 
 import { useParams } from "react-router";
-import { Alert, Group, NumberInput, Select, Switch, TextInput } from "@mantine/core";
+import { Alert, SimpleGrid, NumberInput, Select, Switch, TextInput } from "@mantine/core";
 import type { WidgetIn, WidgetOut } from "../api/generated/types.gen";
 import { FormPage, orNull } from "../components/FormPage";
 import { ResourceList } from "../components/ResourceList";
@@ -66,11 +66,11 @@ export function WidgetForm({ action }: { action: "create" | "edit" }) {
   return (
     <FormPage title={action === "create" ? "Add widget" : "Edit widget"} backTo={`/${RESOURCE}`} backLabel="Widgets"
               onSubmit={onSubmit} loading={loading} saving={saving} loadError={loadError}>
-      <Group grow>
+      <SimpleGrid cols={{ base: 1, sm: 3 }}>
         <Select label="Type" required data={widgetTypes} allowDeselect={false} {...form.getInputProps("widget_type")} />
         <Select label="Placement" required data={placements} {...form.getInputProps("placement")} />
         <NumberInput label="Order" {...form.getInputProps("sort_order")} />
-      </Group>
+      </SimpleGrid>
       <TextInput label="Title" {...form.getInputProps("title")} />
       {v.widget_type === "html" ? (
         <RichTextField label="Body" value={v.html} onChange={(html) => form.setFieldValue("html", html)}

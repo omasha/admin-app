@@ -4,7 +4,7 @@
 
 import { useParams } from "react-router";
 import { useCan } from "@refinedev/core";
-import { Badge, Group, Text, TextInput } from "@mantine/core";
+import { Badge, SimpleGrid, Text, TextInput } from "@mantine/core";
 import type { PortalCycleIn, PortalCycleOut } from "../api/generated/types.gen";
 import { FormPage } from "../components/FormPage";
 import { ResourceList } from "../components/ResourceList";
@@ -58,12 +58,12 @@ export function CycleForm({ action }: { action: "create" | "edit" }) {
               onSubmit={onSubmit} loading={loading} saving={saving} loadError={loadError}>
       <TextInput label="Name" required description='The year of the event it leads up to, e.g. "2027"'
                  {...form.getInputProps("name")} />
-      <Group grow align="start">
+      <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <TextInput type="date" label="First day" required description="Usually just after the event"
                    {...form.getInputProps("starts_on")} />
         <TextInput type="date" label="Last day" required description="Usually just before the next event"
                    {...form.getInputProps("ends_on")} />
-      </Group>
+      </SimpleGrid>
       <Text size="xs" c="dimmed">
         New dates must still include every answer already sent in this cycle, and every BMP form's open and close dates in it.
       </Text>

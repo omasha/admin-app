@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { Alert, Anchor, Divider, Group, NumberInput, Select, Switch, Text, TextInput } from "@mantine/core";
+import { Alert, Anchor, Divider, Group, NumberInput, Select, SimpleGrid, Switch, Text, TextInput } from "@mantine/core";
 import { useAnswersThisCycle, useBmpFormChoices, useCycles } from "../api/bmpforms";
 import type { EmbeddedFormIn, EmbeddedFormOut } from "../api/generated/types.gen";
 import { FormPage, orNull } from "../components/FormPage";
@@ -114,37 +114,37 @@ export function EmbeddedFormForm({ action }: { action: "create" | "edit" }) {
     <FormPage title={action === "create" ? "Add embedded form" : "Edit embedded form"} backTo={`/${RESOURCE}`}
               backLabel="Embedded forms" onSubmit={onSubmit} loading={loading} saving={saving} loadError={loadError}>
       <TextInput label="Title" required {...form.getInputProps("title")} />
-      <Group grow>
+      <SimpleGrid cols={{ base: 1, sm: linkOnly || bmp ? 1 : 2 }}>
         <Select label="Source" required data={formSources} allowDeselect={false} {...form.getInputProps("source")} />
         {!linkOnly && !bmp && <Select label="Embed type" required data={embedTypes} {...form.getInputProps("embed_type")} />}
-      </Group>
+      </SimpleGrid>
       {bmp ? <BmpFormPicker entryId={action === "edit" ? Number(id) : undefined} value={v.bmpform_id}
                             error={form.errors.bmpform_id as string | undefined}
                             onChange={(value) => form.setFieldValue("bmpform_id", value)} />
         : <TextInput label={linkOnly ? "Link" : "Embed address"} required description="https://…"
                      {...form.getInputProps("embed_url")} />}
-      <Group grow align="start">
+      <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <TextInput label="URL path" required={!linkOnly}
                    description={v.url_path ? `Opens at /participate/${v.url_path} (people must log in)` : "Letters, digits, - and _"}
                    {...form.getInputProps("url_path")} />
         <TextInput label="Name in link"
-                   description={`The forms list links to it as “Fill out ${v.name_in_link?.trim() || v.title?.trim() || "…"}”${v.name_in_link?.trim() ? "" : " (the title, when this is empty)"}`}
+                   description="Shown in forms list"
                    {...form.getInputProps("name_in_link")} />
-      </Group>
+      </SimpleGrid>
       <RichTextField label="Instructions" description="Shown above the form"
                      value={v.instructions} onChange={(html) => form.setFieldValue("instructions", html)}
                      error={form.errors.instructions as string | undefined} />
 
       <Divider label="Dates" labelPosition="left" />
       {bmp && <CyclePicker opensAt={v.opens_at} onLimits={setLimits} />}
-      <Group grow align="start">
+      <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <TextInput type="datetime-local" label="Opens" {...limits} {...form.getInputProps("opens_at")} />
         <TextInput label="Opens (shown as)" placeholder="e.g. March 1 at noon PT" {...form.getInputProps("opens_label")} />
-      </Group>
-      <Group grow align="start">
+      </SimpleGrid>
+      <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <TextInput type="datetime-local" label="Closes" {...limits} {...form.getInputProps("closes_at")} />
         <TextInput label="Closes (shown as)" {...form.getInputProps("closes_label")} />
-      </Group>
+      </SimpleGrid>
       <Switch label="Closed" description="The portal says the form doesn't accept submissions, whatever the dates say"
               {...form.getInputProps("embed_closed", { type: "checkbox" })} />
       <Text size="xs" c="dimmed">Times are Pacific time, stored as typed.</Text>
@@ -154,11 +154,11 @@ export function EmbeddedFormForm({ action }: { action: "create" | "edit" }) {
         <Switch label="In the forms list" {...form.getInputProps("list_display", { type: "checkbox" })} />
         <Switch label="In the art forms list" {...form.getInputProps("list_art_display", { type: "checkbox" })} />
       </Group>
-      <Group grow align="start">
+      <SimpleGrid cols={{ base: 1, sm: bmp ? 2 : 3 }}>
         <NumberInput label="Order in lists" {...form.getInputProps("display_order")} />
         {!bmp && <NumberInput label="Frame height (px)" min={0} {...form.getInputProps("height")} />}
         <TextInput label="CSS class" {...form.getInputProps("css_class")} />
-      </Group>
+      </SimpleGrid>
       {/* BMP Forms fill questions from the profile on the server ("Fill from profile" in the builder). */}
       {!bmp && <TextInput label="Profile fields to pass in" description="Prefill, kept as today's comma-separated list"
                           {...form.getInputProps("profile_fields")} />}
