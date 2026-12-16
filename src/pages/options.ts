@@ -29,7 +29,6 @@ export const widgetTypes = [
 
 export const formSources = [
   { value: "surveygizmo", label: "Alchemer (SurveyGizmo)" },
-  { value: "salesforce", label: "Salesforce" },
   { value: "link-only", label: "Link only (not embedded)" },
   { value: "bmpforms", label: "BMP Forms (built here)" },
 ] satisfies Option<EmbeddedFormIn["source"]>[];

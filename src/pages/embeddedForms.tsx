@@ -127,7 +127,9 @@ export function EmbeddedFormForm({ action }: { action: "create" | "edit" }) {
         <TextInput label="URL path" required={!linkOnly}
                    description={v.url_path ? `Opens at /participate/${v.url_path} (people must log in)` : "Letters, digits, - and _"}
                    {...form.getInputProps("url_path")} />
-        <TextInput label="Name in link" {...form.getInputProps("name_in_link")} />
+        <TextInput label="Name in link"
+                   description={`The forms list links to it as “Fill out ${v.name_in_link?.trim() || v.title?.trim() || "…"}”${v.name_in_link?.trim() ? "" : " (the title, when this is empty)"}`}
+                   {...form.getInputProps("name_in_link")} />
       </Group>
       <RichTextField label="Instructions" description="Shown above the form"
                      value={v.instructions} onChange={(html) => form.setFieldValue("instructions", html)}

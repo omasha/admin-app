@@ -943,7 +943,7 @@ export type EmbeddedFormIn = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only' | 'bmpforms';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
@@ -1039,7 +1039,7 @@ export type EmbeddedFormOut = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only' | 'bmpforms';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
@@ -1180,7 +1180,7 @@ export type FormCard = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only' | 'bmpforms';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Url
      */
@@ -1939,6 +1939,67 @@ export type MyProfile = {
 };
 
 /**
+ * MySubmission
+ */
+export type MySubmission = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Title
+     *
+     * The forms-list entry's title
+     */
+    title: string;
+    cycle: PortalCycle;
+    /**
+     * Status Id
+     */
+    status_id: string | null;
+    /**
+     * Submitted At
+     *
+     * First sent (UTC)
+     */
+    submitted_at: string;
+    /**
+     * Updated At
+     *
+     * Last changed (UTC)
+     */
+    updated_at: string;
+    /**
+     * Url Path
+     *
+     * The form's page (/participate/{url_path}) while the answer can be seen there: this cycle's answer to a published entry. None otherwise
+     */
+    url_path: string | null;
+    /**
+     * Open
+     *
+     * Whether the answer can still be changed
+     */
+    open: boolean;
+};
+
+/**
+ * MySubmissions
+ */
+export type MySubmissions = {
+    /**
+     * Items
+     *
+     * Newest cycle first, then newest sent first
+     */
+    items: Array<MySubmission>;
+};
+
+/**
  * NewCycle
  */
 export type NewCycle = {
@@ -2642,7 +2703,7 @@ export type PortalForm = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only' | 'bmpforms';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
@@ -7209,7 +7270,7 @@ export type ListEmbeddedFormsData = {
         /**
          * Source
          */
-        source?: 'salesforce' | 'surveygizmo' | 'link-only' | 'bmpforms' | null;
+        source?: 'surveygizmo' | 'link-only' | 'bmpforms' | null;
         /**
          * Published
          */
@@ -8726,6 +8787,22 @@ export type GetMyLastCycleBmpFormAnswerResponses = {
 };
 
 export type GetMyLastCycleBmpFormAnswerResponse = GetMyLastCycleBmpFormAnswerResponses[keyof GetMyLastCycleBmpFormAnswerResponses];
+
+export type ListMyBmpFormAnswersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/bmpforms/responses/mine';
+};
+
+export type ListMyBmpFormAnswersResponses = {
+    /**
+     * Successful Response
+     */
+    200: MySubmissions;
+};
+
+export type ListMyBmpFormAnswersResponse = ListMyBmpFormAnswersResponses[keyof ListMyBmpFormAnswersResponses];
 
 export type SendMyBmpFormAnswerData = {
     body: AnswerIn;
