@@ -34,8 +34,8 @@ export const formSources = [
 ] satisfies Option<EmbeddedFormIn["source"]>[];
 
 export const embedTypes = [
-  { value: "iframe", label: "Frame (iframe)" },
-  { value: "jsembed", label: "Script embed" },
+  { value: "iframe", label: "Iframe" },
+  { value: "jsembed", label: "JS Embed" },
 ] satisfies Option<NonNullable<EmbeddedFormIn["embed_type"]>>[];
 
 // What each permission lets someone do (identity/models.py in portal-api-v2). Each includes
