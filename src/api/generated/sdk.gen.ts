@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddMemberData, AddMemberErrors, AddMemberResponses, CancelLowIncomeApplicationData, CancelLowIncomeApplicationErrors, CancelLowIncomeApplicationResponses, CheckAddressData, CheckAddressErrors, CheckAddressResponses, CreateContentBlockData, CreateContentBlockErrors, CreateContentBlockResponses, CreateDepartmentData, CreateDepartmentErrors, CreateDepartmentResponses, CreateEmbeddedFormData, CreateEmbeddedFormErrors, CreateEmbeddedFormResponses, CreateGrantData, CreateGrantErrors, CreateGrantResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreateServiceClientData, CreateServiceClientErrors, CreateServiceClientResponses, CreateWidgetData, CreateWidgetErrors, CreateWidgetResponses, DeleteContentBlockData, DeleteContentBlockErrors, DeleteContentBlockResponses, DeleteDepartmentData, DeleteDepartmentErrors, DeleteDepartmentResponses, DeleteEmbeddedFormData, DeleteEmbeddedFormErrors, DeleteEmbeddedFormResponses, DeleteGrantData, DeleteGrantErrors, DeleteGrantResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeleteServiceClientData, DeleteServiceClientErrors, DeleteServiceClientResponses, DeleteWidgetData, DeleteWidgetErrors, DeleteWidgetResponses, DismissOutboxRowData, DismissOutboxRowErrors, DismissOutboxRowResponses, ExportActivityLogData, ExportActivityLogErrors, ExportActivityLogResponses, ExportDepartmentsData, ExportDepartmentsErrors, ExportDepartmentsResponses, ExportGroupMembersData, ExportGroupMembersErrors, ExportGroupMembersResponses, ExportGroupsReportData, ExportGroupsReportErrors, ExportGroupsReportResponses, ExportGroupsWithItemsData, ExportGroupsWithItemsErrors, ExportGroupsWithItemsResponses, ExportGroupsWithoutMemberItemsData, ExportGroupsWithoutMemberItemsErrors, ExportGroupsWithoutMemberItemsResponses, ExportOwnerGroupMembersData, ExportOwnerGroupMembersErrors, ExportOwnerGroupMembersResponses, ExportTrsData, ExportTrsErrors, ExportTrsResponses, FlagMyAccountForDeletionData, FlagMyAccountForDeletionResponses, GetAllocatorSettingsData, GetAllocatorSettingsErrors, GetAllocatorSettingsResponses, GetAllocatorTileData, GetAllocatorTileErrors, GetAllocatorTileResponses, GetContentBlockData, GetContentBlockErrors, GetContentBlockResponses, GetDepartmentData, GetDepartmentErrors, GetDepartmentResponses, GetEmbeddedFormData, GetEmbeddedFormErrors, GetEmbeddedFormResponses, GetFormData, GetFormErrors, GetFormResponses, GetGroupData, GetGroupErrors, GetGroupResponses, GetMeData, GetMeResponses, GetMyAllocatorRolesData, GetMyAllocatorRolesErrors, GetMyAllocatorRolesResponses, GetMyProfileData, GetMyProfileResponses, GetOutboxRowData, GetOutboxRowErrors, GetOutboxRowResponses, GetOwnerGroupData, GetOwnerGroupErrors, GetOwnerGroupResponses, GetPeopleStatsData, GetPeopleStatsErrors, GetPeopleStatsResponses, GetServiceClientData, GetServiceClientErrors, GetServiceClientResponses, GetUserData, GetUserErrors, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, GetUserResponses, GetWidgetData, GetWidgetErrors, GetWidgetResponses, ListAffiliationsData, ListAffiliationsResponses, ListContentBlocksData, ListContentBlocksErrors, ListContentBlocksResponses, ListCyclesData, ListCyclesErrors, ListCyclesResponses, ListDepartmentsData, ListDepartmentsErrors, ListDepartmentsResponses, ListEmbeddedFormsData, ListEmbeddedFormsErrors, ListEmbeddedFormsResponses, ListFormsData, ListFormsErrors, ListFormsResponses, ListGrantsData, ListGrantsErrors, ListGrantsResponses, ListGroupMembersData, ListGroupMembersErrors, ListGroupMembersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListLowIncomeApplicationsData, ListLowIncomeApplicationsResponses, ListMyWidgetsData, ListMyWidgetsResponses, ListOutboxData, ListOutboxErrors, ListOutboxResponses, ListPublishedContentData, ListPublishedContentErrors, ListPublishedContentResponses, ListServiceClientsData, ListServiceClientsErrors, ListServiceClientsResponses, ListTemplatesData, ListTemplatesErrors, ListTemplatesResponses, ListWidgetsData, ListWidgetsErrors, ListWidgetsResponses, LockDepartmentData, LockDepartmentErrors, LockDepartmentResponses, LookupPersonData, LookupPersonErrors, LookupPersonResponses, MigrateMeData, MigrateMeResponses, OutboxSummaryData, OutboxSummaryResponses, PreviewServiceLookupData, PreviewServiceLookupErrors, PreviewServiceLookupResponses, RemoveMemberData, RemoveMemberErrors, RemoveMemberResponses, ReorderContentBlocksData, ReorderContentBlocksErrors, ReorderContentBlocksResponses, ResendOutboxRowData, ResendOutboxRowErrors, ResendOutboxRowResponses, ResendOutboxRowsData, ResendOutboxRowsErrors, ResendOutboxRowsResponses, SearchAllocatorData, SearchAllocatorErrors, SearchAllocatorResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, ServiceGetUserByBpguidData, ServiceGetUserByBpguidErrors, ServiceGetUserByBpguidResponses, ServiceGetUserByEmailData, ServiceGetUserByEmailErrors, ServiceGetUserByEmailResponses, SetDepartmentPoolsData, SetDepartmentPoolsErrors, SetDepartmentPoolsResponses, SetGroupDeliveryData, SetGroupDeliveryErrors, SetGroupDeliveryResponses, SetGroupPoolsData, SetGroupPoolsErrors, SetGroupPoolsResponses, SetMemberItemsData, SetMemberItemsErrors, SetMemberItemsResponses, SetUserPasswordData, SetUserPasswordErrors, SetUserPasswordResponses, SignUpData, SignUpErrors, SignUpResponses, StartCycleData, StartCycleErrors, StartCycleResponses, UnlockDepartmentData, UnlockDepartmentErrors, UnlockDepartmentResponses, UpdateAllocatorSettingsData, UpdateAllocatorSettingsErrors, UpdateAllocatorSettingsResponses, UpdateContentBlockData, UpdateContentBlockErrors, UpdateContentBlockResponses, UpdateDepartmentData, UpdateDepartmentErrors, UpdateDepartmentResponses, UpdateEmbeddedFormData, UpdateEmbeddedFormErrors, UpdateEmbeddedFormResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateMyProfileData, UpdateMyProfileErrors, UpdateMyProfileResponses, UpdateServiceClientData, UpdateServiceClientErrors, UpdateServiceClientResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UpdateWidgetData, UpdateWidgetErrors, UpdateWidgetResponses, UploadDeliveryMethodsData, UploadDeliveryMethodsErrors, UploadDeliveryMethodsResponses, UploadGroupsData, UploadGroupsErrors, UploadGroupsResponses, UploadMembersData, UploadMembersErrors, UploadMembersResponses, UploadTemplatesData, UploadTemplatesErrors, UploadTemplatesResponses } from './types.gen';
+import type { AddMemberData, AddMemberErrors, AddMemberResponses, CancelLowIncomeApplicationData, CancelLowIncomeApplicationErrors, CancelLowIncomeApplicationResponses, CheckAddressData, CheckAddressErrors, CheckAddressResponses, CloneBmpFormData, CloneBmpFormErrors, CloneBmpFormResponses, CreateBmpFormData, CreateBmpFormErrors, CreateBmpFormResponses, CreateContentBlockData, CreateContentBlockErrors, CreateContentBlockResponses, CreateDepartmentData, CreateDepartmentErrors, CreateDepartmentResponses, CreateEmbeddedFormData, CreateEmbeddedFormErrors, CreateEmbeddedFormResponses, CreateGrantData, CreateGrantErrors, CreateGrantResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreatePortalCycleData, CreatePortalCycleErrors, CreatePortalCycleResponses, CreateServiceClientData, CreateServiceClientErrors, CreateServiceClientResponses, CreateWidgetData, CreateWidgetErrors, CreateWidgetResponses, DeleteBmpFormData, DeleteBmpFormErrors, DeleteBmpFormResponseData, DeleteBmpFormResponseErrors, DeleteBmpFormResponseResponses, DeleteBmpFormResponses, DeleteContentBlockData, DeleteContentBlockErrors, DeleteContentBlockResponses, DeleteDepartmentData, DeleteDepartmentErrors, DeleteDepartmentResponses, DeleteEmbeddedFormData, DeleteEmbeddedFormErrors, DeleteEmbeddedFormResponses, DeleteGrantData, DeleteGrantErrors, DeleteGrantResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeletePortalCycleData, DeletePortalCycleErrors, DeletePortalCycleResponses, DeleteServiceClientData, DeleteServiceClientErrors, DeleteServiceClientResponses, DeleteWidgetData, DeleteWidgetErrors, DeleteWidgetResponses, DismissOutboxRowData, DismissOutboxRowErrors, DismissOutboxRowResponses, DownloadBmpFormFileData, DownloadBmpFormFileErrors, DownloadBmpFormFileResponses, ExportActivityLogData, ExportActivityLogErrors, ExportActivityLogResponses, ExportBmpFormResponsesData, ExportBmpFormResponsesErrors, ExportBmpFormResponsesResponses, ExportDepartmentsData, ExportDepartmentsErrors, ExportDepartmentsResponses, ExportGroupMembersData, ExportGroupMembersErrors, ExportGroupMembersResponses, ExportGroupsReportData, ExportGroupsReportErrors, ExportGroupsReportResponses, ExportGroupsWithItemsData, ExportGroupsWithItemsErrors, ExportGroupsWithItemsResponses, ExportGroupsWithoutMemberItemsData, ExportGroupsWithoutMemberItemsErrors, ExportGroupsWithoutMemberItemsResponses, ExportOwnerGroupMembersData, ExportOwnerGroupMembersErrors, ExportOwnerGroupMembersResponses, ExportTrsData, ExportTrsErrors, ExportTrsResponses, FlagMyAccountForDeletionData, FlagMyAccountForDeletionResponses, GetAllocatorSettingsData, GetAllocatorSettingsErrors, GetAllocatorSettingsResponses, GetAllocatorTileData, GetAllocatorTileErrors, GetAllocatorTileResponses, GetBmpFormData, GetBmpFormErrors, GetBmpFormResponseData, GetBmpFormResponseErrors, GetBmpFormResponseResponses, GetBmpFormResponses, GetBmpFormToFillData, GetBmpFormToFillErrors, GetBmpFormToFillResponses, GetBmpFormVersionData, GetBmpFormVersionErrors, GetBmpFormVersionResponses, GetContentBlockData, GetContentBlockErrors, GetContentBlockResponses, GetCurrentPortalCycleData, GetCurrentPortalCycleResponses, GetDepartmentData, GetDepartmentErrors, GetDepartmentResponses, GetEmbeddedFormData, GetEmbeddedFormErrors, GetEmbeddedFormResponses, GetFormData, GetFormErrors, GetFormResponses, GetGroupData, GetGroupErrors, GetGroupResponses, GetMeData, GetMeResponses, GetMyAllocatorRolesData, GetMyAllocatorRolesErrors, GetMyAllocatorRolesResponses, GetMyLastCycleBmpFormAnswerData, GetMyLastCycleBmpFormAnswerErrors, GetMyLastCycleBmpFormAnswerResponses, GetMyProfileData, GetMyProfileResponses, GetOutboxRowData, GetOutboxRowErrors, GetOutboxRowResponses, GetOwnerGroupData, GetOwnerGroupErrors, GetOwnerGroupResponses, GetPeopleStatsData, GetPeopleStatsErrors, GetPeopleStatsResponses, GetPortalCycleData, GetPortalCycleErrors, GetPortalCycleResponses, GetSalesforceObjectFieldsData, GetSalesforceObjectFieldsErrors, GetSalesforceObjectFieldsResponses, GetServiceClientData, GetServiceClientErrors, GetServiceClientResponses, GetUserData, GetUserErrors, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, GetUserResponses, GetWidgetData, GetWidgetErrors, GetWidgetResponses, ListAffiliationsData, ListAffiliationsResponses, ListBmpFormProfileFieldsData, ListBmpFormProfileFieldsResponses, ListBmpFormResponsesData, ListBmpFormResponsesErrors, ListBmpFormResponsesResponses, ListBmpFormsData, ListBmpFormsErrors, ListBmpFormsResponses, ListBmpFormVersionsData, ListBmpFormVersionsErrors, ListBmpFormVersionsResponses, ListContentBlocksData, ListContentBlocksErrors, ListContentBlocksResponses, ListCyclesData, ListCyclesErrors, ListCyclesResponses, ListDepartmentsData, ListDepartmentsErrors, ListDepartmentsResponses, ListEmbeddedFormsData, ListEmbeddedFormsErrors, ListEmbeddedFormsResponses, ListFormsData, ListFormsErrors, ListFormsResponses, ListGrantsData, ListGrantsErrors, ListGrantsResponses, ListGroupMembersData, ListGroupMembersErrors, ListGroupMembersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListLowIncomeApplicationsData, ListLowIncomeApplicationsResponses, ListMyBmpFormAnswersData, ListMyBmpFormAnswersResponses, ListMyWidgetsData, ListMyWidgetsResponses, ListOutboxData, ListOutboxErrors, ListOutboxResponses, ListPortalCyclesData, ListPortalCyclesErrors, ListPortalCyclesResponses, ListPublishedContentData, ListPublishedContentErrors, ListPublishedContentResponses, ListSalesforceObjectsData, ListSalesforceObjectsErrors, ListSalesforceObjectsResponses, ListSalesforcePortalValuesData, ListSalesforcePortalValuesResponses, ListServiceClientsData, ListServiceClientsErrors, ListServiceClientsResponses, ListTemplatesData, ListTemplatesErrors, ListTemplatesResponses, ListWidgetsData, ListWidgetsErrors, ListWidgetsResponses, LockDepartmentData, LockDepartmentErrors, LockDepartmentResponses, LookupPersonData, LookupPersonErrors, LookupPersonResponses, MigrateMeData, MigrateMeResponses, OutboxSummaryData, OutboxSummaryResponses, PreviewServiceLookupData, PreviewServiceLookupErrors, PreviewServiceLookupResponses, RemoveMemberData, RemoveMemberErrors, RemoveMemberResponses, RenameBmpFormData, RenameBmpFormErrors, RenameBmpFormResponses, ReorderContentBlocksData, ReorderContentBlocksErrors, ReorderContentBlocksResponses, ResendOutboxRowData, ResendOutboxRowErrors, ResendOutboxRowResponses, ResendOutboxRowsData, ResendOutboxRowsErrors, ResendOutboxRowsResponses, RestoreBmpFormVersionData, RestoreBmpFormVersionErrors, RestoreBmpFormVersionResponses, SaveBmpFormDefinitionData, SaveBmpFormDefinitionErrors, SaveBmpFormDefinitionResponses, SearchAllocatorData, SearchAllocatorErrors, SearchAllocatorResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SendMyBmpFormAnswerData, SendMyBmpFormAnswerErrors, SendMyBmpFormAnswerResponses, ServiceGetUserByBpguidData, ServiceGetUserByBpguidErrors, ServiceGetUserByBpguidResponses, ServiceGetUserByEmailData, ServiceGetUserByEmailErrors, ServiceGetUserByEmailResponses, SetDepartmentPoolsData, SetDepartmentPoolsErrors, SetDepartmentPoolsResponses, SetGroupDeliveryData, SetGroupDeliveryErrors, SetGroupDeliveryResponses, SetGroupPoolsData, SetGroupPoolsErrors, SetGroupPoolsResponses, SetMemberItemsData, SetMemberItemsErrors, SetMemberItemsResponses, SetUserPasswordData, SetUserPasswordErrors, SetUserPasswordResponses, SignUpData, SignUpErrors, SignUpResponses, StartCycleData, StartCycleErrors, StartCycleResponses, UnlockDepartmentData, UnlockDepartmentErrors, UnlockDepartmentResponses, UpdateAllocatorSettingsData, UpdateAllocatorSettingsErrors, UpdateAllocatorSettingsResponses, UpdateContentBlockData, UpdateContentBlockErrors, UpdateContentBlockResponses, UpdateDepartmentData, UpdateDepartmentErrors, UpdateDepartmentResponses, UpdateEmbeddedFormData, UpdateEmbeddedFormErrors, UpdateEmbeddedFormResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateMyProfileData, UpdateMyProfileErrors, UpdateMyProfileResponses, UpdatePortalCycleData, UpdatePortalCycleErrors, UpdatePortalCycleResponses, UpdateServiceClientData, UpdateServiceClientErrors, UpdateServiceClientResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UpdateWidgetData, UpdateWidgetErrors, UpdateWidgetResponses, UploadBmpFormAnswerFileData, UploadBmpFormAnswerFileErrors, UploadBmpFormAnswerFileResponses, UploadBmpFormImageData, UploadBmpFormImageErrors, UploadBmpFormImageResponses, UploadDeliveryMethodsData, UploadDeliveryMethodsErrors, UploadDeliveryMethodsResponses, UploadGroupsData, UploadGroupsErrors, UploadGroupsResponses, UploadMembersData, UploadMembersErrors, UploadMembersResponses, UploadTemplatesData, UploadTemplatesErrors, UploadTemplatesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -650,6 +650,8 @@ export const createEmbeddedForm = <ThrowOnError extends boolean = false>(options
 
 /**
  * Delete Form
+ *
+ * Refused (409) for a BMP Forms entry with answers in any cycle: unpublish it instead.
  */
 export const deleteEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<DeleteEmbeddedFormData, ThrowOnError>): RequestResult<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError>({ url: '/v1/admin/embedded-forms/{form_id}', ...options });
 
@@ -660,6 +662,8 @@ export const getEmbeddedForm = <ThrowOnError extends boolean = false>(options: O
 
 /**
  * Update Form
+ *
+ * A BMP Forms entry's form can't be switched while it has answers in the current cycle (409).
  */
 export const updateEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<UpdateEmbeddedFormData, ThrowOnError>): RequestResult<UpdateEmbeddedFormResponses, UpdateEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).put<UpdateEmbeddedFormResponses, UpdateEmbeddedFormErrors, ThrowOnError>({
     url: '/v1/admin/embedded-forms/{form_id}',
@@ -765,3 +769,275 @@ export const getOutboxRow = <ThrowOnError extends boolean = false>(options: Opti
  * Resend One
  */
 export const resendOutboxRow = <ThrowOnError extends boolean = false>(options: Options<ResendOutboxRowData, ThrowOnError>): RequestResult<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError> => (options.client ?? client).post<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError>({ url: '/v1/admin/outbox/{outbox_id}/resend', ...options });
+
+/**
+ * Get Current
+ */
+export const getCurrentPortalCycle = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentPortalCycleData, ThrowOnError>): RequestResult<GetCurrentPortalCycleResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetCurrentPortalCycleResponses, unknown, ThrowOnError>({ url: '/v1/cycles/current', ...options });
+
+/**
+ * List Cycles
+ *
+ * Newest first by default.
+ */
+export const listPortalCycles = <ThrowOnError extends boolean = false>(options?: Options<ListPortalCyclesData, ThrowOnError>): RequestResult<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError> => (options?.client ?? client).get<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError>({ url: '/v1/admin/cycles', ...options });
+
+/**
+ * Create Cycle
+ */
+export const createPortalCycle = <ThrowOnError extends boolean = false>(options: Options<CreatePortalCycleData, ThrowOnError>): RequestResult<CreatePortalCycleResponses, CreatePortalCycleErrors, ThrowOnError> => (options.client ?? client).post<CreatePortalCycleResponses, CreatePortalCycleErrors, ThrowOnError>({
+    url: '/v1/admin/cycles',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Cycle
+ */
+export const deletePortalCycle = <ThrowOnError extends boolean = false>(options: Options<DeletePortalCycleData, ThrowOnError>): RequestResult<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError> => (options.client ?? client).delete<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError>({ url: '/v1/admin/cycles/{cycle_id}', ...options });
+
+/**
+ * Get Cycle
+ */
+export const getPortalCycle = <ThrowOnError extends boolean = false>(options: Options<GetPortalCycleData, ThrowOnError>): RequestResult<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError> => (options.client ?? client).get<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError>({ url: '/v1/admin/cycles/{cycle_id}', ...options });
+
+/**
+ * Update Cycle
+ */
+export const updatePortalCycle = <ThrowOnError extends boolean = false>(options: Options<UpdatePortalCycleData, ThrowOnError>): RequestResult<UpdatePortalCycleResponses, UpdatePortalCycleErrors, ThrowOnError> => (options.client ?? client).put<UpdatePortalCycleResponses, UpdatePortalCycleErrors, ThrowOnError>({
+    url: '/v1/admin/cycles/{cycle_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Responses
+ *
+ * Newest first by default. Searching for a person lists their answers in every cycle. `q` isn't used.
+ */
+export const listBmpFormResponses = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormResponsesData, ThrowOnError>): RequestResult<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses', ...options });
+
+/**
+ * Export Csv
+ *
+ * One entry's answers in one cycle, oldest first: who and when, then one column per question
+ * across every form version answered that cycle (files and grouped answers as JSON).
+ */
+export const exportBmpFormResponses = <ThrowOnError extends boolean = false>(options: Options<ExportBmpFormResponsesData, ThrowOnError>): RequestResult<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError> => (options.client ?? client).get<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/export.csv', ...options });
+
+/**
+ * Delete Response
+ *
+ * The person can then send a new answer this cycle (with a new Status ID). The files uploaded
+ * with the submission are deleted with it.
+ */
+export const deleteBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormResponseData, ThrowOnError>): RequestResult<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/{response_id}', ...options });
+
+/**
+ * Get Response
+ */
+export const getBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormResponseData, ThrowOnError>): RequestResult<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/{response_id}', ...options });
+
+/**
+ * Profile Fields
+ *
+ * What a question can be filled in from ("Fill from profile" in the builder).
+ */
+export const listBmpFormProfileFields = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormProfileFieldsData, ThrowOnError>): RequestResult<ListBmpFormProfileFieldsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListBmpFormProfileFieldsResponses, unknown, ThrowOnError>({ url: '/v1/admin/bmpforms/profile-fields', ...options });
+
+/**
+ * Salesforce Objects
+ *
+ * The Salesforce objects a form's answers can be saved to (records can be created in them).
+ * 503 `salesforce_unavailable` when bmapi-server isn't set up or can't reach Salesforce.
+ */
+export const listSalesforceObjects = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforceObjectsData, ThrowOnError>): RequestResult<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError> => (options?.client ?? client).get<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/objects', ...options });
+
+/**
+ * Salesforce Object
+ *
+ * The fields of one Salesforce object that a mapping can write. 404 `not_found` for an unknown object.
+ */
+export const getSalesforceObjectFields = <ThrowOnError extends boolean = false>(options: Options<GetSalesforceObjectFieldsData, ThrowOnError>): RequestResult<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError> => (options.client ?? client).get<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/objects/{name}', ...options });
+
+/**
+ * Salesforce Portal Values
+ *
+ * What a mapping row can take from the portal itself (source "portal").
+ */
+export const listSalesforcePortalValues = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforcePortalValuesData, ThrowOnError>): RequestResult<ListSalesforcePortalValuesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListSalesforcePortalValuesResponses, unknown, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/portal-values', ...options });
+
+/**
+ * List Forms
+ *
+ * Most recently changed first by default. `q` searches the title.
+ */
+export const listBmpForms = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormsData, ThrowOnError>): RequestResult<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms', ...options });
+
+/**
+ * Create Form
+ *
+ * A new form, empty or imported from a SurveyJS JSON file. At any time.
+ */
+export const createBmpForm = <ThrowOnError extends boolean = false>(options: Options<CreateBmpFormData, ThrowOnError>): RequestResult<CreateBmpFormResponses, CreateBmpFormErrors, ThrowOnError> => (options.client ?? client).post<CreateBmpFormResponses, CreateBmpFormErrors, ThrowOnError>({
+    url: '/v1/admin/bmpforms',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Form
+ *
+ * Refused while the form is locked, while a forms-list entry shows it, or once any answer was given on it.
+ */
+export const deleteBmpForm = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormData, ThrowOnError>): RequestResult<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}', ...options });
+
+/**
+ * Get Form
+ */
+export const getBmpForm = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormData, ThrowOnError>): RequestResult<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}', ...options });
+
+/**
+ * Rename Form
+ *
+ * Changes the form's name in the builder's list only, not the title respondents see.
+ */
+export const renameBmpForm = <ThrowOnError extends boolean = false>(options: Options<RenameBmpFormData, ThrowOnError>): RequestResult<RenameBmpFormResponses, RenameBmpFormErrors, ThrowOnError> => (options.client ?? client).patch<RenameBmpFormResponses, RenameBmpFormErrors, ThrowOnError>({
+    url: '/v1/admin/bmpforms/{form_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Clone Form
+ *
+ * A copy with the same questions and images, called "Copy of …", with its own history.
+ * At any time, including while the original is open for answers.
+ */
+export const cloneBmpForm = <ThrowOnError extends boolean = false>(options: Options<CloneBmpFormData, ThrowOnError>): RequestResult<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError> => (options.client ?? client).post<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/clone', ...options });
+
+/**
+ * Save Definition
+ *
+ * The builder's autosave of the questions. 409 `form_locked` while the form is open for answers.
+ */
+export const saveBmpFormDefinition = <ThrowOnError extends boolean = false>(options: Options<SaveBmpFormDefinitionData, ThrowOnError>): RequestResult<SaveBmpFormDefinitionResponses, SaveBmpFormDefinitionErrors, ThrowOnError> => (options.client ?? client).put<SaveBmpFormDefinitionResponses, SaveBmpFormDefinitionErrors, ThrowOnError>({
+    url: '/v1/admin/bmpforms/{form_id}/definition',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List Versions
+ *
+ * Newest first.
+ */
+export const listBmpFormVersions = <ThrowOnError extends boolean = false>(options: Options<ListBmpFormVersionsData, ThrowOnError>): RequestResult<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError> => (options.client ?? client).get<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions', ...options });
+
+/**
+ * Get Version
+ */
+export const getBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormVersionData, ThrowOnError>): RequestResult<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}', ...options });
+
+/**
+ * Restore Version
+ *
+ * Puts an earlier version's questions back (the name stays). Refused while locked.
+ */
+export const restoreBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<RestoreBmpFormVersionData, ThrowOnError>): RequestResult<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).post<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}/restore', ...options });
+
+/**
+ * Upload Image
+ *
+ * An image used in the form's design. Anyone can see it (respondents' browsers load it without a
+ * login). Refused while the form is locked.
+ */
+export const uploadBmpFormImage = <ThrowOnError extends boolean = false>(options: Options<UploadBmpFormImageData, ThrowOnError>): RequestResult<UploadBmpFormImageResponses, UploadBmpFormImageErrors, ThrowOnError> => (options.client ?? client).post<UploadBmpFormImageResponses, UploadBmpFormImageErrors, ThrowOnError>({
+    ...formDataBodySerializer,
+    url: '/v1/admin/bmpforms/{form_id}/files',
+    ...options,
+    headers: {
+        'Content-Type': null,
+        ...options.headers
+    }
+});
+
+/**
+ * Get Form
+ *
+ * Also when the form is closed, so the page can show this cycle's answer read-only.
+ */
+export const getBmpFormToFill = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormToFillData, ThrowOnError>): RequestResult<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError>({ url: '/v1/bmpforms/entries/{entry_id}', ...options });
+
+/**
+ * Last Cycle
+ *
+ * For "Start from last cycle's answers". Nothing is saved: the person checks it and sends it.
+ */
+export const getMyLastCycleBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<GetMyLastCycleBmpFormAnswerData, ThrowOnError>): RequestResult<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).get<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError>({ url: '/v1/bmpforms/entries/{entry_id}/responses/last-cycle', ...options });
+
+/**
+ * My Answers
+ *
+ * For My History. A login without an account has none. The answers themselves aren't sent.
+ */
+export const listMyBmpFormAnswers = <ThrowOnError extends boolean = false>(options?: Options<ListMyBmpFormAnswersData, ThrowOnError>): RequestResult<ListMyBmpFormAnswersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListMyBmpFormAnswersResponses, unknown, ThrowOnError>({ url: '/v1/bmpforms/responses/mine', ...options });
+
+/**
+ * Send Answer
+ *
+ * The first send this cycle creates the answer (and its Status ID); later sends replace it, and give
+ * it a Status ID if it has none and the form now has a template.
+ * "Fill from profile" questions are set from the profile as it is now. 409 `form_closed` (with
+ * `reason`) when the form isn't taking answers; 409 `profile_incomplete` (with `missing`) when a
+ * required one has no value in the profile; 422 `invalid_answer` (with `errors: [{field, message}]`)
+ * when the answer breaks the form's own rules (answer_rules.py).
+ */
+export const sendMyBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<SendMyBmpFormAnswerData, ThrowOnError>): RequestResult<SendMyBmpFormAnswerResponses, SendMyBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).put<SendMyBmpFormAnswerResponses, SendMyBmpFormAnswerErrors, ThrowOnError>({
+    url: '/v1/bmpforms/entries/{entry_id}/responses/current',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Upload File
+ *
+ * A file for a file question. Only while the form is open. Only its uploader and forms admins can open it.
+ * The answer it's put in is checked again when it's sent.
+ */
+export const uploadBmpFormAnswerFile = <ThrowOnError extends boolean = false>(options: Options<UploadBmpFormAnswerFileData, ThrowOnError>): RequestResult<UploadBmpFormAnswerFileResponses, UploadBmpFormAnswerFileErrors, ThrowOnError> => (options.client ?? client).post<UploadBmpFormAnswerFileResponses, UploadBmpFormAnswerFileErrors, ThrowOnError>({
+    ...formDataBodySerializer,
+    url: '/v1/bmpforms/entries/{entry_id}/files',
+    ...options,
+    headers: {
+        'Content-Type': null,
+        ...options.headers
+    }
+});
+
+/**
+ * Downloadbmpformfile
+ *
+ * Images in a form's design: anyone, no login (respondents' browsers load them as images).
+ * A respondent's file: a login, as its uploader or a forms admin. Images are shown in the browser;
+ * every other file is downloaded.
+ */
+export const downloadBmpFormFile = <ThrowOnError extends boolean = false>(options: Options<DownloadBmpFormFileData, ThrowOnError>): RequestResult<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError> => (options.client ?? client).get<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError>({ url: '/v1/bmpforms/files/{file_id}', ...options });

@@ -100,50 +100,53 @@ export function ResourceList<T extends BaseRecord>({
         <Alert color="bmpRed" title="Couldn't load the list">{tableQuery.error?.message}</Alert>
       )}
 
-      <Table striped highlightOnHover withTableBorder>
-        <Table.Thead>
-          <Table.Tr>
-            {columns.map((c) => (
-              <Table.Th key={c.key} aria-sort={sortOrder(c.key) === "asc" ? "ascending" : sortOrder(c.key) === "desc" ? "descending" : undefined}>
-                {c.sortable ? (
-                  <UnstyledButton onClick={() => toggleSort(c.key)} fw={700}>
-                    {c.label} {sortOrder(c.key) === "asc" ? "▲" : sortOrder(c.key) === "desc" ? "▼" : ""}
-                  </UnstyledButton>
-                ) : c.label}
-              </Table.Th>
-            ))}
-            {(deleteLabel !== null || rowActions) && <Table.Th />}
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {result.data.map((row) => (
-            <Table.Tr key={String(row.id)}>
-              {columns.map((c, i) => (
-                <Table.Td key={c.key}>
-                  {i === 0 && linkTo ? (
-                    <Anchor component={Link} to={linkTo(row)}>
-                      {c.render ? c.render(row) : String(row[c.key] ?? "")}
-                    </Anchor>
-                  ) : c.render ? c.render(row) : String(row[c.key] ?? "")}
-                </Table.Td>
+      {/* Narrow screens: the table scrolls sideways inside its box, not the whole page. */}
+      <Table.ScrollContainer minWidth={640} type="native">
+        <Table striped highlightOnHover withTableBorder>
+          <Table.Thead>
+            <Table.Tr>
+              {columns.map((c) => (
+                <Table.Th key={c.key} aria-sort={sortOrder(c.key) === "asc" ? "ascending" : sortOrder(c.key) === "desc" ? "descending" : undefined}>
+                  {c.sortable ? (
+                    <UnstyledButton onClick={() => toggleSort(c.key)} fw={700}>
+                      {c.label} {sortOrder(c.key) === "asc" ? "▲" : sortOrder(c.key) === "desc" ? "▼" : ""}
+                    </UnstyledButton>
+                  ) : c.label}
+                </Table.Th>
               ))}
-              {(deleteLabel !== null || rowActions) && (
-                <Table.Td w={1}>
-                  <Group gap="xs" wrap="nowrap" justify="flex-end">
-                    {rowActions?.(row)}
-                    {deleteLabel !== null && (
-                      <DeleteButton resource={resource} id={row.id!} label={rowLabel(row)} verb={deleteLabel} onDeleted={onRowsChanged} />
-                    )}
-                  </Group>
-                </Table.Td>
-              )}
+              {(deleteLabel !== null || rowActions) && <Table.Th />}
             </Table.Tr>
-          ))}
-          {!tableQuery.isLoading && result.data.length === 0 && (
-            <Table.Tr><Table.Td colSpan={columns.length + (deleteLabel !== null || rowActions ? 1 : 0)}><Text c="dimmed">Nothing found.</Text></Table.Td></Table.Tr>
-          )}
-        </Table.Tbody>
-      </Table>
+          </Table.Thead>
+          <Table.Tbody>
+            {result.data.map((row) => (
+              <Table.Tr key={String(row.id)}>
+                {columns.map((c, i) => (
+                  <Table.Td key={c.key}>
+                    {i === 0 && linkTo ? (
+                      <Anchor component={Link} to={linkTo(row)}>
+                        {c.render ? c.render(row) : String(row[c.key] ?? "")}
+                      </Anchor>
+                    ) : c.render ? c.render(row) : String(row[c.key] ?? "")}
+                  </Table.Td>
+                ))}
+                {(deleteLabel !== null || rowActions) && (
+                  <Table.Td w={1}>
+                    <Group gap="xs" wrap="nowrap" justify="flex-end">
+                      {rowActions?.(row)}
+                      {deleteLabel !== null && (
+                        <DeleteButton resource={resource} id={row.id!} label={rowLabel(row)} verb={deleteLabel} onDeleted={onRowsChanged} />
+                      )}
+                    </Group>
+                  </Table.Td>
+                )}
+              </Table.Tr>
+            ))}
+            {!tableQuery.isLoading && result.data.length === 0 && (
+              <Table.Tr><Table.Td colSpan={columns.length + (deleteLabel !== null || rowActions ? 1 : 0)}><Text c="dimmed">Nothing found.</Text></Table.Td></Table.Tr>
+            )}
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
 
       <Group justify="space-between">
         <Text size="sm" c="dimmed">{result.total ?? 0} in all</Text>

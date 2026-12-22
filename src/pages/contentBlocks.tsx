@@ -10,7 +10,7 @@
 // people already.
 
 import { Link, useParams } from "react-router";
-import { Alert, Badge, Button, Group, NumberInput, Select, Switch, TextInput } from "@mantine/core";
+import { Alert, Badge, Button, SimpleGrid, NumberInput, Select, Switch, TextInput } from "@mantine/core";
 import type { ContentBlockIn, ContentBlockOut } from "../api/generated/types.gen";
 import { FormPage, orNull } from "../components/FormPage";
 import { ResourceList } from "../components/ResourceList";
@@ -113,13 +113,13 @@ export function ContentBlockForm({ action }: { action: "create" | "edit" }) {
   return (
     <FormPage title={action === "create" ? "Add content block" : "Edit content block"} backTo={`/${RESOURCE}`}
               backLabel="Content blocks" onSubmit={onSubmit} loading={loading} saving={saving} loadError={loadError}>
-      <Group grow>
+      <SimpleGrid cols={{ base: 1, sm: 3 }}>
         <Select label="Type" data={blockTypes} allowDeselect={false} {...form.getInputProps("block_type")}
                 onChange={setType} />
         <Select label="Placement" required data={placements} {...form.getInputProps("placement")}
                 onChange={setPlacement} />
         <NumberInput label="Order" {...form.getInputProps("sort_order")} />
-      </Group>
+      </SimpleGrid>
       {isButton && (
         <Alert color="bmpBlue">
           Shows on the portal's home page, on the photo, to people who are logged in. With several buttons, the

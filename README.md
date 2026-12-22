@@ -18,7 +18,8 @@ Each one includes the ones above it in this table, and the menu shows only what 
 |---|---|---|
 | `fuser` | People | search for accounts (a form, never a list of everyone), open the account summary |
 | `fuser_details` | People | also see the whole profile (view only); change a person's username, email or password (sent to Okta) |
-| `staff_admin` | everything | content, forms, Permissions, and all of the above |
+| `forms_admin` | Embedded forms, BMP Forms, Submissions, Cycles | build BMP forms, see and search every submission, manage the Embedded forms list, see the cycles. Nothing else (it doesn't include `fuser`) |
+| `staff_admin` | everything | content, forms, cycles, Permissions, and all of the above |
 
 "/" opens the first section the person may use. Someone with no permission gets "No access". The
 API refuses them too; hiding things here is only a convenience. Staff admins give and remove
@@ -43,6 +44,13 @@ npm run typecheck                                                     # does the
 ```
 
 Don't edit `src/api/generated`.
+
+## BMP Forms and SurveyJS
+
+The builder uses SurveyJS **Survey Creator**, which is paid: set `VITE_SURVEYJS_LICENSE_KEY` in
+`.env.local` (without it the builder works but shows a SurveyJS notice; production needs a licence).
+The SurveyJS pages load only when opened, so the rest of the app doesn't carry them. In the tests,
+Survey Creator is replaced by a stand-in (tests/bmpforms.test.tsx).
 
 ## Test and build
 
@@ -76,6 +84,15 @@ src/
                           on or off, delete it, and "Try a lookup": an email or bpguid shows what the system would
                           receive, address fields included (staff admins). Only records it in the API; the Okta side is made in Okta
   pages/outbox.tsx        Failed syncs: the outbox's failed rows, Resend (one, or all for a system), Dismiss, and the menu badge (staff admins)
+  pages/bmpforms/          BMP Forms (../surveyjs/BMPFORMS_PLAN.md), forms admins:
+    list.tsx              the builder's forms: new, import a JSON file, clone, "Locked" while open for answers
+    builder.tsx           SurveyJS Survey Creator (autosave; read-only while locked, with the reason)
+    history.tsx           saved versions with a preview, and restore
+    submissions.tsx       every answer: search by email or bpguid, filter by form and cycle, CSV download
+    submissions-show.tsx  one answer, read-only in the form as the person saw it, and delete
+    FormView.tsx          a form shown read-only (fetches respondents' files with the login)
+    CycleWarning.tsx      "no cycle is current" / "the cycle ends soon and the next isn't set up"
+  pages/cycles.tsx        Cycles: the portal's cycles; staff admins change them, forms admins see them
   pages/stats.tsx         Statistics: counts of people by year attended, country, state (staff admins);
                           pick filters and a "break down by", get a total and a table with bars
 ```

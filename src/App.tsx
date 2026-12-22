@@ -1,8 +1,10 @@
 // The admin app: Refine (data, login, permissions) + Mantine 8 screens + react-router.
 
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 import { Authenticated, CanAccess, Refine, type NotificationProvider } from "@refinedev/core";
 import routerProvider, { UnsavedChangesNotifier } from "@refinedev/react-router";
+import { Loader } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 
 import { dataProvider } from "./api/dataProvider";
@@ -11,6 +13,9 @@ import { Layout } from "./components/Layout";
 import { NotFound } from "./components/NotFound";
 import { LoginCallback, LoginPage, NoAccess, StartPage } from "./pages/auth";
 import { ArrangeBlocks } from "./pages/arrangeBlocks";
+import { BmpFormList } from "./pages/bmpforms/list";
+import { SubmissionList } from "./pages/bmpforms/submissions";
+import { CycleForm, CycleList } from "./pages/cycles";
 import { ContentBlockForm, ContentBlockList } from "./pages/contentBlocks";
 import { EmbeddedFormForm, EmbeddedFormList } from "./pages/embeddedForms";
 import { GrantCreate, GrantList } from "./pages/grants";
@@ -19,6 +24,11 @@ import { OutboxList } from "./pages/outbox";
 import { StatsPage } from "./pages/stats";
 import { UserEdit, UserList, UserPassword, UserShow } from "./pages/users";
 import { WidgetForm, WidgetList } from "./pages/widgets";
+
+// The pages with SurveyJS in them load only when opened: the builder is several megabytes.
+const BmpFormBuilder = lazy(() => import("./pages/bmpforms/builder").then((m) => ({ default: m.BmpFormBuilder })));
+const BmpFormHistory = lazy(() => import("./pages/bmpforms/history").then((m) => ({ default: m.BmpFormHistory })));
+const SubmissionShow = lazy(() => import("./pages/bmpforms/submissions-show").then((m) => ({ default: m.SubmissionShow })));
 
 // Refine's success/error messages, shown as Mantine notifications.
 const notificationProvider: NotificationProvider = {
@@ -65,6 +75,9 @@ export function App() {
           { name: "grants", list: "/grants", create: "/grants/create" },
           { name: "stats", list: "/stats" },
           { name: "outbox", list: "/outbox" },
+          { name: "bmpforms", list: "/bmpforms", edit: "/bmpforms/edit/:id" },
+          { name: "bmpforms-responses", list: "/bmpforms-responses", show: "/bmpforms-responses/show/:id" },
+          { name: "cycles", list: "/cycles", create: "/cycles/create", edit: "/cycles/edit/:id" },
         ]}
         options={{ syncWithLocation: true, warnWhenUnsavedChanges: true, disableTelemetry: true }}
       >
@@ -113,6 +126,26 @@ export function App() {
             </Route>
             <Route path="/outbox" element={<Guarded resource="outbox" action="list" />}>
               <Route index element={<OutboxList />} />
+            </Route>
+            <Route path="/bmpforms" element={<Guarded resource="bmpforms" action="list" />}>
+              <Route index element={<BmpFormList />} />
+              <Route path="edit/:id" element={<Suspense fallback={<Loader />}><BmpFormBuilder /></Suspense>} />
+              <Route path="history/:id" element={<Suspense fallback={<Loader />}><BmpFormHistory /></Suspense>} />
+            </Route>
+            <Route path="/bmpforms-responses" element={<Guarded resource="bmpforms-responses" action="list" />}>
+              <Route index element={<SubmissionList />} />
+              <Route path="show/:id" element={<Suspense fallback={<Loader />}><SubmissionShow /></Suspense>} />
+            </Route>
+            <Route path="/cycles">
+              <Route element={<Guarded resource="cycles" action="list" />}>
+                <Route index element={<CycleList />} />
+              </Route>
+              <Route element={<Guarded resource="cycles" action="create" />}>
+                <Route path="create" element={<CycleForm action="create" />} />
+              </Route>
+              <Route element={<Guarded resource="cycles" action="edit" />}>
+                <Route path="edit/:id" element={<CycleForm action="edit" />} />
+              </Route>
             </Route>
             <Route path="/stats" element={<Guarded resource="stats" action="list" />}>
               <Route index element={<StatsPage />} />

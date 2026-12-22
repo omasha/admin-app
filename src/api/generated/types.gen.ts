@@ -199,6 +199,46 @@ export type AllocatorGroupLink = {
 };
 
 /**
+ * AnswerIn
+ */
+export type AnswerIn = {
+    /**
+     * Data
+     */
+    data: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * AnsweredVersion
+ */
+export type AnsweredVersion = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Form Id
+     */
+    form_id: number;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Saved At
+     */
+    saved_at: string;
+    /**
+     * Definition
+     */
+    definition: {
+        [key: string]: unknown;
+    };
+};
+
+/**
  * AssignedIn
  */
 export type AssignedIn = {
@@ -258,6 +298,216 @@ export type BlockOrder = {
      * Every block in the placement, first to last
      */
     ids: Array<number>;
+};
+
+/**
+ * BmpFormCreate
+ */
+export type BmpFormCreate = {
+    /**
+     * Definition
+     *
+     * SurveyJS JSON. Leave out for an empty form; give it to import one.
+     */
+    definition?: {
+        [key: string]: unknown;
+    } | null;
+};
+
+/**
+ * BmpFormOut
+ */
+export type BmpFormOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Created By Name
+     */
+    created_by_name: string | null;
+    /**
+     * None if it wasn't cloned, or its original was deleted
+     */
+    cloned_from: FormRef | null;
+    /**
+     * Entries
+     *
+     * The portal forms-list entries that show this form
+     */
+    entries: Array<FormRef>;
+    /**
+     * Set while the form is open for answers: it can't be changed then
+     */
+    locked: Lock | null;
+    /**
+     * Answers
+     *
+     * Answers given on any version of this form, in any cycle
+     */
+    answers: number;
+    /**
+     * Definition
+     */
+    definition: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * BmpFormRename
+ */
+export type BmpFormRename = {
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
+ * BmpFormSummary
+ */
+export type BmpFormSummary = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+    /**
+     * Created By Name
+     */
+    created_by_name: string | null;
+    /**
+     * None if it wasn't cloned, or its original was deleted
+     */
+    cloned_from: FormRef | null;
+    /**
+     * Entries
+     *
+     * The portal forms-list entries that show this form
+     */
+    entries: Array<FormRef>;
+    /**
+     * Set while the form is open for answers: it can't be changed then
+     */
+    locked: Lock | null;
+    /**
+     * Answers
+     *
+     * Answers given on any version of this form, in any cycle
+     */
+    answers: number;
+};
+
+/**
+ * BmpFormToFill
+ */
+export type BmpFormToFill = {
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Title
+     *
+     * The forms-list entry's title
+     */
+    title: string;
+    /**
+     * Definition
+     *
+     * SurveyJS JSON
+     */
+    definition: {
+        [key: string]: unknown;
+    };
+    /**
+     * Open
+     *
+     * Whether answers are taken now
+     */
+    open: boolean;
+    /**
+     * Closed Reason
+     */
+    closed_reason: 'no_cycle' | 'not_published' | 'marked_closed' | 'no_dates' | 'not_open_yet' | 'closed' | null;
+    /**
+     * Closed Text
+     */
+    closed_text: string | null;
+    /**
+     * Opens At
+     *
+     * Portal time zone, as entered in admin-app
+     */
+    opens_at: string | null;
+    /**
+     * Closes At
+     */
+    closes_at: string | null;
+    /**
+     * The current cycle; None between cycles
+     */
+    cycle: PortalCycle | null;
+    /**
+     * This person's answer this cycle
+     */
+    answer: MyAnswer | null;
+    /**
+     * Has Last Cycle Answer
+     */
+    has_last_cycle_answer: boolean;
+    /**
+     * Prefill
+     *
+     * {question name: value} for "Fill from profile" questions: set them in the form (they win over a saved answer's values). The server sets them again when the answer is sent
+     */
+    prefill: {
+        [key: string]: string;
+    };
+};
+
+/**
+ * Body_uploadBmpFormAnswerFile
+ */
+export type BodyUploadBmpFormAnswerFile = {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
+ * Body_uploadBmpFormImage
+ */
+export type BodyUploadBmpFormImage = {
+    /**
+     * File
+     */
+    file: Blob | File;
 };
 
 /**
@@ -409,6 +659,20 @@ export type ContentBlockOut = {
 };
 
 /**
+ * CurrentPortalCycles
+ */
+export type CurrentPortalCycles = {
+    /**
+     * None between cycles: then every BMP form is closed
+     */
+    current: PortalCycle | null;
+    /**
+     * "Last cycle": the one before the current one
+     */
+    previous: PortalCycle | null;
+};
+
+/**
  * CurrentUser
  */
 export type CurrentUser = {
@@ -512,6 +776,18 @@ export type CycleTimes = {
      * Allocator closed for the season.
      */
     closes_at: string;
+};
+
+/**
+ * DefinitionIn
+ */
+export type DefinitionIn = {
+    /**
+     * Definition
+     */
+    definition: {
+        [key: string]: unknown;
+    };
 };
 
 /**
@@ -667,15 +943,23 @@ export type EmbeddedFormIn = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
     embed_type?: 'iframe' | 'jsembed' | null;
     /**
      * Embed Url
+     *
+     * Required unless the source is bmpforms
      */
-    embed_url: string;
+    embed_url?: string | null;
+    /**
+     * Bmpform Id
+     *
+     * The BMP form to show: required for source bmpforms, else empty
+     */
+    bmpform_id?: number | null;
     /**
      * Url Path
      *
@@ -755,15 +1039,23 @@ export type EmbeddedFormOut = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
     embed_type: 'iframe' | 'jsembed' | null;
     /**
      * Embed Url
+     *
+     * Required unless the source is bmpforms
      */
-    embed_url: string;
+    embed_url: string | null;
+    /**
+     * Bmpform Id
+     *
+     * The BMP form to show: required for source bmpforms, else empty
+     */
+    bmpform_id: number | null;
     /**
      * Url Path
      *
@@ -841,6 +1133,32 @@ export type EmbeddedFormOut = {
 };
 
 /**
+ * FileOut
+ */
+export type FileOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Content Type
+     */
+    content_type: string;
+    /**
+     * Size
+     */
+    size: number;
+    /**
+     * Url
+     */
+    url: string;
+};
+
+/**
  * FormCard
  *
  * What the listing card shows, for anyone. No embed address (except a link-only form's link, which is
@@ -862,7 +1180,7 @@ export type FormCard = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Url
      */
@@ -914,6 +1232,20 @@ export type FormCard = {
 };
 
 /**
+ * FormRef
+ */
+export type FormRef = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+};
+
+/**
  * GrantIn
  */
 export type GrantIn = {
@@ -924,7 +1256,7 @@ export type GrantIn = {
     /**
      * Permission
      */
-    permission: 'staff_admin' | 'fuser' | 'fuser_details';
+    permission: 'staff_admin' | 'fuser' | 'fuser_details' | 'forms_admin';
 };
 
 /**
@@ -938,7 +1270,7 @@ export type GrantOut = {
     /**
      * Permission
      */
-    permission: 'staff_admin' | 'fuser' | 'fuser_details';
+    permission: 'staff_admin' | 'fuser' | 'fuser_details' | 'forms_admin';
     user: PersonBrief;
     granted_by: PersonBrief | null;
     /**
@@ -1218,6 +1550,25 @@ export type ItemWarnings = {
 };
 
 /**
+ * LastCycleAnswer
+ */
+export type LastCycleAnswer = {
+    cycle: PortalCycle;
+    /**
+     * Data
+     *
+     * Uploaded files are left out: file questions start empty
+     */
+    data: {
+        [key: string]: unknown;
+    };
+    /**
+     * Submitted At
+     */
+    submitted_at: string;
+};
+
+/**
  * LifApplication
  */
 export type LifApplication = {
@@ -1255,6 +1606,28 @@ export type LifApplications = {
      * Synced At
      */
     synced_at: string;
+};
+
+/**
+ * Lock
+ */
+export type Lock = {
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Entry Title
+     */
+    entry_title: string;
+    /**
+     * Closes At
+     */
+    closes_at: string;
+    /**
+     * Detail
+     */
+    detail: string;
 };
 
 /**
@@ -1442,6 +1815,30 @@ export type MigrationResult = {
 };
 
 /**
+ * MyAnswer
+ */
+export type MyAnswer = {
+    /**
+     * Data
+     */
+    data: {
+        [key: string]: unknown;
+    };
+    /**
+     * Submitted At
+     *
+     * First sent (UTC)
+     */
+    submitted_at: string;
+    /**
+     * Updated At
+     *
+     * Last changed (UTC)
+     */
+    updated_at: string;
+};
+
+/**
  * MyProfile
  *
  * The person's own account and profile: the portal's profile fields, decrypted.
@@ -1539,6 +1936,67 @@ export type MyProfile = {
      * Flagged For Deletion
      */
     flagged_for_deletion: boolean;
+};
+
+/**
+ * MySubmission
+ */
+export type MySubmission = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Title
+     *
+     * The forms-list entry's title
+     */
+    title: string;
+    cycle: PortalCycle;
+    /**
+     * Status Id
+     */
+    status_id: string | null;
+    /**
+     * Submitted At
+     *
+     * First sent (UTC)
+     */
+    submitted_at: string;
+    /**
+     * Updated At
+     *
+     * Last changed (UTC)
+     */
+    updated_at: string;
+    /**
+     * Url Path
+     *
+     * The form's page (/participate/{url_path}) while the answer can be seen there: this cycle's answer to a published entry. None otherwise
+     */
+    url_path: string | null;
+    /**
+     * Open
+     *
+     * Whether the answer can still be changed
+     */
+    open: boolean;
+};
+
+/**
+ * MySubmissions
+ */
+export type MySubmissions = {
+    /**
+     * Items
+     *
+     * Newest cycle first, then newest sent first
+     */
+    items: Array<MySubmission>;
 };
 
 /**
@@ -1781,6 +2239,20 @@ export type OwnerGroupOut = {
 };
 
 /**
+ * Page[BmpFormSummary]
+ */
+export type PageBmpFormSummary = {
+    /**
+     * Items
+     */
+    items: Array<BmpFormSummary>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
  * Page[ContentBlockOut]
  */
 export type PageContentBlockOut = {
@@ -1851,6 +2323,20 @@ export type PageOutboxOut = {
 };
 
 /**
+ * Page[PortalCycleOut]
+ */
+export type PagePortalCycleOut = {
+    /**
+     * Items
+     */
+    items: Array<PortalCycleOut>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
  * Page[PublicBlock]
  */
 export type PagePublicBlock = {
@@ -1872,6 +2358,20 @@ export type PageServiceClientOut = {
      * Items
      */
     items: Array<ServiceClientOut>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
+ * Page[SubmissionRow]
+ */
+export type PageSubmissionRow = {
+    /**
+     * Items
+     */
+    items: Array<SubmissionRow>;
     /**
      * Total
      */
@@ -1936,6 +2436,28 @@ export type PeopleStats = {
      * Counts from 1 to small-1 are sent as null
      */
     small: number;
+};
+
+/**
+ * Person
+ */
+export type Person = {
+    /**
+     * User Id
+     */
+    user_id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Bpguid
+     */
+    bpguid: string;
 };
 
 /**
@@ -2017,6 +2539,20 @@ export type PersonOut = {
 };
 
 /**
+ * PicklistValue
+ */
+export type PicklistValue = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
+};
+
+/**
  * PoolChanges
  *
  * New totals per item type, e.g. {"quantities": {"12": 100, "13": 40}}.
@@ -2061,6 +2597,92 @@ export type PoolOut = {
 };
 
 /**
+ * PortalCycle
+ */
+export type PortalCycle = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Starts On
+     */
+    starts_on: string;
+    /**
+     * Ends On
+     */
+    ends_on: string;
+};
+
+/**
+ * PortalCycleIn
+ */
+export type PortalCycleIn = {
+    /**
+     * Name
+     *
+     * Usually the year of the event it leads up to, e.g. "2027"
+     */
+    name: string;
+    /**
+     * Starts On
+     *
+     * First day, included (portal time zone)
+     */
+    starts_on: string;
+    /**
+     * Ends On
+     *
+     * Last day, included (portal time zone)
+     */
+    ends_on: string;
+};
+
+/**
+ * PortalCycleOut
+ */
+export type PortalCycleOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Starts On
+     */
+    starts_on: string;
+    /**
+     * Ends On
+     */
+    ends_on: string;
+    /**
+     * Is Current
+     */
+    is_current: boolean;
+    /**
+     * Answers
+     *
+     * BMP Forms answers given in this cycle
+     */
+    answers: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
  * PortalForm
  *
  * What the portal needs to show a form (no admin-only fields).
@@ -2081,7 +2703,7 @@ export type PortalForm = {
     /**
      * Source
      */
-    source: 'salesforce' | 'surveygizmo' | 'link-only';
+    source: 'surveygizmo' | 'link-only' | 'bmpforms';
     /**
      * Embed Type
      */
@@ -2089,7 +2711,7 @@ export type PortalForm = {
     /**
      * Embed Url
      */
-    embed_url: string;
+    embed_url: string | null;
     /**
      * Url Path
      */
@@ -2267,6 +2889,20 @@ export type ProfileDetails = {
      * Updated At
      */
     updated_at: string;
+};
+
+/**
+ * ProfileFieldChoice
+ */
+export type ProfileFieldChoice = {
+    /**
+     * Value
+     */
+    value: string;
+    /**
+     * Label
+     */
+    label: string;
 };
 
 /**
@@ -2550,6 +3186,104 @@ export type RolledUpOut = {
 };
 
 /**
+ * SalesforceField
+ */
+export type SalesforceField = {
+    /**
+     * Name
+     *
+     * API name, e.g. License_Number__c
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Type
+     *
+     * Salesforce's type: string, textarea, boolean, picklist, multipicklist, reference, date, datetime, double, url…
+     */
+    type: string;
+    /**
+     * Length
+     *
+     * Most characters, for text fields
+     */
+    length: number | null;
+    /**
+     * Required
+     *
+     * Must have a value when a record is created
+     */
+    required: boolean;
+    /**
+     * Createable
+     */
+    createable: boolean;
+    /**
+     * Updateable
+     */
+    updateable: boolean;
+    /**
+     * Picklist
+     */
+    picklist: Array<PicklistValue>;
+    /**
+     * Reference To
+     */
+    reference_to: Array<string>;
+};
+
+/**
+ * SalesforceObject
+ */
+export type SalesforceObject = {
+    /**
+     * Name
+     *
+     * API name, e.g. DMV_Applications__c
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Custom
+     */
+    custom: boolean;
+};
+
+/**
+ * SalesforceObjectFields
+ */
+export type SalesforceObjectFields = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Label
+     */
+    label: string;
+    /**
+     * Fields
+     */
+    fields: Array<SalesforceField>;
+};
+
+/**
+ * SalesforceObjects
+ */
+export type SalesforceObjects = {
+    /**
+     * Objects
+     */
+    objects: Array<SalesforceObject>;
+};
+
+/**
  * SearchResult
  */
 export type SearchResult = {
@@ -2820,6 +3554,106 @@ export type StatRow = {
 };
 
 /**
+ * SubmissionOut
+ */
+export type SubmissionOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Entry Title
+     */
+    entry_title: string;
+    /**
+     * Cycle Id
+     */
+    cycle_id: number;
+    /**
+     * Cycle Name
+     */
+    cycle_name: string;
+    person: Person;
+    /**
+     * Status Id
+     *
+     * Made from the form's Response ID template; kept when the answer changes
+     */
+    status_id: string | null;
+    /**
+     * Submitted At
+     *
+     * First sent (UTC)
+     */
+    submitted_at: string;
+    /**
+     * Updated At
+     *
+     * Last changed (UTC)
+     */
+    updated_at: string;
+    /**
+     * Data
+     */
+    data: {
+        [key: string]: unknown;
+    };
+    /**
+     * The form as the person saw it, to show the answer in
+     */
+    form_version: AnsweredVersion;
+};
+
+/**
+ * SubmissionRow
+ */
+export type SubmissionRow = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Entry Id
+     */
+    entry_id: number;
+    /**
+     * Entry Title
+     */
+    entry_title: string;
+    /**
+     * Cycle Id
+     */
+    cycle_id: number;
+    /**
+     * Cycle Name
+     */
+    cycle_name: string;
+    person: Person;
+    /**
+     * Status Id
+     *
+     * Made from the form's Response ID template; kept when the answer changes
+     */
+    status_id: string | null;
+    /**
+     * Submitted At
+     *
+     * First sent (UTC)
+     */
+    submitted_at: string;
+    /**
+     * Updated At
+     *
+     * Last changed (UTC)
+     */
+    updated_at: string;
+};
+
+/**
  * TemplateList
  */
 export type TemplateList = {
@@ -3027,6 +3861,64 @@ export type ValidationError = {
     ctx?: {
         [key: string]: unknown;
     };
+};
+
+/**
+ * VersionOut
+ */
+export type VersionOut = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Saved At
+     */
+    saved_at: string;
+    /**
+     * Note
+     */
+    note: string;
+    /**
+     * Saved By Name
+     */
+    saved_by_name: string | null;
+    /**
+     * Definition
+     */
+    definition: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * VersionSummary
+ */
+export type VersionSummary = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Saved At
+     */
+    saved_at: string;
+    /**
+     * Note
+     */
+    note: string;
+    /**
+     * Saved By Name
+     */
+    saved_by_name: string | null;
 };
 
 /**
@@ -5632,7 +6524,7 @@ export type ListGrantsData = {
         /**
          * Permission
          */
-        permission?: 'staff_admin' | 'fuser' | 'fuser_details' | null;
+        permission?: 'staff_admin' | 'fuser' | 'fuser_details' | 'forms_admin' | null;
         /**
          * User Id
          */
@@ -6378,7 +7270,7 @@ export type ListEmbeddedFormsData = {
         /**
          * Source
          */
-        source?: 'salesforce' | 'surveygizmo' | 'link-only' | null;
+        source?: 'surveygizmo' | 'link-only' | 'bmpforms' | null;
         /**
          * Published
          */
@@ -7026,3 +7918,985 @@ export type ResendOutboxRowResponses = {
 };
 
 export type ResendOutboxRowResponse = ResendOutboxRowResponses[keyof ResendOutboxRowResponses];
+
+export type GetCurrentPortalCycleData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/cycles/current';
+};
+
+export type GetCurrentPortalCycleResponses = {
+    /**
+     * Successful Response
+     */
+    200: CurrentPortalCycles;
+};
+
+export type GetCurrentPortalCycleResponse = GetCurrentPortalCycleResponses[keyof GetCurrentPortalCycleResponses];
+
+export type ListPortalCyclesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page
+         *
+         * 1-based page number
+         */
+        page?: number;
+        /**
+         * Per Page
+         *
+         * Items per page (max 100)
+         */
+        per_page?: number;
+        /**
+         * Sort
+         *
+         * Comma-separated fields; a leading minus sorts descending
+         */
+        sort?: string | null;
+        /**
+         * Q
+         *
+         * Free-text search
+         */
+        q?: string | null;
+    };
+    url: '/v1/admin/cycles';
+};
+
+export type ListPortalCyclesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListPortalCyclesError = ListPortalCyclesErrors[keyof ListPortalCyclesErrors];
+
+export type ListPortalCyclesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PagePortalCycleOut;
+};
+
+export type ListPortalCyclesResponse = ListPortalCyclesResponses[keyof ListPortalCyclesResponses];
+
+export type CreatePortalCycleData = {
+    body: PortalCycleIn;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/cycles';
+};
+
+export type CreatePortalCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreatePortalCycleError = CreatePortalCycleErrors[keyof CreatePortalCycleErrors];
+
+export type CreatePortalCycleResponses = {
+    /**
+     * Successful Response
+     */
+    201: PortalCycleOut;
+};
+
+export type CreatePortalCycleResponse = CreatePortalCycleResponses[keyof CreatePortalCycleResponses];
+
+export type DeletePortalCycleData = {
+    body?: never;
+    path: {
+        /**
+         * Cycle Id
+         */
+        cycle_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/cycles/{cycle_id}';
+};
+
+export type DeletePortalCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeletePortalCycleError = DeletePortalCycleErrors[keyof DeletePortalCycleErrors];
+
+export type DeletePortalCycleResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeletePortalCycleResponse = DeletePortalCycleResponses[keyof DeletePortalCycleResponses];
+
+export type GetPortalCycleData = {
+    body?: never;
+    path: {
+        /**
+         * Cycle Id
+         */
+        cycle_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/cycles/{cycle_id}';
+};
+
+export type GetPortalCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetPortalCycleError = GetPortalCycleErrors[keyof GetPortalCycleErrors];
+
+export type GetPortalCycleResponses = {
+    /**
+     * Successful Response
+     */
+    200: PortalCycleOut;
+};
+
+export type GetPortalCycleResponse = GetPortalCycleResponses[keyof GetPortalCycleResponses];
+
+export type UpdatePortalCycleData = {
+    body: PortalCycleIn;
+    path: {
+        /**
+         * Cycle Id
+         */
+        cycle_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/cycles/{cycle_id}';
+};
+
+export type UpdatePortalCycleErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdatePortalCycleError = UpdatePortalCycleErrors[keyof UpdatePortalCycleErrors];
+
+export type UpdatePortalCycleResponses = {
+    /**
+     * Successful Response
+     */
+    200: PortalCycleOut;
+};
+
+export type UpdatePortalCycleResponse = UpdatePortalCycleResponses[keyof UpdatePortalCycleResponses];
+
+export type ListBmpFormResponsesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Entry
+         *
+         * A forms-list entry's id
+         */
+        entry?: number | null;
+        /**
+         * Cycle
+         *
+         * A cycle's id
+         */
+        cycle?: number | null;
+        /**
+         * Person
+         *
+         * An email (any case) or a bpguid
+         */
+        person?: string | null;
+        /**
+         * Page
+         *
+         * 1-based page number
+         */
+        page?: number;
+        /**
+         * Per Page
+         *
+         * Items per page (max 100)
+         */
+        per_page?: number;
+        /**
+         * Sort
+         *
+         * Comma-separated fields; a leading minus sorts descending
+         */
+        sort?: string | null;
+        /**
+         * Q
+         *
+         * Free-text search
+         */
+        q?: string | null;
+    };
+    url: '/v1/admin/bmpforms/responses';
+};
+
+export type ListBmpFormResponsesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListBmpFormResponsesError = ListBmpFormResponsesErrors[keyof ListBmpFormResponsesErrors];
+
+export type ListBmpFormResponsesResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageSubmissionRow;
+};
+
+export type ListBmpFormResponsesResponse = ListBmpFormResponsesResponses[keyof ListBmpFormResponsesResponses];
+
+export type ExportBmpFormResponsesData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Entry
+         *
+         * A forms-list entry's id
+         */
+        entry: number;
+        /**
+         * Cycle
+         *
+         * A cycle's id
+         */
+        cycle: number;
+    };
+    url: '/v1/admin/bmpforms/responses/export.csv';
+};
+
+export type ExportBmpFormResponsesErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ExportBmpFormResponsesError = ExportBmpFormResponsesErrors[keyof ExportBmpFormResponsesErrors];
+
+export type ExportBmpFormResponsesResponses = {
+    /**
+     * Successful Response
+     */
+    200: string;
+};
+
+export type ExportBmpFormResponsesResponse = ExportBmpFormResponsesResponses[keyof ExportBmpFormResponsesResponses];
+
+export type DeleteBmpFormResponseData = {
+    body?: never;
+    path: {
+        /**
+         * Response Id
+         */
+        response_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/responses/{response_id}';
+};
+
+export type DeleteBmpFormResponseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteBmpFormResponseError = DeleteBmpFormResponseErrors[keyof DeleteBmpFormResponseErrors];
+
+export type DeleteBmpFormResponseResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteBmpFormResponseResponse = DeleteBmpFormResponseResponses[keyof DeleteBmpFormResponseResponses];
+
+export type GetBmpFormResponseData = {
+    body?: never;
+    path: {
+        /**
+         * Response Id
+         */
+        response_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/responses/{response_id}';
+};
+
+export type GetBmpFormResponseErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetBmpFormResponseError = GetBmpFormResponseErrors[keyof GetBmpFormResponseErrors];
+
+export type GetBmpFormResponseResponses = {
+    /**
+     * Successful Response
+     */
+    200: SubmissionOut;
+};
+
+export type GetBmpFormResponseResponse = GetBmpFormResponseResponses[keyof GetBmpFormResponseResponses];
+
+export type ListBmpFormProfileFieldsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/bmpforms/profile-fields';
+};
+
+export type ListBmpFormProfileFieldsResponses = {
+    /**
+     * Response Listbmpformprofilefields
+     *
+     * Successful Response
+     */
+    200: Array<ProfileFieldChoice>;
+};
+
+export type ListBmpFormProfileFieldsResponse = ListBmpFormProfileFieldsResponses[keyof ListBmpFormProfileFieldsResponses];
+
+export type ListSalesforceObjectsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Refresh
+         *
+         * Ask Salesforce again
+         */
+        refresh?: boolean;
+    };
+    url: '/v1/admin/bmpforms/salesforce/objects';
+};
+
+export type ListSalesforceObjectsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListSalesforceObjectsError = ListSalesforceObjectsErrors[keyof ListSalesforceObjectsErrors];
+
+export type ListSalesforceObjectsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SalesforceObjects;
+};
+
+export type ListSalesforceObjectsResponse = ListSalesforceObjectsResponses[keyof ListSalesforceObjectsResponses];
+
+export type GetSalesforceObjectFieldsData = {
+    body?: never;
+    path: {
+        /**
+         * Name
+         *
+         * The object's API name
+         */
+        name: string;
+    };
+    query?: {
+        /**
+         * Refresh
+         *
+         * Ask Salesforce again
+         */
+        refresh?: boolean;
+    };
+    url: '/v1/admin/bmpforms/salesforce/objects/{name}';
+};
+
+export type GetSalesforceObjectFieldsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetSalesforceObjectFieldsError = GetSalesforceObjectFieldsErrors[keyof GetSalesforceObjectFieldsErrors];
+
+export type GetSalesforceObjectFieldsResponses = {
+    /**
+     * Successful Response
+     */
+    200: SalesforceObjectFields;
+};
+
+export type GetSalesforceObjectFieldsResponse = GetSalesforceObjectFieldsResponses[keyof GetSalesforceObjectFieldsResponses];
+
+export type ListSalesforcePortalValuesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/bmpforms/salesforce/portal-values';
+};
+
+export type ListSalesforcePortalValuesResponses = {
+    /**
+     * Response Listsalesforceportalvalues
+     *
+     * Successful Response
+     */
+    200: Array<ProfileFieldChoice>;
+};
+
+export type ListSalesforcePortalValuesResponse = ListSalesforcePortalValuesResponses[keyof ListSalesforcePortalValuesResponses];
+
+export type ListBmpFormsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page
+         *
+         * 1-based page number
+         */
+        page?: number;
+        /**
+         * Per Page
+         *
+         * Items per page (max 100)
+         */
+        per_page?: number;
+        /**
+         * Sort
+         *
+         * Comma-separated fields; a leading minus sorts descending
+         */
+        sort?: string | null;
+        /**
+         * Q
+         *
+         * Free-text search
+         */
+        q?: string | null;
+    };
+    url: '/v1/admin/bmpforms';
+};
+
+export type ListBmpFormsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListBmpFormsError = ListBmpFormsErrors[keyof ListBmpFormsErrors];
+
+export type ListBmpFormsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageBmpFormSummary;
+};
+
+export type ListBmpFormsResponse = ListBmpFormsResponses[keyof ListBmpFormsResponses];
+
+export type CreateBmpFormData = {
+    body: BmpFormCreate;
+    path?: never;
+    query?: never;
+    url: '/v1/admin/bmpforms';
+};
+
+export type CreateBmpFormErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateBmpFormError = CreateBmpFormErrors[keyof CreateBmpFormErrors];
+
+export type CreateBmpFormResponses = {
+    /**
+     * Successful Response
+     */
+    201: BmpFormOut;
+};
+
+export type CreateBmpFormResponse = CreateBmpFormResponses[keyof CreateBmpFormResponses];
+
+export type DeleteBmpFormData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}';
+};
+
+export type DeleteBmpFormErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteBmpFormError = DeleteBmpFormErrors[keyof DeleteBmpFormErrors];
+
+export type DeleteBmpFormResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteBmpFormResponse = DeleteBmpFormResponses[keyof DeleteBmpFormResponses];
+
+export type GetBmpFormData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}';
+};
+
+export type GetBmpFormErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetBmpFormError = GetBmpFormErrors[keyof GetBmpFormErrors];
+
+export type GetBmpFormResponses = {
+    /**
+     * Successful Response
+     */
+    200: BmpFormOut;
+};
+
+export type GetBmpFormResponse = GetBmpFormResponses[keyof GetBmpFormResponses];
+
+export type RenameBmpFormData = {
+    body: BmpFormRename;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}';
+};
+
+export type RenameBmpFormErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RenameBmpFormError = RenameBmpFormErrors[keyof RenameBmpFormErrors];
+
+export type RenameBmpFormResponses = {
+    /**
+     * Successful Response
+     */
+    200: BmpFormOut;
+};
+
+export type RenameBmpFormResponse = RenameBmpFormResponses[keyof RenameBmpFormResponses];
+
+export type CloneBmpFormData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/clone';
+};
+
+export type CloneBmpFormErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CloneBmpFormError = CloneBmpFormErrors[keyof CloneBmpFormErrors];
+
+export type CloneBmpFormResponses = {
+    /**
+     * Successful Response
+     */
+    201: BmpFormOut;
+};
+
+export type CloneBmpFormResponse = CloneBmpFormResponses[keyof CloneBmpFormResponses];
+
+export type SaveBmpFormDefinitionData = {
+    body: DefinitionIn;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/definition';
+};
+
+export type SaveBmpFormDefinitionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SaveBmpFormDefinitionError = SaveBmpFormDefinitionErrors[keyof SaveBmpFormDefinitionErrors];
+
+export type SaveBmpFormDefinitionResponses = {
+    /**
+     * Successful Response
+     */
+    200: BmpFormOut;
+};
+
+export type SaveBmpFormDefinitionResponse = SaveBmpFormDefinitionResponses[keyof SaveBmpFormDefinitionResponses];
+
+export type ListBmpFormVersionsData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/versions';
+};
+
+export type ListBmpFormVersionsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListBmpFormVersionsError = ListBmpFormVersionsErrors[keyof ListBmpFormVersionsErrors];
+
+export type ListBmpFormVersionsResponses = {
+    /**
+     * Response Listbmpformversions
+     *
+     * Successful Response
+     */
+    200: Array<VersionSummary>;
+};
+
+export type ListBmpFormVersionsResponse = ListBmpFormVersionsResponses[keyof ListBmpFormVersionsResponses];
+
+export type GetBmpFormVersionData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+        /**
+         * Version Id
+         */
+        version_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}';
+};
+
+export type GetBmpFormVersionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetBmpFormVersionError = GetBmpFormVersionErrors[keyof GetBmpFormVersionErrors];
+
+export type GetBmpFormVersionResponses = {
+    /**
+     * Successful Response
+     */
+    200: VersionOut;
+};
+
+export type GetBmpFormVersionResponse = GetBmpFormVersionResponses[keyof GetBmpFormVersionResponses];
+
+export type RestoreBmpFormVersionData = {
+    body?: never;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+        /**
+         * Version Id
+         */
+        version_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}/restore';
+};
+
+export type RestoreBmpFormVersionErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RestoreBmpFormVersionError = RestoreBmpFormVersionErrors[keyof RestoreBmpFormVersionErrors];
+
+export type RestoreBmpFormVersionResponses = {
+    /**
+     * Successful Response
+     */
+    200: BmpFormOut;
+};
+
+export type RestoreBmpFormVersionResponse = RestoreBmpFormVersionResponses[keyof RestoreBmpFormVersionResponses];
+
+export type UploadBmpFormImageData = {
+    body: BodyUploadBmpFormImage;
+    path: {
+        /**
+         * Form Id
+         */
+        form_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/bmpforms/{form_id}/files';
+};
+
+export type UploadBmpFormImageErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UploadBmpFormImageError = UploadBmpFormImageErrors[keyof UploadBmpFormImageErrors];
+
+export type UploadBmpFormImageResponses = {
+    /**
+     * Successful Response
+     */
+    201: FileOut;
+};
+
+export type UploadBmpFormImageResponse = UploadBmpFormImageResponses[keyof UploadBmpFormImageResponses];
+
+export type GetBmpFormToFillData = {
+    body?: never;
+    path: {
+        /**
+         * Entry Id
+         */
+        entry_id: number;
+    };
+    query?: never;
+    url: '/v1/bmpforms/entries/{entry_id}';
+};
+
+export type GetBmpFormToFillErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetBmpFormToFillError = GetBmpFormToFillErrors[keyof GetBmpFormToFillErrors];
+
+export type GetBmpFormToFillResponses = {
+    /**
+     * Successful Response
+     */
+    200: BmpFormToFill;
+};
+
+export type GetBmpFormToFillResponse = GetBmpFormToFillResponses[keyof GetBmpFormToFillResponses];
+
+export type GetMyLastCycleBmpFormAnswerData = {
+    body?: never;
+    path: {
+        /**
+         * Entry Id
+         */
+        entry_id: number;
+    };
+    query?: never;
+    url: '/v1/bmpforms/entries/{entry_id}/responses/last-cycle';
+};
+
+export type GetMyLastCycleBmpFormAnswerErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetMyLastCycleBmpFormAnswerError = GetMyLastCycleBmpFormAnswerErrors[keyof GetMyLastCycleBmpFormAnswerErrors];
+
+export type GetMyLastCycleBmpFormAnswerResponses = {
+    /**
+     * Successful Response
+     */
+    200: LastCycleAnswer;
+};
+
+export type GetMyLastCycleBmpFormAnswerResponse = GetMyLastCycleBmpFormAnswerResponses[keyof GetMyLastCycleBmpFormAnswerResponses];
+
+export type ListMyBmpFormAnswersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/bmpforms/responses/mine';
+};
+
+export type ListMyBmpFormAnswersResponses = {
+    /**
+     * Successful Response
+     */
+    200: MySubmissions;
+};
+
+export type ListMyBmpFormAnswersResponse = ListMyBmpFormAnswersResponses[keyof ListMyBmpFormAnswersResponses];
+
+export type SendMyBmpFormAnswerData = {
+    body: AnswerIn;
+    path: {
+        /**
+         * Entry Id
+         */
+        entry_id: number;
+    };
+    query?: never;
+    url: '/v1/bmpforms/entries/{entry_id}/responses/current';
+};
+
+export type SendMyBmpFormAnswerErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SendMyBmpFormAnswerError = SendMyBmpFormAnswerErrors[keyof SendMyBmpFormAnswerErrors];
+
+export type SendMyBmpFormAnswerResponses = {
+    /**
+     * Successful Response
+     */
+    200: MyAnswer;
+};
+
+export type SendMyBmpFormAnswerResponse = SendMyBmpFormAnswerResponses[keyof SendMyBmpFormAnswerResponses];
+
+export type UploadBmpFormAnswerFileData = {
+    body: BodyUploadBmpFormAnswerFile;
+    path: {
+        /**
+         * Entry Id
+         */
+        entry_id: number;
+    };
+    query?: {
+        /**
+         * Question
+         *
+         * The file question it's for: checked against its file types and size (422 `invalid_answer`)
+         */
+        question?: string | null;
+    };
+    url: '/v1/bmpforms/entries/{entry_id}/files';
+};
+
+export type UploadBmpFormAnswerFileErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UploadBmpFormAnswerFileError = UploadBmpFormAnswerFileErrors[keyof UploadBmpFormAnswerFileErrors];
+
+export type UploadBmpFormAnswerFileResponses = {
+    /**
+     * Successful Response
+     */
+    201: FileOut;
+};
+
+export type UploadBmpFormAnswerFileResponse = UploadBmpFormAnswerFileResponses[keyof UploadBmpFormAnswerFileResponses];
+
+export type DownloadBmpFormFileData = {
+    body?: never;
+    path: {
+        /**
+         * File Id
+         */
+        file_id: number;
+    };
+    query?: never;
+    url: '/v1/bmpforms/files/{file_id}';
+};
+
+export type DownloadBmpFormFileErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DownloadBmpFormFileError = DownloadBmpFormFileErrors[keyof DownloadBmpFormFileErrors];
+
+export type DownloadBmpFormFileResponses = {
+    /**
+     * Successful Response
+     */
+    200: Blob | File;
+};
+
+export type DownloadBmpFormFileResponse = DownloadBmpFormFileResponses[keyof DownloadBmpFormFileResponses];

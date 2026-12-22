@@ -89,30 +89,33 @@ export function UserList() {
               More people match than shown here. Fill in more of a field, or another field, to narrow it down.
             </Alert>
           )}
-          <Table striped highlightOnHover withTableBorder>
-            <Table.Thead>
-              <Table.Tr>
-                {["Name", "Email", "Username", "Status", "Profile", "WordPress ID"].map((h) => <Table.Th key={h}>{h}</Table.Th>)}
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {data.items.map((u) => (
-                <Table.Tr key={u.id}>
-                  <Table.Td>
-                    <Anchor component={Link} to={`/${RESOURCE}/show/${u.id}`}>{fullName(u) || <em>(no name)</em>}</Anchor>
-                  </Table.Td>
-                  <Table.Td>{u.email}</Table.Td>
-                  <Table.Td>{u.username}</Table.Td>
-                  <Table.Td><Status value={u.status} /></Table.Td>
-                  <Table.Td><Completed value={u.completed} /></Table.Td>
-                  <Table.Td>{u.legacy_wpid}</Table.Td>
+          {/* Narrow screens: the table scrolls sideways inside its box, not the whole page. */}
+          <Table.ScrollContainer minWidth={640} type="native">
+            <Table striped highlightOnHover withTableBorder>
+              <Table.Thead>
+                <Table.Tr>
+                  {["Name", "Email", "Username", "Status", "Profile", "WordPress ID"].map((h) => <Table.Th key={h}>{h}</Table.Th>)}
                 </Table.Tr>
-              ))}
-              {data.items.length === 0 && (
-                <Table.Tr><Table.Td colSpan={6}><Text c="dimmed">Nobody found.</Text></Table.Td></Table.Tr>
-              )}
-            </Table.Tbody>
-          </Table>
+              </Table.Thead>
+              <Table.Tbody>
+                {data.items.map((u) => (
+                  <Table.Tr key={u.id}>
+                    <Table.Td>
+                      <Anchor component={Link} to={`/${RESOURCE}/show/${u.id}`}>{fullName(u) || <em>(no name)</em>}</Anchor>
+                    </Table.Td>
+                    <Table.Td>{u.email}</Table.Td>
+                    <Table.Td>{u.username}</Table.Td>
+                    <Table.Td><Status value={u.status} /></Table.Td>
+                    <Table.Td><Completed value={u.completed} /></Table.Td>
+                    <Table.Td>{u.legacy_wpid}</Table.Td>
+                  </Table.Tr>
+                ))}
+                {data.items.length === 0 && (
+                  <Table.Tr><Table.Td colSpan={6}><Text c="dimmed">Nobody found.</Text></Table.Td></Table.Tr>
+                )}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
         </Stack>
       )}
     </Stack>

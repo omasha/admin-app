@@ -6,7 +6,7 @@ export const API = "http://localhost:3999";
 
 export const staffMe = {
   // As the API sends it: staff_admin includes the other permissions.
-  bpguid: "FFD8D6CC-91B4-DD73-264F-EC63D7C6838B", username: "staff", permissions: ["fuser", "fuser_details", "staff_admin"],
+  bpguid: "FFD8D6CC-91B4-DD73-264F-EC63D7C6838B", username: "staff", permissions: ["forms_admin", "fuser", "fuser_details", "staff_admin"],
   account: { id: 1, bpguid: "g-1", email: "staff@example.org", first_name: "Sam", last_name: "Staff", status: "active" },
 };
 
@@ -62,4 +62,6 @@ export const server = setupServer(
   http.get(`${API}/v1/admin/grants`, () => HttpResponse.json({ items: [], total: 0 })),
   // The menu badge asks for this on every page (nothing failed unless a test says so).
   http.get(`${API}/v1/admin/outbox/summary`, () => HttpResponse.json({ failed: 0, counts: [] })),
+  // The BMP Forms builder loads its "Fill from profile" choices.
+  http.get(`${API}/v1/admin/bmpforms/profile-fields`, () => HttpResponse.json([{ value: "first_name", label: "First name" }])),
 );

@@ -14,12 +14,17 @@ import { getOktaAuth } from "./okta";
 
 // Which permission each resource needs, for every action or per action. Anything not listed:
 // nobody. /v1/me already lists the permissions each one includes (staff_admin includes all;
-// fuser_details includes fuser), so a plain "is it in the list" is enough here.
+// fuser_details includes fuser; forms_admin includes nothing else), so a plain "is it in the list" is enough here.
 type Needs = string | Record<string, string>;
 export const resourcePermission: Record<string, Needs> = {
   "content-blocks": "staff_admin",
   widgets: "staff_admin",
-  "embedded-forms": "staff_admin",
+  // BMP Forms (surveyjs/BMPFORMS_PLAN.md): forms admins, and staff admins (who include them).
+  // Cycles can be seen by forms admins but changed by staff admins only (the API checks too).
+  "embedded-forms": "forms_admin",
+  bmpforms: "forms_admin",
+  "bmpforms-responses": "forms_admin",
+  cycles: { list: "forms_admin", show: "forms_admin", create: "staff_admin", edit: "staff_admin", delete: "staff_admin" },
   users: { list: "fuser", show: "fuser", edit: "fuser_details" }, // edit: username, email, password (sent to Okta)
   "user-profiles": "fuser_details",
   grants: "staff_admin",
