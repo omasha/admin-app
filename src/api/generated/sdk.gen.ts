@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddMemberData, AddMemberErrors, AddMemberResponses, CancelLowIncomeApplicationData, CancelLowIncomeApplicationErrors, CancelLowIncomeApplicationResponses, CheckAddressData, CheckAddressErrors, CheckAddressResponses, CloneBmpFormData, CloneBmpFormErrors, CloneBmpFormResponses, CreateBmpFormData, CreateBmpFormErrors, CreateBmpFormResponses, CreateContentBlockData, CreateContentBlockErrors, CreateContentBlockResponses, CreateDepartmentData, CreateDepartmentErrors, CreateDepartmentResponses, CreateEmbeddedFormData, CreateEmbeddedFormErrors, CreateEmbeddedFormResponses, CreateGrantData, CreateGrantErrors, CreateGrantResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreatePortalCycleData, CreatePortalCycleErrors, CreatePortalCycleResponses, CreateServiceClientData, CreateServiceClientErrors, CreateServiceClientResponses, CreateWidgetData, CreateWidgetErrors, CreateWidgetResponses, DeleteBmpFormData, DeleteBmpFormErrors, DeleteBmpFormResponseData, DeleteBmpFormResponseErrors, DeleteBmpFormResponseResponses, DeleteBmpFormResponses, DeleteContentBlockData, DeleteContentBlockErrors, DeleteContentBlockResponses, DeleteDepartmentData, DeleteDepartmentErrors, DeleteDepartmentResponses, DeleteEmbeddedFormData, DeleteEmbeddedFormErrors, DeleteEmbeddedFormResponses, DeleteGrantData, DeleteGrantErrors, DeleteGrantResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeletePortalCycleData, DeletePortalCycleErrors, DeletePortalCycleResponses, DeleteServiceClientData, DeleteServiceClientErrors, DeleteServiceClientResponses, DeleteWidgetData, DeleteWidgetErrors, DeleteWidgetResponses, DismissOutboxRowData, DismissOutboxRowErrors, DismissOutboxRowResponses, DownloadBmpFormFileData, DownloadBmpFormFileErrors, DownloadBmpFormFileResponses, ExportActivityLogData, ExportActivityLogErrors, ExportActivityLogResponses, ExportBmpFormResponsesData, ExportBmpFormResponsesErrors, ExportBmpFormResponsesResponses, ExportDepartmentsData, ExportDepartmentsErrors, ExportDepartmentsResponses, ExportGroupMembersData, ExportGroupMembersErrors, ExportGroupMembersResponses, ExportGroupsReportData, ExportGroupsReportErrors, ExportGroupsReportResponses, ExportGroupsWithItemsData, ExportGroupsWithItemsErrors, ExportGroupsWithItemsResponses, ExportGroupsWithoutMemberItemsData, ExportGroupsWithoutMemberItemsErrors, ExportGroupsWithoutMemberItemsResponses, ExportOwnerGroupMembersData, ExportOwnerGroupMembersErrors, ExportOwnerGroupMembersResponses, ExportTrsData, ExportTrsErrors, ExportTrsResponses, FlagMyAccountForDeletionData, FlagMyAccountForDeletionResponses, GetAllocatorSettingsData, GetAllocatorSettingsErrors, GetAllocatorSettingsResponses, GetAllocatorTileData, GetAllocatorTileErrors, GetAllocatorTileResponses, GetBmpFormData, GetBmpFormErrors, GetBmpFormResponseData, GetBmpFormResponseErrors, GetBmpFormResponseResponses, GetBmpFormResponses, GetBmpFormToFillData, GetBmpFormToFillErrors, GetBmpFormToFillResponses, GetBmpFormVersionData, GetBmpFormVersionErrors, GetBmpFormVersionResponses, GetContentBlockData, GetContentBlockErrors, GetContentBlockResponses, GetCurrentPortalCycleData, GetCurrentPortalCycleResponses, GetDepartmentData, GetDepartmentErrors, GetDepartmentResponses, GetEmbeddedFormData, GetEmbeddedFormErrors, GetEmbeddedFormResponses, GetFormData, GetFormErrors, GetFormResponses, GetGroupData, GetGroupErrors, GetGroupResponses, GetMeData, GetMeResponses, GetMyAllocatorRolesData, GetMyAllocatorRolesErrors, GetMyAllocatorRolesResponses, GetMyLastCycleBmpFormAnswerData, GetMyLastCycleBmpFormAnswerErrors, GetMyLastCycleBmpFormAnswerResponses, GetMyProfileData, GetMyProfileResponses, GetOutboxRowData, GetOutboxRowErrors, GetOutboxRowResponses, GetOwnerGroupData, GetOwnerGroupErrors, GetOwnerGroupResponses, GetPeopleStatsData, GetPeopleStatsErrors, GetPeopleStatsResponses, GetPortalCycleData, GetPortalCycleErrors, GetPortalCycleResponses, GetSalesforceObjectFieldsData, GetSalesforceObjectFieldsErrors, GetSalesforceObjectFieldsResponses, GetServiceClientData, GetServiceClientErrors, GetServiceClientResponses, GetUserData, GetUserErrors, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, GetUserResponses, GetWidgetData, GetWidgetErrors, GetWidgetResponses, ListAffiliationsData, ListAffiliationsResponses, ListBmpFormProfileFieldsData, ListBmpFormProfileFieldsResponses, ListBmpFormResponsesData, ListBmpFormResponsesErrors, ListBmpFormResponsesResponses, ListBmpFormsData, ListBmpFormsErrors, ListBmpFormsResponses, ListBmpFormVersionsData, ListBmpFormVersionsErrors, ListBmpFormVersionsResponses, ListContentBlocksData, ListContentBlocksErrors, ListContentBlocksResponses, ListCyclesData, ListCyclesErrors, ListCyclesResponses, ListDepartmentsData, ListDepartmentsErrors, ListDepartmentsResponses, ListEmbeddedFormsData, ListEmbeddedFormsErrors, ListEmbeddedFormsResponses, ListFormsData, ListFormsErrors, ListFormsResponses, ListGrantsData, ListGrantsErrors, ListGrantsResponses, ListGroupMembersData, ListGroupMembersErrors, ListGroupMembersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListLowIncomeApplicationsData, ListLowIncomeApplicationsResponses, ListMyBmpFormAnswersData, ListMyBmpFormAnswersResponses, ListMyWidgetsData, ListMyWidgetsResponses, ListOutboxData, ListOutboxErrors, ListOutboxResponses, ListPortalCyclesData, ListPortalCyclesErrors, ListPortalCyclesResponses, ListPublishedContentData, ListPublishedContentErrors, ListPublishedContentResponses, ListSalesforceObjectsData, ListSalesforceObjectsErrors, ListSalesforceObjectsResponses, ListSalesforcePortalValuesData, ListSalesforcePortalValuesResponses, ListServiceClientsData, ListServiceClientsErrors, ListServiceClientsResponses, ListTemplatesData, ListTemplatesErrors, ListTemplatesResponses, ListWidgetsData, ListWidgetsErrors, ListWidgetsResponses, LockDepartmentData, LockDepartmentErrors, LockDepartmentResponses, LookupPersonData, LookupPersonErrors, LookupPersonResponses, MigrateMeData, MigrateMeResponses, OutboxSummaryData, OutboxSummaryResponses, PreviewServiceLookupData, PreviewServiceLookupErrors, PreviewServiceLookupResponses, RemoveMemberData, RemoveMemberErrors, RemoveMemberResponses, RenameBmpFormData, RenameBmpFormErrors, RenameBmpFormResponses, ReorderContentBlocksData, ReorderContentBlocksErrors, ReorderContentBlocksResponses, ResendOutboxRowData, ResendOutboxRowErrors, ResendOutboxRowResponses, ResendOutboxRowsData, ResendOutboxRowsErrors, ResendOutboxRowsResponses, RestoreBmpFormVersionData, RestoreBmpFormVersionErrors, RestoreBmpFormVersionResponses, SaveBmpFormDefinitionData, SaveBmpFormDefinitionErrors, SaveBmpFormDefinitionResponses, SearchAllocatorData, SearchAllocatorErrors, SearchAllocatorResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SendMyBmpFormAnswerData, SendMyBmpFormAnswerErrors, SendMyBmpFormAnswerResponses, ServiceGetUserByBpguidData, ServiceGetUserByBpguidErrors, ServiceGetUserByBpguidResponses, ServiceGetUserByEmailData, ServiceGetUserByEmailErrors, ServiceGetUserByEmailResponses, SetDepartmentPoolsData, SetDepartmentPoolsErrors, SetDepartmentPoolsResponses, SetGroupDeliveryData, SetGroupDeliveryErrors, SetGroupDeliveryResponses, SetGroupPoolsData, SetGroupPoolsErrors, SetGroupPoolsResponses, SetMemberItemsData, SetMemberItemsErrors, SetMemberItemsResponses, SetUserPasswordData, SetUserPasswordErrors, SetUserPasswordResponses, SignUpData, SignUpErrors, SignUpResponses, StartCycleData, StartCycleErrors, StartCycleResponses, UnlockDepartmentData, UnlockDepartmentErrors, UnlockDepartmentResponses, UpdateAllocatorSettingsData, UpdateAllocatorSettingsErrors, UpdateAllocatorSettingsResponses, UpdateContentBlockData, UpdateContentBlockErrors, UpdateContentBlockResponses, UpdateDepartmentData, UpdateDepartmentErrors, UpdateDepartmentResponses, UpdateEmbeddedFormData, UpdateEmbeddedFormErrors, UpdateEmbeddedFormResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateMyProfileData, UpdateMyProfileErrors, UpdateMyProfileResponses, UpdatePortalCycleData, UpdatePortalCycleErrors, UpdatePortalCycleResponses, UpdateServiceClientData, UpdateServiceClientErrors, UpdateServiceClientResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UpdateWidgetData, UpdateWidgetErrors, UpdateWidgetResponses, UploadBmpFormAnswerFileData, UploadBmpFormAnswerFileErrors, UploadBmpFormAnswerFileResponses, UploadBmpFormImageData, UploadBmpFormImageErrors, UploadBmpFormImageResponses, UploadDeliveryMethodsData, UploadDeliveryMethodsErrors, UploadDeliveryMethodsResponses, UploadGroupsData, UploadGroupsErrors, UploadGroupsResponses, UploadMembersData, UploadMembersErrors, UploadMembersResponses, UploadTemplatesData, UploadTemplatesErrors, UploadTemplatesResponses } from './types.gen';
+import type { AddMemberData, AddMemberErrors, AddMemberResponses, CancelLowIncomeApplicationData, CancelLowIncomeApplicationErrors, CancelLowIncomeApplicationResponses, CheckAddressData, CheckAddressErrors, CheckAddressResponses, CloneBmpFormData, CloneBmpFormErrors, CloneBmpFormResponses, CreateBmpFormData, CreateBmpFormErrors, CreateBmpFormResponses, CreateContentBlockData, CreateContentBlockErrors, CreateContentBlockResponses, CreateDepartmentData, CreateDepartmentErrors, CreateDepartmentResponses, CreateEmbeddedFormData, CreateEmbeddedFormErrors, CreateEmbeddedFormResponses, CreateGrantData, CreateGrantErrors, CreateGrantResponses, CreateGroupData, CreateGroupErrors, CreateGroupResponses, CreatePortalCycleData, CreatePortalCycleErrors, CreatePortalCycleResponses, CreateServiceClientData, CreateServiceClientErrors, CreateServiceClientResponses, CreateWidgetData, CreateWidgetErrors, CreateWidgetResponses, DeleteBmpFormData, DeleteBmpFormErrors, DeleteBmpFormResponseData, DeleteBmpFormResponseErrors, DeleteBmpFormResponseResponses, DeleteBmpFormResponses, DeleteContentBlockData, DeleteContentBlockErrors, DeleteContentBlockResponses, DeleteDepartmentData, DeleteDepartmentErrors, DeleteDepartmentResponses, DeleteEmbeddedFormData, DeleteEmbeddedFormErrors, DeleteEmbeddedFormResponses, DeleteGrantData, DeleteGrantErrors, DeleteGrantResponses, DeleteGroupData, DeleteGroupErrors, DeleteGroupResponses, DeletePortalCycleData, DeletePortalCycleErrors, DeletePortalCycleResponses, DeleteServiceClientData, DeleteServiceClientErrors, DeleteServiceClientResponses, DeleteWidgetData, DeleteWidgetErrors, DeleteWidgetResponses, DismissOutboxRowData, DismissOutboxRowErrors, DismissOutboxRowResponses, DownloadBmpFormFileData, DownloadBmpFormFileErrors, DownloadBmpFormFileResponses, ExportActivityLogData, ExportActivityLogErrors, ExportActivityLogResponses, ExportBmpFormResponsesData, ExportBmpFormResponsesErrors, ExportBmpFormResponsesResponses, ExportDepartmentsData, ExportDepartmentsErrors, ExportDepartmentsResponses, ExportGroupMembersData, ExportGroupMembersErrors, ExportGroupMembersResponses, ExportGroupsReportData, ExportGroupsReportErrors, ExportGroupsReportResponses, ExportGroupsWithItemsData, ExportGroupsWithItemsErrors, ExportGroupsWithItemsResponses, ExportGroupsWithoutMemberItemsData, ExportGroupsWithoutMemberItemsErrors, ExportGroupsWithoutMemberItemsResponses, ExportOwnerGroupMembersData, ExportOwnerGroupMembersErrors, ExportOwnerGroupMembersResponses, ExportTrsData, ExportTrsErrors, ExportTrsResponses, FlagMyAccountForDeletionData, FlagMyAccountForDeletionErrors, FlagMyAccountForDeletionResponses, GetAllocatorSettingsData, GetAllocatorSettingsErrors, GetAllocatorSettingsResponses, GetAllocatorTileData, GetAllocatorTileErrors, GetAllocatorTileResponses, GetBmpFormData, GetBmpFormErrors, GetBmpFormResponseData, GetBmpFormResponseErrors, GetBmpFormResponseResponses, GetBmpFormResponses, GetBmpFormToFillData, GetBmpFormToFillErrors, GetBmpFormToFillResponses, GetBmpFormVersionData, GetBmpFormVersionErrors, GetBmpFormVersionResponses, GetContentBlockData, GetContentBlockErrors, GetContentBlockResponses, GetCurrentPortalCycleData, GetCurrentPortalCycleErrors, GetCurrentPortalCycleResponses, GetDepartmentData, GetDepartmentErrors, GetDepartmentResponses, GetEmbeddedFormData, GetEmbeddedFormErrors, GetEmbeddedFormResponses, GetFormData, GetFormErrors, GetFormResponses, GetGroupData, GetGroupErrors, GetGroupResponses, GetMeData, GetMeErrors, GetMeResponses, GetMyAllocatorRolesData, GetMyAllocatorRolesErrors, GetMyAllocatorRolesResponses, GetMyBmpFormAnswerData, GetMyBmpFormAnswerErrors, GetMyBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerData, GetMyLastCycleBmpFormAnswerErrors, GetMyLastCycleBmpFormAnswerResponses, GetMyProfileData, GetMyProfileErrors, GetMyProfileResponses, GetOutboxRowData, GetOutboxRowErrors, GetOutboxRowResponses, GetOwnerGroupData, GetOwnerGroupErrors, GetOwnerGroupResponses, GetPeopleStatsData, GetPeopleStatsErrors, GetPeopleStatsResponses, GetPortalCycleData, GetPortalCycleErrors, GetPortalCycleResponses, GetSalesforceObjectFieldsData, GetSalesforceObjectFieldsErrors, GetSalesforceObjectFieldsResponses, GetServiceClientData, GetServiceClientErrors, GetServiceClientResponses, GetUserData, GetUserErrors, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, GetUserResponses, GetWidgetData, GetWidgetErrors, GetWidgetResponses, ListAffiliationsData, ListAffiliationsErrors, ListAffiliationsResponses, ListBmpFormProfileFieldsData, ListBmpFormProfileFieldsErrors, ListBmpFormProfileFieldsResponses, ListBmpFormResponsesData, ListBmpFormResponsesErrors, ListBmpFormResponsesResponses, ListBmpFormsData, ListBmpFormsErrors, ListBmpFormsResponses, ListBmpFormVersionsData, ListBmpFormVersionsErrors, ListBmpFormVersionsResponses, ListContentBlocksData, ListContentBlocksErrors, ListContentBlocksResponses, ListCyclesData, ListCyclesErrors, ListCyclesResponses, ListDepartmentsData, ListDepartmentsErrors, ListDepartmentsResponses, ListEmbeddedFormsData, ListEmbeddedFormsErrors, ListEmbeddedFormsResponses, ListFormsData, ListFormsErrors, ListFormsResponses, ListGrantsData, ListGrantsErrors, ListGrantsResponses, ListGroupMembersData, ListGroupMembersErrors, ListGroupMembersResponses, ListGroupsData, ListGroupsErrors, ListGroupsResponses, ListLowIncomeApplicationsData, ListLowIncomeApplicationsErrors, ListLowIncomeApplicationsResponses, ListMyBmpFormAnswersData, ListMyBmpFormAnswersErrors, ListMyBmpFormAnswersResponses, ListMyWidgetsData, ListMyWidgetsErrors, ListMyWidgetsResponses, ListOutboxData, ListOutboxErrors, ListOutboxResponses, ListPortalCyclesData, ListPortalCyclesErrors, ListPortalCyclesResponses, ListPublishedContentData, ListPublishedContentErrors, ListPublishedContentResponses, ListSalesforceObjectsData, ListSalesforceObjectsErrors, ListSalesforceObjectsResponses, ListSalesforcePortalValuesData, ListSalesforcePortalValuesErrors, ListSalesforcePortalValuesResponses, ListServiceClientsData, ListServiceClientsErrors, ListServiceClientsResponses, ListTemplatesData, ListTemplatesErrors, ListTemplatesResponses, ListWidgetsData, ListWidgetsErrors, ListWidgetsResponses, LockDepartmentData, LockDepartmentErrors, LockDepartmentResponses, LookupPersonData, LookupPersonErrors, LookupPersonResponses, MigrateMeData, MigrateMeErrors, MigrateMeResponses, OutboxSummaryData, OutboxSummaryErrors, OutboxSummaryResponses, PreviewServiceLookupData, PreviewServiceLookupErrors, PreviewServiceLookupResponses, RemoveMemberData, RemoveMemberErrors, RemoveMemberResponses, RenameBmpFormData, RenameBmpFormErrors, RenameBmpFormResponses, ReorderContentBlocksData, ReorderContentBlocksErrors, ReorderContentBlocksResponses, ResendOutboxRowData, ResendOutboxRowErrors, ResendOutboxRowResponses, ResendOutboxRowsData, ResendOutboxRowsErrors, ResendOutboxRowsResponses, RestoreBmpFormVersionData, RestoreBmpFormVersionErrors, RestoreBmpFormVersionResponses, SaveBmpFormDefinitionData, SaveBmpFormDefinitionErrors, SaveBmpFormDefinitionResponses, SearchAllocatorData, SearchAllocatorErrors, SearchAllocatorResponses, SearchUsersData, SearchUsersErrors, SearchUsersResponses, SendMyBmpFormAnswerData, SendMyBmpFormAnswerErrors, SendMyBmpFormAnswerResponses, ServiceGetUserByBpguidData, ServiceGetUserByBpguidErrors, ServiceGetUserByBpguidResponses, ServiceGetUserByEmailData, ServiceGetUserByEmailErrors, ServiceGetUserByEmailResponses, SetDepartmentPoolsData, SetDepartmentPoolsErrors, SetDepartmentPoolsResponses, SetGroupDeliveryData, SetGroupDeliveryErrors, SetGroupDeliveryResponses, SetGroupPoolsData, SetGroupPoolsErrors, SetGroupPoolsResponses, SetMemberItemsData, SetMemberItemsErrors, SetMemberItemsResponses, SetUserPasswordData, SetUserPasswordErrors, SetUserPasswordResponses, SignUpData, SignUpErrors, SignUpResponses, StartCycleData, StartCycleErrors, StartCycleResponses, UnlockDepartmentData, UnlockDepartmentErrors, UnlockDepartmentResponses, UpdateAllocatorSettingsData, UpdateAllocatorSettingsErrors, UpdateAllocatorSettingsResponses, UpdateContentBlockData, UpdateContentBlockErrors, UpdateContentBlockResponses, UpdateDepartmentData, UpdateDepartmentErrors, UpdateDepartmentResponses, UpdateEmbeddedFormData, UpdateEmbeddedFormErrors, UpdateEmbeddedFormResponses, UpdateGroupData, UpdateGroupErrors, UpdateGroupResponses, UpdateMyProfileData, UpdateMyProfileErrors, UpdateMyProfileResponses, UpdatePortalCycleData, UpdatePortalCycleErrors, UpdatePortalCycleResponses, UpdateServiceClientData, UpdateServiceClientErrors, UpdateServiceClientResponses, UpdateUserData, UpdateUserErrors, UpdateUserResponses, UpdateWidgetData, UpdateWidgetErrors, UpdateWidgetResponses, UploadBmpFormAnswerFileData, UploadBmpFormAnswerFileErrors, UploadBmpFormAnswerFileResponses, UploadBmpFormImageData, UploadBmpFormImageErrors, UploadBmpFormImageResponses, UploadDeliveryMethodsData, UploadDeliveryMethodsErrors, UploadDeliveryMethodsResponses, UploadGroupsData, UploadGroupsErrors, UploadGroupsResponses, UploadMembersData, UploadMembersErrors, UploadMembersResponses, UploadTemplatesData, UploadTemplatesErrors, UploadTemplatesResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -21,22 +21,51 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 /**
  * Me
  */
-export const getMyAllocatorRoles = <ThrowOnError extends boolean = false>(options?: Options<GetMyAllocatorRolesData, ThrowOnError>): RequestResult<GetMyAllocatorRolesResponses, GetMyAllocatorRolesErrors, ThrowOnError> => (options?.client ?? client).get<GetMyAllocatorRolesResponses, GetMyAllocatorRolesErrors, ThrowOnError>({ url: '/v1/admin/allocator/me', ...options });
+export const getMyAllocatorRoles = <ThrowOnError extends boolean = false>(options?: Options<GetMyAllocatorRolesData, ThrowOnError>): RequestResult<GetMyAllocatorRolesResponses, GetMyAllocatorRolesErrors, ThrowOnError> => (options?.client ?? client).get<GetMyAllocatorRolesResponses, GetMyAllocatorRolesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/me',
+    ...options
+});
 
 /**
  * Templates
  */
-export const listTemplates = <ThrowOnError extends boolean = false>(options?: Options<ListTemplatesData, ThrowOnError>): RequestResult<ListTemplatesResponses, ListTemplatesErrors, ThrowOnError> => (options?.client ?? client).get<ListTemplatesResponses, ListTemplatesErrors, ThrowOnError>({ url: '/v1/admin/allocator/templates', ...options });
+export const listTemplates = <ThrowOnError extends boolean = false>(options?: Options<ListTemplatesData, ThrowOnError>): RequestResult<ListTemplatesResponses, ListTemplatesErrors, ThrowOnError> => (options?.client ?? client).get<ListTemplatesResponses, ListTemplatesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/templates',
+    ...options
+});
 
 /**
  * List Cycles
  */
-export const listCycles = <ThrowOnError extends boolean = false>(options?: Options<ListCyclesData, ThrowOnError>): RequestResult<ListCyclesResponses, ListCyclesErrors, ThrowOnError> => (options?.client ?? client).get<ListCyclesResponses, ListCyclesErrors, ThrowOnError>({ url: '/v1/admin/allocator/cycles', ...options });
+export const listCycles = <ThrowOnError extends boolean = false>(options?: Options<ListCyclesData, ThrowOnError>): RequestResult<ListCyclesResponses, ListCyclesErrors, ThrowOnError> => (options?.client ?? client).get<ListCyclesResponses, ListCyclesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/cycles',
+    ...options
+});
 
 /**
  * Start Cycle
  */
 export const startCycle = <ThrowOnError extends boolean = false>(options: Options<StartCycleData, ThrowOnError>): RequestResult<StartCycleResponses, StartCycleErrors, ThrowOnError> => (options.client ?? client).post<StartCycleResponses, StartCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/cycles',
     ...options,
     headers: {
@@ -48,12 +77,25 @@ export const startCycle = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Get Settings
  */
-export const getAllocatorSettings = <ThrowOnError extends boolean = false>(options?: Options<GetAllocatorSettingsData, ThrowOnError>): RequestResult<GetAllocatorSettingsResponses, GetAllocatorSettingsErrors, ThrowOnError> => (options?.client ?? client).get<GetAllocatorSettingsResponses, GetAllocatorSettingsErrors, ThrowOnError>({ url: '/v1/admin/allocator/settings', ...options });
+export const getAllocatorSettings = <ThrowOnError extends boolean = false>(options?: Options<GetAllocatorSettingsData, ThrowOnError>): RequestResult<GetAllocatorSettingsResponses, GetAllocatorSettingsErrors, ThrowOnError> => (options?.client ?? client).get<GetAllocatorSettingsResponses, GetAllocatorSettingsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/settings',
+    ...options
+});
 
 /**
  * Update Settings
  */
 export const updateAllocatorSettings = <ThrowOnError extends boolean = false>(options: Options<UpdateAllocatorSettingsData, ThrowOnError>): RequestResult<UpdateAllocatorSettingsResponses, UpdateAllocatorSettingsErrors, ThrowOnError> => (options.client ?? client).put<UpdateAllocatorSettingsResponses, UpdateAllocatorSettingsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/settings',
     ...options,
     headers: {
@@ -67,6 +109,11 @@ export const updateAllocatorSettings = <ThrowOnError extends boolean = false>(op
  */
 export const uploadTemplates = <ThrowOnError extends boolean = false>(options: Options<UploadTemplatesData, ThrowOnError>): RequestResult<UploadTemplatesResponses, UploadTemplatesErrors, ThrowOnError> => (options.client ?? client).post<UploadTemplatesResponses, UploadTemplatesErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/uploads/templates',
     ...options,
     headers: {
@@ -80,6 +127,11 @@ export const uploadTemplates = <ThrowOnError extends boolean = false>(options: O
  */
 export const uploadDeliveryMethods = <ThrowOnError extends boolean = false>(options: Options<UploadDeliveryMethodsData, ThrowOnError>): RequestResult<UploadDeliveryMethodsResponses, UploadDeliveryMethodsErrors, ThrowOnError> => (options.client ?? client).post<UploadDeliveryMethodsResponses, UploadDeliveryMethodsErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/uploads/delivery-methods',
     ...options,
     headers: {
@@ -93,6 +145,11 @@ export const uploadDeliveryMethods = <ThrowOnError extends boolean = false>(opti
  */
 export const uploadGroups = <ThrowOnError extends boolean = false>(options: Options<UploadGroupsData, ThrowOnError>): RequestResult<UploadGroupsResponses, UploadGroupsErrors, ThrowOnError> => (options.client ?? client).post<UploadGroupsResponses, UploadGroupsErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/uploads/groups',
     ...options,
     headers: {
@@ -104,7 +161,15 @@ export const uploadGroups = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * Departments List
  */
-export const exportDepartments = <ThrowOnError extends boolean = false>(options?: Options<ExportDepartmentsData, ThrowOnError>): RequestResult<ExportDepartmentsResponses, ExportDepartmentsErrors, ThrowOnError> => (options?.client ?? client).get<ExportDepartmentsResponses, ExportDepartmentsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/export', ...options });
+export const exportDepartments = <ThrowOnError extends boolean = false>(options?: Options<ExportDepartmentsData, ThrowOnError>): RequestResult<ExportDepartmentsResponses, ExportDepartmentsErrors, ThrowOnError> => (options?.client ?? client).get<ExportDepartmentsResponses, ExportDepartmentsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/export',
+    ...options
+});
 
 /**
  * Trs Export
@@ -113,27 +178,67 @@ export const exportDepartments = <ThrowOnError extends boolean = false>(options?
  * showed then): locking rolls unclaimed items up first, and nothing can change afterwards.
  * Marks the department exported.
  */
-export const exportTrs = <ThrowOnError extends boolean = false>(options: Options<ExportTrsData, ThrowOnError>): RequestResult<ExportTrsResponses, ExportTrsErrors, ThrowOnError> => (options.client ?? client).get<ExportTrsResponses, ExportTrsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/export', ...options });
+export const exportTrs = <ThrowOnError extends boolean = false>(options: Options<ExportTrsData, ThrowOnError>): RequestResult<ExportTrsResponses, ExportTrsErrors, ThrowOnError> => (options.client ?? client).get<ExportTrsResponses, ExportTrsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/export',
+    ...options
+});
 
 /**
  * Groups With Items
  */
-export const exportGroupsWithItems = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsWithItemsData, ThrowOnError>): RequestResult<ExportGroupsWithItemsResponses, ExportGroupsWithItemsErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsWithItemsResponses, ExportGroupsWithItemsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/exports/groups-with-items', ...options });
+export const exportGroupsWithItems = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsWithItemsData, ThrowOnError>): RequestResult<ExportGroupsWithItemsResponses, ExportGroupsWithItemsErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsWithItemsResponses, ExportGroupsWithItemsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/exports/groups-with-items',
+    ...options
+});
 
 /**
  * Groups Without Member Items
  */
-export const exportGroupsWithoutMemberItems = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsWithoutMemberItemsData, ThrowOnError>): RequestResult<ExportGroupsWithoutMemberItemsResponses, ExportGroupsWithoutMemberItemsErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsWithoutMemberItemsResponses, ExportGroupsWithoutMemberItemsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/exports/groups-without-member-items', ...options });
+export const exportGroupsWithoutMemberItems = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsWithoutMemberItemsData, ThrowOnError>): RequestResult<ExportGroupsWithoutMemberItemsResponses, ExportGroupsWithoutMemberItemsErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsWithoutMemberItemsResponses, ExportGroupsWithoutMemberItemsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/exports/groups-without-member-items',
+    ...options
+});
 
 /**
  * Groups Report
  */
-export const exportGroupsReport = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsReportData, ThrowOnError>): RequestResult<ExportGroupsReportResponses, ExportGroupsReportErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsReportResponses, ExportGroupsReportErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/groups/export', ...options });
+export const exportGroupsReport = <ThrowOnError extends boolean = false>(options: Options<ExportGroupsReportData, ThrowOnError>): RequestResult<ExportGroupsReportResponses, ExportGroupsReportErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupsReportResponses, ExportGroupsReportErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/groups/export',
+    ...options
+});
 
 /**
  * Log Export
  */
-export const exportActivityLog = <ThrowOnError extends boolean = false>(options?: Options<ExportActivityLogData, ThrowOnError>): RequestResult<ExportActivityLogResponses, ExportActivityLogErrors, ThrowOnError> => (options?.client ?? client).get<ExportActivityLogResponses, ExportActivityLogErrors, ThrowOnError>({ url: '/v1/admin/allocator/log/export', ...options });
+export const exportActivityLog = <ThrowOnError extends boolean = false>(options?: Options<ExportActivityLogData, ThrowOnError>): RequestResult<ExportActivityLogResponses, ExportActivityLogErrors, ThrowOnError> => (options?.client ?? client).get<ExportActivityLogResponses, ExportActivityLogErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/log/export',
+    ...options
+});
 
 /**
  * Search
@@ -142,17 +247,38 @@ export const exportActivityLog = <ThrowOnError extends boolean = false>(options?
  * name, in the current year. Only people who have a role in the allocator are searched, so
  * WordPress's 900k accounts are never scanned.
  */
-export const searchAllocator = <ThrowOnError extends boolean = false>(options: Options<SearchAllocatorData, ThrowOnError>): RequestResult<SearchAllocatorResponses, SearchAllocatorErrors, ThrowOnError> => (options.client ?? client).get<SearchAllocatorResponses, SearchAllocatorErrors, ThrowOnError>({ url: '/v1/admin/allocator/search', ...options });
+export const searchAllocator = <ThrowOnError extends boolean = false>(options: Options<SearchAllocatorData, ThrowOnError>): RequestResult<SearchAllocatorResponses, SearchAllocatorErrors, ThrowOnError> => (options.client ?? client).get<SearchAllocatorResponses, SearchAllocatorErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/search',
+    ...options
+});
 
 /**
  * List Departments
  */
-export const listDepartments = <ThrowOnError extends boolean = false>(options?: Options<ListDepartmentsData, ThrowOnError>): RequestResult<ListDepartmentsResponses, ListDepartmentsErrors, ThrowOnError> => (options?.client ?? client).get<ListDepartmentsResponses, ListDepartmentsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments', ...options });
+export const listDepartments = <ThrowOnError extends boolean = false>(options?: Options<ListDepartmentsData, ThrowOnError>): RequestResult<ListDepartmentsResponses, ListDepartmentsErrors, ThrowOnError> => (options?.client ?? client).get<ListDepartmentsResponses, ListDepartmentsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments',
+    ...options
+});
 
 /**
  * Create Department
  */
 export const createDepartment = <ThrowOnError extends boolean = false>(options: Options<CreateDepartmentData, ThrowOnError>): RequestResult<CreateDepartmentResponses, CreateDepartmentErrors, ThrowOnError> => (options.client ?? client).post<CreateDepartmentResponses, CreateDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/departments',
     ...options,
     headers: {
@@ -164,17 +290,38 @@ export const createDepartment = <ThrowOnError extends boolean = false>(options: 
 /**
  * Delete Department
  */
-export const deleteDepartment = <ThrowOnError extends boolean = false>(options: Options<DeleteDepartmentData, ThrowOnError>): RequestResult<DeleteDepartmentResponses, DeleteDepartmentErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDepartmentResponses, DeleteDepartmentErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}', ...options });
+export const deleteDepartment = <ThrowOnError extends boolean = false>(options: Options<DeleteDepartmentData, ThrowOnError>): RequestResult<DeleteDepartmentResponses, DeleteDepartmentErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDepartmentResponses, DeleteDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}',
+    ...options
+});
 
 /**
  * Get Department
  */
-export const getDepartment = <ThrowOnError extends boolean = false>(options: Options<GetDepartmentData, ThrowOnError>): RequestResult<GetDepartmentResponses, GetDepartmentErrors, ThrowOnError> => (options.client ?? client).get<GetDepartmentResponses, GetDepartmentErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}', ...options });
+export const getDepartment = <ThrowOnError extends boolean = false>(options: Options<GetDepartmentData, ThrowOnError>): RequestResult<GetDepartmentResponses, GetDepartmentErrors, ThrowOnError> => (options.client ?? client).get<GetDepartmentResponses, GetDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}',
+    ...options
+});
 
 /**
  * Update Department
  */
 export const updateDepartment = <ThrowOnError extends boolean = false>(options: Options<UpdateDepartmentData, ThrowOnError>): RequestResult<UpdateDepartmentResponses, UpdateDepartmentErrors, ThrowOnError> => (options.client ?? client).put<UpdateDepartmentResponses, UpdateDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/departments/{department_id}',
     ...options,
     headers: {
@@ -187,6 +334,11 @@ export const updateDepartment = <ThrowOnError extends boolean = false>(options: 
  * Update Pools
  */
 export const setDepartmentPools = <ThrowOnError extends boolean = false>(options: Options<SetDepartmentPoolsData, ThrowOnError>): RequestResult<SetDepartmentPoolsResponses, SetDepartmentPoolsErrors, ThrowOnError> => (options.client ?? client).put<SetDepartmentPoolsResponses, SetDepartmentPoolsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/departments/{department_id}/pools',
     ...options,
     headers: {
@@ -202,7 +354,15 @@ export const setDepartmentPools = <ThrowOnError extends boolean = false>(options
  *
  * All or nothing: if any group has no owner, nothing is locked and nothing moves.
  */
-export const lockDepartment = <ThrowOnError extends boolean = false>(options: Options<LockDepartmentData, ThrowOnError>): RequestResult<LockDepartmentResponses, LockDepartmentErrors, ThrowOnError> => (options.client ?? client).post<LockDepartmentResponses, LockDepartmentErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/lock', ...options });
+export const lockDepartment = <ThrowOnError extends boolean = false>(options: Options<LockDepartmentData, ThrowOnError>): RequestResult<LockDepartmentResponses, LockDepartmentErrors, ThrowOnError> => (options.client ?? client).post<LockDepartmentResponses, LockDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/lock',
+    ...options
+});
 
 /**
  * Unlock
@@ -210,24 +370,53 @@ export const lockDepartment = <ThrowOnError extends boolean = false>(options: Op
  * Unlock the department. Clears "exported" too, as today. What the rollup gave to group
  * owners stays with them (as today).
  */
-export const unlockDepartment = <ThrowOnError extends boolean = false>(options: Options<UnlockDepartmentData, ThrowOnError>): RequestResult<UnlockDepartmentResponses, UnlockDepartmentErrors, ThrowOnError> => (options.client ?? client).post<UnlockDepartmentResponses, UnlockDepartmentErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/unlock', ...options });
+export const unlockDepartment = <ThrowOnError extends boolean = false>(options: Options<UnlockDepartmentData, ThrowOnError>): RequestResult<UnlockDepartmentResponses, UnlockDepartmentErrors, ThrowOnError> => (options.client ?? client).post<UnlockDepartmentResponses, UnlockDepartmentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/unlock',
+    ...options
+});
 
 /**
  * Lookup Person
  *
  * Before adding someone as an owner: does the account exist, and is the profile complete?
  */
-export const lookupPerson = <ThrowOnError extends boolean = false>(options: Options<LookupPersonData, ThrowOnError>): RequestResult<LookupPersonResponses, LookupPersonErrors, ThrowOnError> => (options.client ?? client).get<LookupPersonResponses, LookupPersonErrors, ThrowOnError>({ url: '/v1/admin/allocator/people/lookup', ...options });
+export const lookupPerson = <ThrowOnError extends boolean = false>(options: Options<LookupPersonData, ThrowOnError>): RequestResult<LookupPersonResponses, LookupPersonErrors, ThrowOnError> => (options.client ?? client).get<LookupPersonResponses, LookupPersonErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/people/lookup',
+    ...options
+});
 
 /**
  * List Groups
  */
-export const listGroups = <ThrowOnError extends boolean = false>(options: Options<ListGroupsData, ThrowOnError>): RequestResult<ListGroupsResponses, ListGroupsErrors, ThrowOnError> => (options.client ?? client).get<ListGroupsResponses, ListGroupsErrors, ThrowOnError>({ url: '/v1/admin/allocator/departments/{department_id}/groups', ...options });
+export const listGroups = <ThrowOnError extends boolean = false>(options: Options<ListGroupsData, ThrowOnError>): RequestResult<ListGroupsResponses, ListGroupsErrors, ThrowOnError> => (options.client ?? client).get<ListGroupsResponses, ListGroupsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/departments/{department_id}/groups',
+    ...options
+});
 
 /**
  * Create Group
  */
 export const createGroup = <ThrowOnError extends boolean = false>(options: Options<CreateGroupData, ThrowOnError>): RequestResult<CreateGroupResponses, CreateGroupErrors, ThrowOnError> => (options.client ?? client).post<CreateGroupResponses, CreateGroupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/departments/{department_id}/groups',
     ...options,
     headers: {
@@ -239,17 +428,38 @@ export const createGroup = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Delete Group
  */
-export const deleteGroup = <ThrowOnError extends boolean = false>(options: Options<DeleteGroupData, ThrowOnError>): RequestResult<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError> => (options.client ?? client).delete<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError>({ url: '/v1/admin/allocator/groups/{group_id}', ...options });
+export const deleteGroup = <ThrowOnError extends boolean = false>(options: Options<DeleteGroupData, ThrowOnError>): RequestResult<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError> => (options.client ?? client).delete<DeleteGroupResponses, DeleteGroupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/groups/{group_id}',
+    ...options
+});
 
 /**
  * Get Group
  */
-export const getGroup = <ThrowOnError extends boolean = false>(options: Options<GetGroupData, ThrowOnError>): RequestResult<GetGroupResponses, GetGroupErrors, ThrowOnError> => (options.client ?? client).get<GetGroupResponses, GetGroupErrors, ThrowOnError>({ url: '/v1/admin/allocator/groups/{group_id}', ...options });
+export const getGroup = <ThrowOnError extends boolean = false>(options: Options<GetGroupData, ThrowOnError>): RequestResult<GetGroupResponses, GetGroupErrors, ThrowOnError> => (options.client ?? client).get<GetGroupResponses, GetGroupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/groups/{group_id}',
+    ...options
+});
 
 /**
  * Update Group
  */
 export const updateGroup = <ThrowOnError extends boolean = false>(options: Options<UpdateGroupData, ThrowOnError>): RequestResult<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError> => (options.client ?? client).put<UpdateGroupResponses, UpdateGroupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/groups/{group_id}',
     ...options,
     headers: {
@@ -262,6 +472,11 @@ export const updateGroup = <ThrowOnError extends boolean = false>(options: Optio
  * Update Group Pools
  */
 export const setGroupPools = <ThrowOnError extends boolean = false>(options: Options<SetGroupPoolsData, ThrowOnError>): RequestResult<SetGroupPoolsResponses, SetGroupPoolsErrors, ThrowOnError> => (options.client ?? client).put<SetGroupPoolsResponses, SetGroupPoolsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/groups/{group_id}/pools',
     ...options,
     headers: {
@@ -274,6 +489,11 @@ export const setGroupPools = <ThrowOnError extends boolean = false>(options: Opt
  * Update Group Delivery
  */
 export const setGroupDelivery = <ThrowOnError extends boolean = false>(options: Options<SetGroupDeliveryData, ThrowOnError>): RequestResult<SetGroupDeliveryResponses, SetGroupDeliveryErrors, ThrowOnError> => (options.client ?? client).put<SetGroupDeliveryResponses, SetGroupDeliveryErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/allocator/groups/{group_id}/delivery/{item_type_id}',
     ...options,
     headers: {
@@ -285,29 +505,66 @@ export const setGroupDelivery = <ThrowOnError extends boolean = false>(options: 
 /**
  * List Members
  */
-export const listGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ListGroupMembersData, ThrowOnError>): RequestResult<ListGroupMembersResponses, ListGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ListGroupMembersResponses, ListGroupMembersErrors, ThrowOnError>({ url: '/v1/admin/allocator/groups/{group_id}/members', ...options });
+export const listGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ListGroupMembersData, ThrowOnError>): RequestResult<ListGroupMembersResponses, ListGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ListGroupMembersResponses, ListGroupMembersErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/groups/{group_id}/members',
+    ...options
+});
 
 /**
  * Export Members
  */
-export const exportGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ExportGroupMembersData, ThrowOnError>): RequestResult<ExportGroupMembersResponses, ExportGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupMembersResponses, ExportGroupMembersErrors, ThrowOnError>({ url: '/v1/admin/allocator/groups/{group_id}/members/export', ...options });
+export const exportGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ExportGroupMembersData, ThrowOnError>): RequestResult<ExportGroupMembersResponses, ExportGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ExportGroupMembersResponses, ExportGroupMembersErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/allocator/groups/{group_id}/members/export',
+    ...options
+});
 
 /**
  * Get Group
  */
-export const getOwnerGroup = <ThrowOnError extends boolean = false>(options: Options<GetOwnerGroupData, ThrowOnError>): RequestResult<GetOwnerGroupResponses, GetOwnerGroupErrors, ThrowOnError> => (options.client ?? client).get<GetOwnerGroupResponses, GetOwnerGroupErrors, ThrowOnError>({ url: '/v1/allocator/groups/{group_id}', ...options });
+export const getOwnerGroup = <ThrowOnError extends boolean = false>(options: Options<GetOwnerGroupData, ThrowOnError>): RequestResult<GetOwnerGroupResponses, GetOwnerGroupErrors, ThrowOnError> => (options.client ?? client).get<GetOwnerGroupResponses, GetOwnerGroupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/allocator/groups/{group_id}',
+    ...options
+});
 
 /**
  * Export Members
  *
  * Today's members download: Email, then one column per item the group holds.
  */
-export const exportOwnerGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ExportOwnerGroupMembersData, ThrowOnError>): RequestResult<ExportOwnerGroupMembersResponses, ExportOwnerGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ExportOwnerGroupMembersResponses, ExportOwnerGroupMembersErrors, ThrowOnError>({ url: '/v1/allocator/groups/{group_id}/members/export', ...options });
+export const exportOwnerGroupMembers = <ThrowOnError extends boolean = false>(options: Options<ExportOwnerGroupMembersData, ThrowOnError>): RequestResult<ExportOwnerGroupMembersResponses, ExportOwnerGroupMembersErrors, ThrowOnError> => (options.client ?? client).get<ExportOwnerGroupMembersResponses, ExportOwnerGroupMembersErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/allocator/groups/{group_id}/members/export',
+    ...options
+});
 
 /**
  * Add Member
  */
 export const addMember = <ThrowOnError extends boolean = false>(options: Options<AddMemberData, ThrowOnError>): RequestResult<AddMemberResponses, AddMemberErrors, ThrowOnError> => (options.client ?? client).post<AddMemberResponses, AddMemberErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/allocator/groups/{group_id}/members',
     ...options,
     headers: {
@@ -324,6 +581,11 @@ export const addMember = <ThrowOnError extends boolean = false>(options: Options
  */
 export const uploadMembers = <ThrowOnError extends boolean = false>(options: Options<UploadMembersData, ThrowOnError>): RequestResult<UploadMembersResponses, UploadMembersErrors, ThrowOnError> => (options.client ?? client).post<UploadMembersResponses, UploadMembersErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/allocator/groups/{group_id}/members/upload',
     ...options,
     headers: {
@@ -335,12 +597,25 @@ export const uploadMembers = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Remove Member
  */
-export const removeMember = <ThrowOnError extends boolean = false>(options: Options<RemoveMemberData, ThrowOnError>): RequestResult<RemoveMemberResponses, RemoveMemberErrors, ThrowOnError> => (options.client ?? client).delete<RemoveMemberResponses, RemoveMemberErrors, ThrowOnError>({ url: '/v1/allocator/groups/{group_id}/members/{member_id}', ...options });
+export const removeMember = <ThrowOnError extends boolean = false>(options: Options<RemoveMemberData, ThrowOnError>): RequestResult<RemoveMemberResponses, RemoveMemberErrors, ThrowOnError> => (options.client ?? client).delete<RemoveMemberResponses, RemoveMemberErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/allocator/groups/{group_id}/members/{member_id}',
+    ...options
+});
 
 /**
  * Set Member
  */
 export const setMemberItems = <ThrowOnError extends boolean = false>(options: Options<SetMemberItemsData, ThrowOnError>): RequestResult<SetMemberItemsResponses, SetMemberItemsErrors, ThrowOnError> => (options.client ?? client).put<SetMemberItemsResponses, SetMemberItemsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/allocator/groups/{group_id}/members/{member_id}',
     ...options,
     headers: {
@@ -352,22 +627,54 @@ export const setMemberItems = <ThrowOnError extends boolean = false>(options: Op
 /**
  * My Tile
  */
-export const getAllocatorTile = <ThrowOnError extends boolean = false>(options?: Options<GetAllocatorTileData, ThrowOnError>): RequestResult<GetAllocatorTileResponses, GetAllocatorTileErrors, ThrowOnError> => (options?.client ?? client).get<GetAllocatorTileResponses, GetAllocatorTileErrors, ThrowOnError>({ url: '/v1/allocator/me', ...options });
+export const getAllocatorTile = <ThrowOnError extends boolean = false>(options?: Options<GetAllocatorTileData, ThrowOnError>): RequestResult<GetAllocatorTileResponses, GetAllocatorTileErrors, ThrowOnError> => (options?.client ?? client).get<GetAllocatorTileResponses, GetAllocatorTileErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/allocator/me',
+    ...options
+});
 
 /**
  * Me
  */
-export const getMe = <ThrowOnError extends boolean = false>(options?: Options<GetMeData, ThrowOnError>): RequestResult<GetMeResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetMeResponses, unknown, ThrowOnError>({ url: '/v1/me', ...options });
+export const getMe = <ThrowOnError extends boolean = false>(options?: Options<GetMeData, ThrowOnError>): RequestResult<GetMeResponses, GetMeErrors, ThrowOnError> => (options?.client ?? client).get<GetMeResponses, GetMeErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/me',
+    ...options
+});
 
 /**
  * Migrate Me
  */
-export const migrateMe = <ThrowOnError extends boolean = false>(options?: Options<MigrateMeData, ThrowOnError>): RequestResult<MigrateMeResponses, unknown, ThrowOnError> => (options?.client ?? client).post<MigrateMeResponses, unknown, ThrowOnError>({ url: '/v1/migration/me', ...options });
+export const migrateMe = <ThrowOnError extends boolean = false>(options?: Options<MigrateMeData, ThrowOnError>): RequestResult<MigrateMeResponses, MigrateMeErrors, ThrowOnError> => (options?.client ?? client).post<MigrateMeResponses, MigrateMeErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/migration/me',
+    ...options
+});
 
 /**
  * My Profile
  */
-export const getMyProfile = <ThrowOnError extends boolean = false>(options?: Options<GetMyProfileData, ThrowOnError>): RequestResult<GetMyProfileResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetMyProfileResponses, unknown, ThrowOnError>({ url: '/v1/profile', ...options });
+export const getMyProfile = <ThrowOnError extends boolean = false>(options?: Options<GetMyProfileData, ThrowOnError>): RequestResult<GetMyProfileResponses, GetMyProfileErrors, ThrowOnError> => (options?.client ?? client).get<GetMyProfileResponses, GetMyProfileErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/profile',
+    ...options
+});
 
 /**
  * Sign Up
@@ -391,6 +698,11 @@ export const signUp = <ThrowOnError extends boolean = false>(options: Options<Si
  * oktaUpdateProfile does); if Okta refuses, nothing is kept.
  */
 export const updateMyProfile = <ThrowOnError extends boolean = false>(options: Options<UpdateMyProfileData, ThrowOnError>): RequestResult<UpdateMyProfileResponses, UpdateMyProfileErrors, ThrowOnError> => (options.client ?? client).put<UpdateMyProfileResponses, UpdateMyProfileErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/profile',
     ...options,
     headers: {
@@ -420,7 +732,15 @@ export const checkAddress = <ThrowOnError extends boolean = false>(options: Opti
  * Mark my account for deletion and deactivate it in Okta, so I can't log in any more (as
  * WordPress's flag-for-deletion does). If Okta refuses, nothing is kept.
  */
-export const flagMyAccountForDeletion = <ThrowOnError extends boolean = false>(options?: Options<FlagMyAccountForDeletionData, ThrowOnError>): RequestResult<FlagMyAccountForDeletionResponses, unknown, ThrowOnError> => (options?.client ?? client).post<FlagMyAccountForDeletionResponses, unknown, ThrowOnError>({ url: '/v1/profile/flag-delete', ...options });
+export const flagMyAccountForDeletion = <ThrowOnError extends boolean = false>(options?: Options<FlagMyAccountForDeletionData, ThrowOnError>): RequestResult<FlagMyAccountForDeletionResponses, FlagMyAccountForDeletionErrors, ThrowOnError> => (options?.client ?? client).post<FlagMyAccountForDeletionResponses, FlagMyAccountForDeletionErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/profile/flag-delete',
+    ...options
+});
 
 /**
  * Search Users
@@ -430,12 +750,28 @@ export const flagMyAccountForDeletion = <ThrowOnError extends boolean = false>(o
  * bpguid is required: there's no listing everyone (close to a million accounts). Sorted by last
  * name, then first name. At most `limit` are sent; `more` says whether there were others.
  */
-export const searchUsers = <ThrowOnError extends boolean = false>(options?: Options<SearchUsersData, ThrowOnError>): RequestResult<SearchUsersResponses, SearchUsersErrors, ThrowOnError> => (options?.client ?? client).get<SearchUsersResponses, SearchUsersErrors, ThrowOnError>({ url: '/v1/admin/users', ...options });
+export const searchUsers = <ThrowOnError extends boolean = false>(options?: Options<SearchUsersData, ThrowOnError>): RequestResult<SearchUsersResponses, SearchUsersErrors, ThrowOnError> => (options?.client ?? client).get<SearchUsersResponses, SearchUsersErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/users',
+    ...options
+});
 
 /**
  * Get User
  */
-export const getUser = <ThrowOnError extends boolean = false>(options: Options<GetUserData, ThrowOnError>): RequestResult<GetUserResponses, GetUserErrors, ThrowOnError> => (options.client ?? client).get<GetUserResponses, GetUserErrors, ThrowOnError>({ url: '/v1/admin/users/{user_id}', ...options });
+export const getUser = <ThrowOnError extends boolean = false>(options: Options<GetUserData, ThrowOnError>): RequestResult<GetUserResponses, GetUserErrors, ThrowOnError> => (options.client ?? client).get<GetUserResponses, GetUserErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/users/{user_id}',
+    ...options
+});
 
 /**
  * Update User
@@ -443,6 +779,11 @@ export const getUser = <ThrowOnError extends boolean = false>(options: Options<G
  * Change a username or email, in Okta first, then here (see the module notes).
  */
 export const updateUser = <ThrowOnError extends boolean = false>(options: Options<UpdateUserData, ThrowOnError>): RequestResult<UpdateUserResponses, UpdateUserErrors, ThrowOnError> => (options.client ?? client).put<UpdateUserResponses, UpdateUserErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/users/{user_id}',
     ...options,
     headers: {
@@ -454,7 +795,15 @@ export const updateUser = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Get User Profile
  */
-export const getUserProfile = <ThrowOnError extends boolean = false>(options: Options<GetUserProfileData, ThrowOnError>): RequestResult<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError> => (options.client ?? client).get<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError>({ url: '/v1/admin/users/{user_id}/profile', ...options });
+export const getUserProfile = <ThrowOnError extends boolean = false>(options: Options<GetUserProfileData, ThrowOnError>): RequestResult<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError> => (options.client ?? client).get<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/users/{user_id}/profile',
+    ...options
+});
 
 /**
  * Set User Password
@@ -462,6 +811,11 @@ export const getUserProfile = <ThrowOnError extends boolean = false>(options: Op
  * Give the person a new Okta password. Nothing is stored here.
  */
 export const setUserPassword = <ThrowOnError extends boolean = false>(options: Options<SetUserPasswordData, ThrowOnError>): RequestResult<SetUserPasswordResponses, SetUserPasswordErrors, ThrowOnError> => (options.client ?? client).put<SetUserPasswordResponses, SetUserPasswordErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/users/{user_id}/password',
     ...options,
     headers: {
@@ -475,12 +829,25 @@ export const setUserPassword = <ThrowOnError extends boolean = false>(options: O
  *
  * `q` finds part of the person's email, username or name.
  */
-export const listGrants = <ThrowOnError extends boolean = false>(options?: Options<ListGrantsData, ThrowOnError>): RequestResult<ListGrantsResponses, ListGrantsErrors, ThrowOnError> => (options?.client ?? client).get<ListGrantsResponses, ListGrantsErrors, ThrowOnError>({ url: '/v1/admin/grants', ...options });
+export const listGrants = <ThrowOnError extends boolean = false>(options?: Options<ListGrantsData, ThrowOnError>): RequestResult<ListGrantsResponses, ListGrantsErrors, ThrowOnError> => (options?.client ?? client).get<ListGrantsResponses, ListGrantsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/grants',
+    ...options
+});
 
 /**
  * Create Grant
  */
 export const createGrant = <ThrowOnError extends boolean = false>(options: Options<CreateGrantData, ThrowOnError>): RequestResult<CreateGrantResponses, CreateGrantErrors, ThrowOnError> => (options.client ?? client).post<CreateGrantResponses, CreateGrantErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/grants',
     ...options,
     headers: {
@@ -492,12 +859,28 @@ export const createGrant = <ThrowOnError extends boolean = false>(options: Optio
 /**
  * Delete Grant
  */
-export const deleteGrant = <ThrowOnError extends boolean = false>(options: Options<DeleteGrantData, ThrowOnError>): RequestResult<DeleteGrantResponses, DeleteGrantErrors, ThrowOnError> => (options.client ?? client).delete<DeleteGrantResponses, DeleteGrantErrors, ThrowOnError>({ url: '/v1/admin/grants/{grant_id}', ...options });
+export const deleteGrant = <ThrowOnError extends boolean = false>(options: Options<DeleteGrantData, ThrowOnError>): RequestResult<DeleteGrantResponses, DeleteGrantErrors, ThrowOnError> => (options.client ?? client).delete<DeleteGrantResponses, DeleteGrantErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/grants/{grant_id}',
+    ...options
+});
 
 /**
  * People Stats
  */
-export const getPeopleStats = <ThrowOnError extends boolean = false>(options?: Options<GetPeopleStatsData, ThrowOnError>): RequestResult<GetPeopleStatsResponses, GetPeopleStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetPeopleStatsResponses, GetPeopleStatsErrors, ThrowOnError>({ url: '/v1/admin/stats/people', ...options });
+export const getPeopleStats = <ThrowOnError extends boolean = false>(options?: Options<GetPeopleStatsData, ThrowOnError>): RequestResult<GetPeopleStatsResponses, GetPeopleStatsErrors, ThrowOnError> => (options?.client ?? client).get<GetPeopleStatsResponses, GetPeopleStatsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/stats/people',
+    ...options
+});
 
 /**
  * Published Content
@@ -506,22 +889,51 @@ export const getPeopleStats = <ThrowOnError extends boolean = false>(options?: O
  * login (Authorization: Bearer …) the answer has the blocks for everyone and for logged-in
  * people instead. Blocks for the other group are never sent.
  */
-export const listPublishedContent = <ThrowOnError extends boolean = false>(options?: Options<ListPublishedContentData, ThrowOnError>): RequestResult<ListPublishedContentResponses, ListPublishedContentErrors, ThrowOnError> => (options?.client ?? client).get<ListPublishedContentResponses, ListPublishedContentErrors, ThrowOnError>({ url: '/v1/content', ...options });
+export const listPublishedContent = <ThrowOnError extends boolean = false>(options?: Options<ListPublishedContentData, ThrowOnError>): RequestResult<ListPublishedContentResponses, ListPublishedContentErrors, ThrowOnError> => (options?.client ?? client).get<ListPublishedContentResponses, ListPublishedContentErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/content',
+    ...options
+});
 
 /**
  * My Widgets
  */
-export const listMyWidgets = <ThrowOnError extends boolean = false>(options?: Options<ListMyWidgetsData, ThrowOnError>): RequestResult<ListMyWidgetsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListMyWidgetsResponses, unknown, ThrowOnError>({ url: '/v1/widgets', ...options });
+export const listMyWidgets = <ThrowOnError extends boolean = false>(options?: Options<ListMyWidgetsData, ThrowOnError>): RequestResult<ListMyWidgetsResponses, ListMyWidgetsErrors, ThrowOnError> => (options?.client ?? client).get<ListMyWidgetsResponses, ListMyWidgetsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/widgets',
+    ...options
+});
 
 /**
  * List Blocks
  */
-export const listContentBlocks = <ThrowOnError extends boolean = false>(options?: Options<ListContentBlocksData, ThrowOnError>): RequestResult<ListContentBlocksResponses, ListContentBlocksErrors, ThrowOnError> => (options?.client ?? client).get<ListContentBlocksResponses, ListContentBlocksErrors, ThrowOnError>({ url: '/v1/admin/content-blocks', ...options });
+export const listContentBlocks = <ThrowOnError extends boolean = false>(options?: Options<ListContentBlocksData, ThrowOnError>): RequestResult<ListContentBlocksResponses, ListContentBlocksErrors, ThrowOnError> => (options?.client ?? client).get<ListContentBlocksResponses, ListContentBlocksErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/content-blocks',
+    ...options
+});
 
 /**
  * Create Block
  */
 export const createContentBlock = <ThrowOnError extends boolean = false>(options: Options<CreateContentBlockData, ThrowOnError>): RequestResult<CreateContentBlockResponses, CreateContentBlockErrors, ThrowOnError> => (options.client ?? client).post<CreateContentBlockResponses, CreateContentBlockErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/content-blocks',
     ...options,
     headers: {
@@ -540,6 +952,11 @@ export const createContentBlock = <ThrowOnError extends boolean = false>(options
  * someone else added a block in the meantime.
  */
 export const reorderContentBlocks = <ThrowOnError extends boolean = false>(options: Options<ReorderContentBlocksData, ThrowOnError>): RequestResult<ReorderContentBlocksResponses, ReorderContentBlocksErrors, ThrowOnError> => (options.client ?? client).put<ReorderContentBlocksResponses, ReorderContentBlocksErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/content-blocks/order',
     ...options,
     headers: {
@@ -551,17 +968,38 @@ export const reorderContentBlocks = <ThrowOnError extends boolean = false>(optio
 /**
  * Delete Block
  */
-export const deleteContentBlock = <ThrowOnError extends boolean = false>(options: Options<DeleteContentBlockData, ThrowOnError>): RequestResult<DeleteContentBlockResponses, DeleteContentBlockErrors, ThrowOnError> => (options.client ?? client).delete<DeleteContentBlockResponses, DeleteContentBlockErrors, ThrowOnError>({ url: '/v1/admin/content-blocks/{block_id}', ...options });
+export const deleteContentBlock = <ThrowOnError extends boolean = false>(options: Options<DeleteContentBlockData, ThrowOnError>): RequestResult<DeleteContentBlockResponses, DeleteContentBlockErrors, ThrowOnError> => (options.client ?? client).delete<DeleteContentBlockResponses, DeleteContentBlockErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/content-blocks/{block_id}',
+    ...options
+});
 
 /**
  * Get Block
  */
-export const getContentBlock = <ThrowOnError extends boolean = false>(options: Options<GetContentBlockData, ThrowOnError>): RequestResult<GetContentBlockResponses, GetContentBlockErrors, ThrowOnError> => (options.client ?? client).get<GetContentBlockResponses, GetContentBlockErrors, ThrowOnError>({ url: '/v1/admin/content-blocks/{block_id}', ...options });
+export const getContentBlock = <ThrowOnError extends boolean = false>(options: Options<GetContentBlockData, ThrowOnError>): RequestResult<GetContentBlockResponses, GetContentBlockErrors, ThrowOnError> => (options.client ?? client).get<GetContentBlockResponses, GetContentBlockErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/content-blocks/{block_id}',
+    ...options
+});
 
 /**
  * Update Block
  */
 export const updateContentBlock = <ThrowOnError extends boolean = false>(options: Options<UpdateContentBlockData, ThrowOnError>): RequestResult<UpdateContentBlockResponses, UpdateContentBlockErrors, ThrowOnError> => (options.client ?? client).put<UpdateContentBlockResponses, UpdateContentBlockErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/content-blocks/{block_id}',
     ...options,
     headers: {
@@ -573,12 +1011,25 @@ export const updateContentBlock = <ThrowOnError extends boolean = false>(options
 /**
  * List Widgets
  */
-export const listWidgets = <ThrowOnError extends boolean = false>(options?: Options<ListWidgetsData, ThrowOnError>): RequestResult<ListWidgetsResponses, ListWidgetsErrors, ThrowOnError> => (options?.client ?? client).get<ListWidgetsResponses, ListWidgetsErrors, ThrowOnError>({ url: '/v1/admin/widgets', ...options });
+export const listWidgets = <ThrowOnError extends boolean = false>(options?: Options<ListWidgetsData, ThrowOnError>): RequestResult<ListWidgetsResponses, ListWidgetsErrors, ThrowOnError> => (options?.client ?? client).get<ListWidgetsResponses, ListWidgetsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/widgets',
+    ...options
+});
 
 /**
  * Create Widget
  */
 export const createWidget = <ThrowOnError extends boolean = false>(options: Options<CreateWidgetData, ThrowOnError>): RequestResult<CreateWidgetResponses, CreateWidgetErrors, ThrowOnError> => (options.client ?? client).post<CreateWidgetResponses, CreateWidgetErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/widgets',
     ...options,
     headers: {
@@ -590,17 +1041,38 @@ export const createWidget = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * Delete Widget
  */
-export const deleteWidget = <ThrowOnError extends boolean = false>(options: Options<DeleteWidgetData, ThrowOnError>): RequestResult<DeleteWidgetResponses, DeleteWidgetErrors, ThrowOnError> => (options.client ?? client).delete<DeleteWidgetResponses, DeleteWidgetErrors, ThrowOnError>({ url: '/v1/admin/widgets/{widget_id}', ...options });
+export const deleteWidget = <ThrowOnError extends boolean = false>(options: Options<DeleteWidgetData, ThrowOnError>): RequestResult<DeleteWidgetResponses, DeleteWidgetErrors, ThrowOnError> => (options.client ?? client).delete<DeleteWidgetResponses, DeleteWidgetErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/widgets/{widget_id}',
+    ...options
+});
 
 /**
  * Get Widget
  */
-export const getWidget = <ThrowOnError extends boolean = false>(options: Options<GetWidgetData, ThrowOnError>): RequestResult<GetWidgetResponses, GetWidgetErrors, ThrowOnError> => (options.client ?? client).get<GetWidgetResponses, GetWidgetErrors, ThrowOnError>({ url: '/v1/admin/widgets/{widget_id}', ...options });
+export const getWidget = <ThrowOnError extends boolean = false>(options: Options<GetWidgetData, ThrowOnError>): RequestResult<GetWidgetResponses, GetWidgetErrors, ThrowOnError> => (options.client ?? client).get<GetWidgetResponses, GetWidgetErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/widgets/{widget_id}',
+    ...options
+});
 
 /**
  * Update Widget
  */
 export const updateWidget = <ThrowOnError extends boolean = false>(options: Options<UpdateWidgetData, ThrowOnError>): RequestResult<UpdateWidgetResponses, UpdateWidgetErrors, ThrowOnError> => (options.client ?? client).put<UpdateWidgetResponses, UpdateWidgetErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/widgets/{widget_id}',
     ...options,
     headers: {
@@ -612,12 +1084,28 @@ export const updateWidget = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * List Applications
  */
-export const listLowIncomeApplications = <ThrowOnError extends boolean = false>(options?: Options<ListLowIncomeApplicationsData, ThrowOnError>): RequestResult<ListLowIncomeApplicationsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListLowIncomeApplicationsResponses, unknown, ThrowOnError>({ url: '/v1/forms/low-income', ...options });
+export const listLowIncomeApplications = <ThrowOnError extends boolean = false>(options?: Options<ListLowIncomeApplicationsData, ThrowOnError>): RequestResult<ListLowIncomeApplicationsResponses, ListLowIncomeApplicationsErrors, ThrowOnError> => (options?.client ?? client).get<ListLowIncomeApplicationsResponses, ListLowIncomeApplicationsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/forms/low-income',
+    ...options
+});
 
 /**
  * Cancel Application
  */
-export const cancelLowIncomeApplication = <ThrowOnError extends boolean = false>(options: Options<CancelLowIncomeApplicationData, ThrowOnError>): RequestResult<CancelLowIncomeApplicationResponses, CancelLowIncomeApplicationErrors, ThrowOnError> => (options.client ?? client).post<CancelLowIncomeApplicationResponses, CancelLowIncomeApplicationErrors, ThrowOnError>({ url: '/v1/forms/low-income/{sfid}/cancel', ...options });
+export const cancelLowIncomeApplication = <ThrowOnError extends boolean = false>(options: Options<CancelLowIncomeApplicationData, ThrowOnError>): RequestResult<CancelLowIncomeApplicationResponses, CancelLowIncomeApplicationErrors, ThrowOnError> => (options.client ?? client).post<CancelLowIncomeApplicationResponses, CancelLowIncomeApplicationErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/forms/low-income/{sfid}/cancel',
+    ...options
+});
 
 /**
  * Forms List
@@ -629,17 +1117,38 @@ export const listForms = <ThrowOnError extends boolean = false>(options?: Option
 /**
  * Form By Path
  */
-export const getForm = <ThrowOnError extends boolean = false>(options: Options<GetFormData, ThrowOnError>): RequestResult<GetFormResponses, GetFormErrors, ThrowOnError> => (options.client ?? client).get<GetFormResponses, GetFormErrors, ThrowOnError>({ url: '/v1/forms/{url_path}', ...options });
+export const getForm = <ThrowOnError extends boolean = false>(options: Options<GetFormData, ThrowOnError>): RequestResult<GetFormResponses, GetFormErrors, ThrowOnError> => (options.client ?? client).get<GetFormResponses, GetFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/forms/{url_path}',
+    ...options
+});
 
 /**
  * List Forms
  */
-export const listEmbeddedForms = <ThrowOnError extends boolean = false>(options?: Options<ListEmbeddedFormsData, ThrowOnError>): RequestResult<ListEmbeddedFormsResponses, ListEmbeddedFormsErrors, ThrowOnError> => (options?.client ?? client).get<ListEmbeddedFormsResponses, ListEmbeddedFormsErrors, ThrowOnError>({ url: '/v1/admin/embedded-forms', ...options });
+export const listEmbeddedForms = <ThrowOnError extends boolean = false>(options?: Options<ListEmbeddedFormsData, ThrowOnError>): RequestResult<ListEmbeddedFormsResponses, ListEmbeddedFormsErrors, ThrowOnError> => (options?.client ?? client).get<ListEmbeddedFormsResponses, ListEmbeddedFormsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/embedded-forms',
+    ...options
+});
 
 /**
  * Create Form
  */
 export const createEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<CreateEmbeddedFormData, ThrowOnError>): RequestResult<CreateEmbeddedFormResponses, CreateEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).post<CreateEmbeddedFormResponses, CreateEmbeddedFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/embedded-forms',
     ...options,
     headers: {
@@ -653,12 +1162,28 @@ export const createEmbeddedForm = <ThrowOnError extends boolean = false>(options
  *
  * Refused (409) for a BMP Forms entry with answers in any cycle: unpublish it instead.
  */
-export const deleteEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<DeleteEmbeddedFormData, ThrowOnError>): RequestResult<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError>({ url: '/v1/admin/embedded-forms/{form_id}', ...options });
+export const deleteEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<DeleteEmbeddedFormData, ThrowOnError>): RequestResult<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteEmbeddedFormResponses, DeleteEmbeddedFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/embedded-forms/{form_id}',
+    ...options
+});
 
 /**
  * Get Form
  */
-export const getEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<GetEmbeddedFormData, ThrowOnError>): RequestResult<GetEmbeddedFormResponses, GetEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).get<GetEmbeddedFormResponses, GetEmbeddedFormErrors, ThrowOnError>({ url: '/v1/admin/embedded-forms/{form_id}', ...options });
+export const getEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<GetEmbeddedFormData, ThrowOnError>): RequestResult<GetEmbeddedFormResponses, GetEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).get<GetEmbeddedFormResponses, GetEmbeddedFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/embedded-forms/{form_id}',
+    ...options
+});
 
 /**
  * Update Form
@@ -666,6 +1191,11 @@ export const getEmbeddedForm = <ThrowOnError extends boolean = false>(options: O
  * A BMP Forms entry's form can't be switched while it has answers in the current cycle (409).
  */
 export const updateEmbeddedForm = <ThrowOnError extends boolean = false>(options: Options<UpdateEmbeddedFormData, ThrowOnError>): RequestResult<UpdateEmbeddedFormResponses, UpdateEmbeddedFormErrors, ThrowOnError> => (options.client ?? client).put<UpdateEmbeddedFormResponses, UpdateEmbeddedFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/embedded-forms/{form_id}',
     ...options,
     headers: {
@@ -677,27 +1207,64 @@ export const updateEmbeddedForm = <ThrowOnError extends boolean = false>(options
 /**
  * List Affiliations
  */
-export const listAffiliations = <ThrowOnError extends boolean = false>(options?: Options<ListAffiliationsData, ThrowOnError>): RequestResult<ListAffiliationsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListAffiliationsResponses, unknown, ThrowOnError>({ url: '/v1/affiliations', ...options });
+export const listAffiliations = <ThrowOnError extends boolean = false>(options?: Options<ListAffiliationsData, ThrowOnError>): RequestResult<ListAffiliationsResponses, ListAffiliationsErrors, ThrowOnError> => (options?.client ?? client).get<ListAffiliationsResponses, ListAffiliationsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/affiliations',
+    ...options
+});
 
 /**
  * User By Email
  */
-export const serviceGetUserByEmail = <ThrowOnError extends boolean = false>(options: Options<ServiceGetUserByEmailData, ThrowOnError>): RequestResult<ServiceGetUserByEmailResponses, ServiceGetUserByEmailErrors, ThrowOnError> => (options.client ?? client).get<ServiceGetUserByEmailResponses, ServiceGetUserByEmailErrors, ThrowOnError>({ url: '/v1/service/users', ...options });
+export const serviceGetUserByEmail = <ThrowOnError extends boolean = false>(options: Options<ServiceGetUserByEmailData, ThrowOnError>): RequestResult<ServiceGetUserByEmailResponses, ServiceGetUserByEmailErrors, ThrowOnError> => (options.client ?? client).get<ServiceGetUserByEmailResponses, ServiceGetUserByEmailErrors, ThrowOnError>({
+    security: [{
+            key: 'ServiceLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/service/users',
+    ...options
+});
 
 /**
  * User By Bpguid
  */
-export const serviceGetUserByBpguid = <ThrowOnError extends boolean = false>(options: Options<ServiceGetUserByBpguidData, ThrowOnError>): RequestResult<ServiceGetUserByBpguidResponses, ServiceGetUserByBpguidErrors, ThrowOnError> => (options.client ?? client).get<ServiceGetUserByBpguidResponses, ServiceGetUserByBpguidErrors, ThrowOnError>({ url: '/v1/service/users/{bpguid}', ...options });
+export const serviceGetUserByBpguid = <ThrowOnError extends boolean = false>(options: Options<ServiceGetUserByBpguidData, ThrowOnError>): RequestResult<ServiceGetUserByBpguidResponses, ServiceGetUserByBpguidErrors, ThrowOnError> => (options.client ?? client).get<ServiceGetUserByBpguidResponses, ServiceGetUserByBpguidErrors, ThrowOnError>({
+    security: [{
+            key: 'ServiceLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/service/users/{bpguid}',
+    ...options
+});
 
 /**
  * List Clients
  */
-export const listServiceClients = <ThrowOnError extends boolean = false>(options?: Options<ListServiceClientsData, ThrowOnError>): RequestResult<ListServiceClientsResponses, ListServiceClientsErrors, ThrowOnError> => (options?.client ?? client).get<ListServiceClientsResponses, ListServiceClientsErrors, ThrowOnError>({ url: '/v1/admin/service-clients', ...options });
+export const listServiceClients = <ThrowOnError extends boolean = false>(options?: Options<ListServiceClientsData, ThrowOnError>): RequestResult<ListServiceClientsResponses, ListServiceClientsErrors, ThrowOnError> => (options?.client ?? client).get<ListServiceClientsResponses, ListServiceClientsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/service-clients',
+    ...options
+});
 
 /**
  * Create Client
  */
 export const createServiceClient = <ThrowOnError extends boolean = false>(options: Options<CreateServiceClientData, ThrowOnError>): RequestResult<CreateServiceClientResponses, CreateServiceClientErrors, ThrowOnError> => (options.client ?? client).post<CreateServiceClientResponses, CreateServiceClientErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/service-clients',
     ...options,
     headers: {
@@ -709,17 +1276,38 @@ export const createServiceClient = <ThrowOnError extends boolean = false>(option
 /**
  * Delete Client
  */
-export const deleteServiceClient = <ThrowOnError extends boolean = false>(options: Options<DeleteServiceClientData, ThrowOnError>): RequestResult<DeleteServiceClientResponses, DeleteServiceClientErrors, ThrowOnError> => (options.client ?? client).delete<DeleteServiceClientResponses, DeleteServiceClientErrors, ThrowOnError>({ url: '/v1/admin/service-clients/{service_client_id}', ...options });
+export const deleteServiceClient = <ThrowOnError extends boolean = false>(options: Options<DeleteServiceClientData, ThrowOnError>): RequestResult<DeleteServiceClientResponses, DeleteServiceClientErrors, ThrowOnError> => (options.client ?? client).delete<DeleteServiceClientResponses, DeleteServiceClientErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/service-clients/{service_client_id}',
+    ...options
+});
 
 /**
  * Get Client
  */
-export const getServiceClient = <ThrowOnError extends boolean = false>(options: Options<GetServiceClientData, ThrowOnError>): RequestResult<GetServiceClientResponses, GetServiceClientErrors, ThrowOnError> => (options.client ?? client).get<GetServiceClientResponses, GetServiceClientErrors, ThrowOnError>({ url: '/v1/admin/service-clients/{service_client_id}', ...options });
+export const getServiceClient = <ThrowOnError extends boolean = false>(options: Options<GetServiceClientData, ThrowOnError>): RequestResult<GetServiceClientResponses, GetServiceClientErrors, ThrowOnError> => (options.client ?? client).get<GetServiceClientResponses, GetServiceClientErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/service-clients/{service_client_id}',
+    ...options
+});
 
 /**
  * Update Client
  */
 export const updateServiceClient = <ThrowOnError extends boolean = false>(options: Options<UpdateServiceClientData, ThrowOnError>): RequestResult<UpdateServiceClientResponses, UpdateServiceClientErrors, ThrowOnError> => (options.client ?? client).put<UpdateServiceClientResponses, UpdateServiceClientErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/service-clients/{service_client_id}',
     ...options,
     headers: {
@@ -731,22 +1319,51 @@ export const updateServiceClient = <ThrowOnError extends boolean = false>(option
 /**
  * Preview Lookup
  */
-export const previewServiceLookup = <ThrowOnError extends boolean = false>(options: Options<PreviewServiceLookupData, ThrowOnError>): RequestResult<PreviewServiceLookupResponses, PreviewServiceLookupErrors, ThrowOnError> => (options.client ?? client).get<PreviewServiceLookupResponses, PreviewServiceLookupErrors, ThrowOnError>({ url: '/v1/admin/service-clients/{service_client_id}/lookup', ...options });
+export const previewServiceLookup = <ThrowOnError extends boolean = false>(options: Options<PreviewServiceLookupData, ThrowOnError>): RequestResult<PreviewServiceLookupResponses, PreviewServiceLookupErrors, ThrowOnError> => (options.client ?? client).get<PreviewServiceLookupResponses, PreviewServiceLookupErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/service-clients/{service_client_id}/lookup',
+    ...options
+});
 
 /**
  * List Rows
  */
-export const listOutbox = <ThrowOnError extends boolean = false>(options?: Options<ListOutboxData, ThrowOnError>): RequestResult<ListOutboxResponses, ListOutboxErrors, ThrowOnError> => (options?.client ?? client).get<ListOutboxResponses, ListOutboxErrors, ThrowOnError>({ url: '/v1/admin/outbox', ...options });
+export const listOutbox = <ThrowOnError extends boolean = false>(options?: Options<ListOutboxData, ThrowOnError>): RequestResult<ListOutboxResponses, ListOutboxErrors, ThrowOnError> => (options?.client ?? client).get<ListOutboxResponses, ListOutboxErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/outbox',
+    ...options
+});
 
 /**
  * Summary
  */
-export const outboxSummary = <ThrowOnError extends boolean = false>(options?: Options<OutboxSummaryData, ThrowOnError>): RequestResult<OutboxSummaryResponses, unknown, ThrowOnError> => (options?.client ?? client).get<OutboxSummaryResponses, unknown, ThrowOnError>({ url: '/v1/admin/outbox/summary', ...options });
+export const outboxSummary = <ThrowOnError extends boolean = false>(options?: Options<OutboxSummaryData, ThrowOnError>): RequestResult<OutboxSummaryResponses, OutboxSummaryErrors, ThrowOnError> => (options?.client ?? client).get<OutboxSummaryResponses, OutboxSummaryErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/outbox/summary',
+    ...options
+});
 
 /**
  * Resend Many
  */
 export const resendOutboxRows = <ThrowOnError extends boolean = false>(options: Options<ResendOutboxRowsData, ThrowOnError>): RequestResult<ResendOutboxRowsResponses, ResendOutboxRowsErrors, ThrowOnError> => (options.client ?? client).post<ResendOutboxRowsResponses, ResendOutboxRowsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/outbox/resend',
     ...options,
     headers: {
@@ -758,34 +1375,79 @@ export const resendOutboxRows = <ThrowOnError extends boolean = false>(options: 
 /**
  * Dismiss Row
  */
-export const dismissOutboxRow = <ThrowOnError extends boolean = false>(options: Options<DismissOutboxRowData, ThrowOnError>): RequestResult<DismissOutboxRowResponses, DismissOutboxRowErrors, ThrowOnError> => (options.client ?? client).delete<DismissOutboxRowResponses, DismissOutboxRowErrors, ThrowOnError>({ url: '/v1/admin/outbox/{outbox_id}', ...options });
+export const dismissOutboxRow = <ThrowOnError extends boolean = false>(options: Options<DismissOutboxRowData, ThrowOnError>): RequestResult<DismissOutboxRowResponses, DismissOutboxRowErrors, ThrowOnError> => (options.client ?? client).delete<DismissOutboxRowResponses, DismissOutboxRowErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/outbox/{outbox_id}',
+    ...options
+});
 
 /**
  * Get Row
  */
-export const getOutboxRow = <ThrowOnError extends boolean = false>(options: Options<GetOutboxRowData, ThrowOnError>): RequestResult<GetOutboxRowResponses, GetOutboxRowErrors, ThrowOnError> => (options.client ?? client).get<GetOutboxRowResponses, GetOutboxRowErrors, ThrowOnError>({ url: '/v1/admin/outbox/{outbox_id}', ...options });
+export const getOutboxRow = <ThrowOnError extends boolean = false>(options: Options<GetOutboxRowData, ThrowOnError>): RequestResult<GetOutboxRowResponses, GetOutboxRowErrors, ThrowOnError> => (options.client ?? client).get<GetOutboxRowResponses, GetOutboxRowErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/outbox/{outbox_id}',
+    ...options
+});
 
 /**
  * Resend One
  */
-export const resendOutboxRow = <ThrowOnError extends boolean = false>(options: Options<ResendOutboxRowData, ThrowOnError>): RequestResult<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError> => (options.client ?? client).post<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError>({ url: '/v1/admin/outbox/{outbox_id}/resend', ...options });
+export const resendOutboxRow = <ThrowOnError extends boolean = false>(options: Options<ResendOutboxRowData, ThrowOnError>): RequestResult<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError> => (options.client ?? client).post<ResendOutboxRowResponses, ResendOutboxRowErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/outbox/{outbox_id}/resend',
+    ...options
+});
 
 /**
  * Get Current
  */
-export const getCurrentPortalCycle = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentPortalCycleData, ThrowOnError>): RequestResult<GetCurrentPortalCycleResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetCurrentPortalCycleResponses, unknown, ThrowOnError>({ url: '/v1/cycles/current', ...options });
+export const getCurrentPortalCycle = <ThrowOnError extends boolean = false>(options?: Options<GetCurrentPortalCycleData, ThrowOnError>): RequestResult<GetCurrentPortalCycleResponses, GetCurrentPortalCycleErrors, ThrowOnError> => (options?.client ?? client).get<GetCurrentPortalCycleResponses, GetCurrentPortalCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/cycles/current',
+    ...options
+});
 
 /**
  * List Cycles
  *
  * Newest first by default.
  */
-export const listPortalCycles = <ThrowOnError extends boolean = false>(options?: Options<ListPortalCyclesData, ThrowOnError>): RequestResult<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError> => (options?.client ?? client).get<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError>({ url: '/v1/admin/cycles', ...options });
+export const listPortalCycles = <ThrowOnError extends boolean = false>(options?: Options<ListPortalCyclesData, ThrowOnError>): RequestResult<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError> => (options?.client ?? client).get<ListPortalCyclesResponses, ListPortalCyclesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/cycles',
+    ...options
+});
 
 /**
  * Create Cycle
  */
 export const createPortalCycle = <ThrowOnError extends boolean = false>(options: Options<CreatePortalCycleData, ThrowOnError>): RequestResult<CreatePortalCycleResponses, CreatePortalCycleErrors, ThrowOnError> => (options.client ?? client).post<CreatePortalCycleResponses, CreatePortalCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/cycles',
     ...options,
     headers: {
@@ -797,17 +1459,38 @@ export const createPortalCycle = <ThrowOnError extends boolean = false>(options:
 /**
  * Delete Cycle
  */
-export const deletePortalCycle = <ThrowOnError extends boolean = false>(options: Options<DeletePortalCycleData, ThrowOnError>): RequestResult<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError> => (options.client ?? client).delete<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError>({ url: '/v1/admin/cycles/{cycle_id}', ...options });
+export const deletePortalCycle = <ThrowOnError extends boolean = false>(options: Options<DeletePortalCycleData, ThrowOnError>): RequestResult<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError> => (options.client ?? client).delete<DeletePortalCycleResponses, DeletePortalCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/cycles/{cycle_id}',
+    ...options
+});
 
 /**
  * Get Cycle
  */
-export const getPortalCycle = <ThrowOnError extends boolean = false>(options: Options<GetPortalCycleData, ThrowOnError>): RequestResult<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError> => (options.client ?? client).get<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError>({ url: '/v1/admin/cycles/{cycle_id}', ...options });
+export const getPortalCycle = <ThrowOnError extends boolean = false>(options: Options<GetPortalCycleData, ThrowOnError>): RequestResult<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError> => (options.client ?? client).get<GetPortalCycleResponses, GetPortalCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/cycles/{cycle_id}',
+    ...options
+});
 
 /**
  * Update Cycle
  */
 export const updatePortalCycle = <ThrowOnError extends boolean = false>(options: Options<UpdatePortalCycleData, ThrowOnError>): RequestResult<UpdatePortalCycleResponses, UpdatePortalCycleErrors, ThrowOnError> => (options.client ?? client).put<UpdatePortalCycleResponses, UpdatePortalCycleErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/cycles/{cycle_id}',
     ...options,
     headers: {
@@ -821,7 +1504,15 @@ export const updatePortalCycle = <ThrowOnError extends boolean = false>(options:
  *
  * Newest first by default. Searching for a person lists their answers in every cycle. `q` isn't used.
  */
-export const listBmpFormResponses = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormResponsesData, ThrowOnError>): RequestResult<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses', ...options });
+export const listBmpFormResponses = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormResponsesData, ThrowOnError>): RequestResult<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormResponsesResponses, ListBmpFormResponsesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/responses',
+    ...options
+});
 
 /**
  * Export Csv
@@ -829,7 +1520,15 @@ export const listBmpFormResponses = <ThrowOnError extends boolean = false>(optio
  * One entry's answers in one cycle, oldest first: who and when, then one column per question
  * across every form version answered that cycle (files and grouped answers as JSON).
  */
-export const exportBmpFormResponses = <ThrowOnError extends boolean = false>(options: Options<ExportBmpFormResponsesData, ThrowOnError>): RequestResult<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError> => (options.client ?? client).get<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/export.csv', ...options });
+export const exportBmpFormResponses = <ThrowOnError extends boolean = false>(options: Options<ExportBmpFormResponsesData, ThrowOnError>): RequestResult<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError> => (options.client ?? client).get<ExportBmpFormResponsesResponses, ExportBmpFormResponsesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/responses/export.csv',
+    ...options
+});
 
 /**
  * Delete Response
@@ -837,19 +1536,43 @@ export const exportBmpFormResponses = <ThrowOnError extends boolean = false>(opt
  * The person can then send a new answer this cycle (with a new Status ID). The files uploaded
  * with the submission are deleted with it.
  */
-export const deleteBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormResponseData, ThrowOnError>): RequestResult<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/{response_id}', ...options });
+export const deleteBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormResponseData, ThrowOnError>): RequestResult<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponseResponses, DeleteBmpFormResponseErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/responses/{response_id}',
+    ...options
+});
 
 /**
  * Get Response
  */
-export const getBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormResponseData, ThrowOnError>): RequestResult<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/responses/{response_id}', ...options });
+export const getBmpFormResponse = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormResponseData, ThrowOnError>): RequestResult<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponseResponses, GetBmpFormResponseErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/responses/{response_id}',
+    ...options
+});
 
 /**
  * Profile Fields
  *
  * What a question can be filled in from ("Fill from profile" in the builder).
  */
-export const listBmpFormProfileFields = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormProfileFieldsData, ThrowOnError>): RequestResult<ListBmpFormProfileFieldsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListBmpFormProfileFieldsResponses, unknown, ThrowOnError>({ url: '/v1/admin/bmpforms/profile-fields', ...options });
+export const listBmpFormProfileFields = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormProfileFieldsData, ThrowOnError>): RequestResult<ListBmpFormProfileFieldsResponses, ListBmpFormProfileFieldsErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormProfileFieldsResponses, ListBmpFormProfileFieldsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/profile-fields',
+    ...options
+});
 
 /**
  * Salesforce Objects
@@ -857,28 +1580,60 @@ export const listBmpFormProfileFields = <ThrowOnError extends boolean = false>(o
  * The Salesforce objects a form's answers can be saved to (records can be created in them).
  * 503 `salesforce_unavailable` when bmapi-server isn't set up or can't reach Salesforce.
  */
-export const listSalesforceObjects = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforceObjectsData, ThrowOnError>): RequestResult<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError> => (options?.client ?? client).get<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/objects', ...options });
+export const listSalesforceObjects = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforceObjectsData, ThrowOnError>): RequestResult<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError> => (options?.client ?? client).get<ListSalesforceObjectsResponses, ListSalesforceObjectsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/salesforce/objects',
+    ...options
+});
 
 /**
  * Salesforce Object
  *
  * The fields of one Salesforce object that a mapping can write. 404 `not_found` for an unknown object.
  */
-export const getSalesforceObjectFields = <ThrowOnError extends boolean = false>(options: Options<GetSalesforceObjectFieldsData, ThrowOnError>): RequestResult<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError> => (options.client ?? client).get<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/objects/{name}', ...options });
+export const getSalesforceObjectFields = <ThrowOnError extends boolean = false>(options: Options<GetSalesforceObjectFieldsData, ThrowOnError>): RequestResult<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError> => (options.client ?? client).get<GetSalesforceObjectFieldsResponses, GetSalesforceObjectFieldsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/salesforce/objects/{name}',
+    ...options
+});
 
 /**
  * Salesforce Portal Values
  *
  * What a mapping row can take from the portal itself (source "portal").
  */
-export const listSalesforcePortalValues = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforcePortalValuesData, ThrowOnError>): RequestResult<ListSalesforcePortalValuesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListSalesforcePortalValuesResponses, unknown, ThrowOnError>({ url: '/v1/admin/bmpforms/salesforce/portal-values', ...options });
+export const listSalesforcePortalValues = <ThrowOnError extends boolean = false>(options?: Options<ListSalesforcePortalValuesData, ThrowOnError>): RequestResult<ListSalesforcePortalValuesResponses, ListSalesforcePortalValuesErrors, ThrowOnError> => (options?.client ?? client).get<ListSalesforcePortalValuesResponses, ListSalesforcePortalValuesErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/salesforce/portal-values',
+    ...options
+});
 
 /**
  * List Forms
  *
  * Most recently changed first by default. `q` searches the title.
  */
-export const listBmpForms = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormsData, ThrowOnError>): RequestResult<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms', ...options });
+export const listBmpForms = <ThrowOnError extends boolean = false>(options?: Options<ListBmpFormsData, ThrowOnError>): RequestResult<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError> => (options?.client ?? client).get<ListBmpFormsResponses, ListBmpFormsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms',
+    ...options
+});
 
 /**
  * Create Form
@@ -886,6 +1641,11 @@ export const listBmpForms = <ThrowOnError extends boolean = false>(options?: Opt
  * A new form, empty or imported from a SurveyJS JSON file. At any time.
  */
 export const createBmpForm = <ThrowOnError extends boolean = false>(options: Options<CreateBmpFormData, ThrowOnError>): RequestResult<CreateBmpFormResponses, CreateBmpFormErrors, ThrowOnError> => (options.client ?? client).post<CreateBmpFormResponses, CreateBmpFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/bmpforms',
     ...options,
     headers: {
@@ -899,12 +1659,28 @@ export const createBmpForm = <ThrowOnError extends boolean = false>(options: Opt
  *
  * Refused while the form is locked, while a forms-list entry shows it, or once any answer was given on it.
  */
-export const deleteBmpForm = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormData, ThrowOnError>): RequestResult<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}', ...options });
+export const deleteBmpForm = <ThrowOnError extends boolean = false>(options: Options<DeleteBmpFormData, ThrowOnError>): RequestResult<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError> => (options.client ?? client).delete<DeleteBmpFormResponses, DeleteBmpFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}',
+    ...options
+});
 
 /**
  * Get Form
  */
-export const getBmpForm = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormData, ThrowOnError>): RequestResult<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}', ...options });
+export const getBmpForm = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormData, ThrowOnError>): RequestResult<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormResponses, GetBmpFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}',
+    ...options
+});
 
 /**
  * Rename Form
@@ -912,6 +1688,11 @@ export const getBmpForm = <ThrowOnError extends boolean = false>(options: Option
  * Changes the form's name in the builder's list only, not the title respondents see.
  */
 export const renameBmpForm = <ThrowOnError extends boolean = false>(options: Options<RenameBmpFormData, ThrowOnError>): RequestResult<RenameBmpFormResponses, RenameBmpFormErrors, ThrowOnError> => (options.client ?? client).patch<RenameBmpFormResponses, RenameBmpFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/bmpforms/{form_id}',
     ...options,
     headers: {
@@ -926,7 +1707,15 @@ export const renameBmpForm = <ThrowOnError extends boolean = false>(options: Opt
  * A copy with the same questions and images, called "Copy of …", with its own history.
  * At any time, including while the original is open for answers.
  */
-export const cloneBmpForm = <ThrowOnError extends boolean = false>(options: Options<CloneBmpFormData, ThrowOnError>): RequestResult<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError> => (options.client ?? client).post<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/clone', ...options });
+export const cloneBmpForm = <ThrowOnError extends boolean = false>(options: Options<CloneBmpFormData, ThrowOnError>): RequestResult<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError> => (options.client ?? client).post<CloneBmpFormResponses, CloneBmpFormErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}/clone',
+    ...options
+});
 
 /**
  * Save Definition
@@ -934,6 +1723,11 @@ export const cloneBmpForm = <ThrowOnError extends boolean = false>(options: Opti
  * The builder's autosave of the questions. 409 `form_locked` while the form is open for answers.
  */
 export const saveBmpFormDefinition = <ThrowOnError extends boolean = false>(options: Options<SaveBmpFormDefinitionData, ThrowOnError>): RequestResult<SaveBmpFormDefinitionResponses, SaveBmpFormDefinitionErrors, ThrowOnError> => (options.client ?? client).put<SaveBmpFormDefinitionResponses, SaveBmpFormDefinitionErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/bmpforms/{form_id}/definition',
     ...options,
     headers: {
@@ -947,19 +1741,43 @@ export const saveBmpFormDefinition = <ThrowOnError extends boolean = false>(opti
  *
  * Newest first.
  */
-export const listBmpFormVersions = <ThrowOnError extends boolean = false>(options: Options<ListBmpFormVersionsData, ThrowOnError>): RequestResult<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError> => (options.client ?? client).get<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions', ...options });
+export const listBmpFormVersions = <ThrowOnError extends boolean = false>(options: Options<ListBmpFormVersionsData, ThrowOnError>): RequestResult<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError> => (options.client ?? client).get<ListBmpFormVersionsResponses, ListBmpFormVersionsErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}/versions',
+    ...options
+});
 
 /**
  * Get Version
  */
-export const getBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormVersionData, ThrowOnError>): RequestResult<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}', ...options });
+export const getBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormVersionData, ThrowOnError>): RequestResult<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormVersionResponses, GetBmpFormVersionErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}',
+    ...options
+});
 
 /**
  * Restore Version
  *
  * Puts an earlier version's questions back (the name stays). Refused while locked.
  */
-export const restoreBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<RestoreBmpFormVersionData, ThrowOnError>): RequestResult<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).post<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError>({ url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}/restore', ...options });
+export const restoreBmpFormVersion = <ThrowOnError extends boolean = false>(options: Options<RestoreBmpFormVersionData, ThrowOnError>): RequestResult<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError> => (options.client ?? client).post<RestoreBmpFormVersionResponses, RestoreBmpFormVersionErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/admin/bmpforms/{form_id}/versions/{version_id}/restore',
+    ...options
+});
 
 /**
  * Upload Image
@@ -969,6 +1787,11 @@ export const restoreBmpFormVersion = <ThrowOnError extends boolean = false>(opti
  */
 export const uploadBmpFormImage = <ThrowOnError extends boolean = false>(options: Options<UploadBmpFormImageData, ThrowOnError>): RequestResult<UploadBmpFormImageResponses, UploadBmpFormImageErrors, ThrowOnError> => (options.client ?? client).post<UploadBmpFormImageResponses, UploadBmpFormImageErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/admin/bmpforms/{form_id}/files',
     ...options,
     headers: {
@@ -982,21 +1805,62 @@ export const uploadBmpFormImage = <ThrowOnError extends boolean = false>(options
  *
  * Also when the form is closed, so the page can show this cycle's answer read-only.
  */
-export const getBmpFormToFill = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormToFillData, ThrowOnError>): RequestResult<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError>({ url: '/v1/bmpforms/entries/{entry_id}', ...options });
+export const getBmpFormToFill = <ThrowOnError extends boolean = false>(options: Options<GetBmpFormToFillData, ThrowOnError>): RequestResult<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError> => (options.client ?? client).get<GetBmpFormToFillResponses, GetBmpFormToFillErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/bmpforms/entries/{entry_id}',
+    ...options
+});
 
 /**
  * Last Cycle
  *
  * For "Start from last cycle's answers". Nothing is saved: the person checks it and sends it.
  */
-export const getMyLastCycleBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<GetMyLastCycleBmpFormAnswerData, ThrowOnError>): RequestResult<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).get<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError>({ url: '/v1/bmpforms/entries/{entry_id}/responses/last-cycle', ...options });
+export const getMyLastCycleBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<GetMyLastCycleBmpFormAnswerData, ThrowOnError>): RequestResult<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).get<GetMyLastCycleBmpFormAnswerResponses, GetMyLastCycleBmpFormAnswerErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/bmpforms/entries/{entry_id}/responses/last-cycle',
+    ...options
+});
 
 /**
  * My Answers
  *
- * For My History. A login without an account has none. The answers themselves aren't sent.
+ * For My Burning Man. A login without an account has none. The answers themselves aren't sent.
  */
-export const listMyBmpFormAnswers = <ThrowOnError extends boolean = false>(options?: Options<ListMyBmpFormAnswersData, ThrowOnError>): RequestResult<ListMyBmpFormAnswersResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListMyBmpFormAnswersResponses, unknown, ThrowOnError>({ url: '/v1/bmpforms/responses/mine', ...options });
+export const listMyBmpFormAnswers = <ThrowOnError extends boolean = false>(options?: Options<ListMyBmpFormAnswersData, ThrowOnError>): RequestResult<ListMyBmpFormAnswersResponses, ListMyBmpFormAnswersErrors, ThrowOnError> => (options?.client ?? client).get<ListMyBmpFormAnswersResponses, ListMyBmpFormAnswersErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/bmpforms/responses/mine',
+    ...options
+});
+
+/**
+ * My Answer
+ *
+ * One of the person's own answers, any cycle, to show read-only (My Burning Man). Shown on the form
+ * as it was when they answered, even if it has changed since or the entry is no longer published.
+ * Someone else's answer is 404, like one that doesn't exist.
+ */
+export const getMyBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<GetMyBmpFormAnswerData, ThrowOnError>): RequestResult<GetMyBmpFormAnswerResponses, GetMyBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).get<GetMyBmpFormAnswerResponses, GetMyBmpFormAnswerErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/bmpforms/responses/mine/{response_id}',
+    ...options
+});
 
 /**
  * Send Answer
@@ -1009,6 +1873,11 @@ export const listMyBmpFormAnswers = <ThrowOnError extends boolean = false>(optio
  * when the answer breaks the form's own rules (answer_rules.py).
  */
 export const sendMyBmpFormAnswer = <ThrowOnError extends boolean = false>(options: Options<SendMyBmpFormAnswerData, ThrowOnError>): RequestResult<SendMyBmpFormAnswerResponses, SendMyBmpFormAnswerErrors, ThrowOnError> => (options.client ?? client).put<SendMyBmpFormAnswerResponses, SendMyBmpFormAnswerErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/bmpforms/entries/{entry_id}/responses/current',
     ...options,
     headers: {
@@ -1025,6 +1894,11 @@ export const sendMyBmpFormAnswer = <ThrowOnError extends boolean = false>(option
  */
 export const uploadBmpFormAnswerFile = <ThrowOnError extends boolean = false>(options: Options<UploadBmpFormAnswerFileData, ThrowOnError>): RequestResult<UploadBmpFormAnswerFileResponses, UploadBmpFormAnswerFileErrors, ThrowOnError> => (options.client ?? client).post<UploadBmpFormAnswerFileResponses, UploadBmpFormAnswerFileErrors, ThrowOnError>({
     ...formDataBodySerializer,
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/v1/bmpforms/entries/{entry_id}/files',
     ...options,
     headers: {
@@ -1040,4 +1914,12 @@ export const uploadBmpFormAnswerFile = <ThrowOnError extends boolean = false>(op
  * A respondent's file: a login, as its uploader or a forms admin. Images are shown in the browser;
  * every other file is downloaded.
  */
-export const downloadBmpFormFile = <ThrowOnError extends boolean = false>(options: Options<DownloadBmpFormFileData, ThrowOnError>): RequestResult<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError> => (options.client ?? client).get<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError>({ url: '/v1/bmpforms/files/{file_id}', ...options });
+export const downloadBmpFormFile = <ThrowOnError extends boolean = false>(options: Options<DownloadBmpFormFileData, ThrowOnError>): RequestResult<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError> => (options.client ?? client).get<DownloadBmpFormFileResponses, DownloadBmpFormFileErrors, ThrowOnError>({
+    security: [{
+            key: 'OktaLogin',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/v1/bmpforms/files/{file_id}',
+    ...options
+});
