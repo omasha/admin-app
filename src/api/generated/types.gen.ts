@@ -6266,7 +6266,7 @@ export type MigrateMeData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/v1/migration/me';
+    url: '/v1/me/migration';
 };
 
 export type MigrateMeErrors = {
@@ -6311,60 +6311,11 @@ export type MigrateMeResponses = {
 
 export type MigrateMeResponse = MigrateMeResponses[keyof MigrateMeResponses];
 
-export type GetMyProfileData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/v1/profile';
-};
-
-export type GetMyProfileErrors = {
-    /**
-     * Bad Request
-     */
-    400: ProblemDetails;
-    /**
-     * Unauthorized
-     */
-    401: ProblemDetails;
-    /**
-     * Forbidden
-     */
-    403: ProblemDetails;
-    /**
-     * Not Found
-     */
-    404: ProblemDetails;
-    /**
-     * Conflict
-     */
-    409: ProblemDetails;
-    /**
-     * Unprocessable Content
-     */
-    422: ProblemDetails;
-    /**
-     * Service Unavailable
-     */
-    503: ProblemDetails;
-};
-
-export type GetMyProfileError = GetMyProfileErrors[keyof GetMyProfileErrors];
-
-export type GetMyProfileResponses = {
-    /**
-     * Successful Response
-     */
-    200: MyProfile;
-};
-
-export type GetMyProfileResponse = GetMyProfileResponses[keyof GetMyProfileResponses];
-
 export type SignUpData = {
     body: SignupIn;
     path?: never;
     query?: never;
-    url: '/v1/profile';
+    url: '/v1/signup';
 };
 
 export type SignUpErrors = {
@@ -6409,11 +6360,60 @@ export type SignUpResponses = {
 
 export type SignUpResponse = SignUpResponses[keyof SignUpResponses];
 
+export type GetMyProfileData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/profile';
+};
+
+export type GetMyProfileErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Conflict
+     */
+    409: ProblemDetails;
+    /**
+     * Unprocessable Content
+     */
+    422: ProblemDetails;
+    /**
+     * Service Unavailable
+     */
+    503: ProblemDetails;
+};
+
+export type GetMyProfileError = GetMyProfileErrors[keyof GetMyProfileErrors];
+
+export type GetMyProfileResponses = {
+    /**
+     * Successful Response
+     */
+    200: MyProfile;
+};
+
+export type GetMyProfileResponse = GetMyProfileResponses[keyof GetMyProfileResponses];
+
 export type UpdateMyProfileData = {
     body: ProfileFields;
     path?: never;
     query?: never;
-    url: '/v1/profile';
+    url: '/v1/me/profile';
 };
 
 export type UpdateMyProfileErrors = {
@@ -6462,7 +6462,7 @@ export type CheckAddressData = {
     body: AddressIn;
     path?: never;
     query?: never;
-    url: '/v1/profile/address-check';
+    url: '/v1/address-check';
 };
 
 export type CheckAddressErrors = {
@@ -6515,7 +6515,7 @@ export type FlagMyAccountForDeletionData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/v1/profile/flag-delete';
+    url: '/v1/me/flag-delete';
 };
 
 export type FlagMyAccountForDeletionErrors = {
@@ -7893,7 +7893,7 @@ export type ListLowIncomeApplicationsData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/v1/forms/low-income';
+    url: '/v1/me/low-income-applications';
 };
 
 export type ListLowIncomeApplicationsErrors = {
@@ -7949,7 +7949,7 @@ export type CancelLowIncomeApplicationData = {
         sfid: string;
     };
     query?: never;
-    url: '/v1/forms/low-income/{sfid}/cancel';
+    url: '/v1/me/low-income-applications/{sfid}/cancel';
 };
 
 export type CancelLowIncomeApplicationErrors = {
@@ -8159,7 +8159,7 @@ export type ListEmbeddedFormsData = {
          */
         q?: string | null;
     };
-    url: '/v1/admin/embedded-forms';
+    url: '/v1/admin/forms';
 };
 
 export type ListEmbeddedFormsErrors = {
@@ -8208,7 +8208,7 @@ export type CreateEmbeddedFormData = {
     body: EmbeddedFormIn;
     path?: never;
     query?: never;
-    url: '/v1/admin/embedded-forms';
+    url: '/v1/admin/forms';
 };
 
 export type CreateEmbeddedFormErrors = {
@@ -8262,7 +8262,7 @@ export type DeleteEmbeddedFormData = {
         form_id: number;
     };
     query?: never;
-    url: '/v1/admin/embedded-forms/{form_id}';
+    url: '/v1/admin/forms/{form_id}';
 };
 
 export type DeleteEmbeddedFormErrors = {
@@ -8316,7 +8316,7 @@ export type GetEmbeddedFormData = {
         form_id: number;
     };
     query?: never;
-    url: '/v1/admin/embedded-forms/{form_id}';
+    url: '/v1/admin/forms/{form_id}';
 };
 
 export type GetEmbeddedFormErrors = {
@@ -8370,7 +8370,7 @@ export type UpdateEmbeddedFormData = {
         form_id: number;
     };
     query?: never;
-    url: '/v1/admin/embedded-forms/{form_id}';
+    url: '/v1/admin/forms/{form_id}';
 };
 
 export type UpdateEmbeddedFormErrors = {
@@ -8419,7 +8419,7 @@ export type ListAffiliationsData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/v1/affiliations';
+    url: '/v1/me/affiliations';
 };
 
 export type ListAffiliationsErrors = {
@@ -10824,7 +10824,7 @@ export type ListMyBmpFormAnswersData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/v1/bmpforms/responses/mine';
+    url: '/v1/me/form-responses';
 };
 
 export type ListMyBmpFormAnswersErrors = {
@@ -10878,7 +10878,7 @@ export type GetMyBmpFormAnswerData = {
         response_id: number;
     };
     query?: never;
-    url: '/v1/bmpforms/responses/mine/{response_id}';
+    url: '/v1/me/form-responses/{response_id}';
 };
 
 export type GetMyBmpFormAnswerErrors = {

@@ -659,8 +659,23 @@ export const migrateMe = <ThrowOnError extends boolean = false>(options?: Option
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/migration/me',
+    url: '/v1/me/migration',
     ...options
+});
+
+/**
+ * Sign Up
+ *
+ * Create an account: a new bpguid, the `users` row, the profile, and the Okta account (which
+ * emails the person a link to set their password). No login needed; Turnstile instead.
+ */
+export const signUp = <ThrowOnError extends boolean = false>(options: Options<SignUpData, ThrowOnError>): RequestResult<SignUpResponses, SignUpErrors, ThrowOnError> => (options.client ?? client).post<SignUpResponses, SignUpErrors, ThrowOnError>({
+    url: '/v1/signup',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -672,23 +687,8 @@ export const getMyProfile = <ThrowOnError extends boolean = false>(options?: Opt
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/profile',
+    url: '/v1/me/profile',
     ...options
-});
-
-/**
- * Sign Up
- *
- * Create an account: a new bpguid, the `users` row, the profile, and the Okta account (which
- * emails the person a link to set their password). No login needed; Turnstile instead.
- */
-export const signUp = <ThrowOnError extends boolean = false>(options: Options<SignUpData, ThrowOnError>): RequestResult<SignUpResponses, SignUpErrors, ThrowOnError> => (options.client ?? client).post<SignUpResponses, SignUpErrors, ThrowOnError>({
-    url: '/v1/profile',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
 });
 
 /**
@@ -703,7 +703,7 @@ export const updateMyProfile = <ThrowOnError extends boolean = false>(options: O
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/profile',
+    url: '/v1/me/profile',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -718,7 +718,7 @@ export const updateMyProfile = <ThrowOnError extends boolean = false>(options: O
  * before signup or saving. Nothing is saved. No login needed (signup uses it).
  */
 export const checkAddress = <ThrowOnError extends boolean = false>(options: Options<CheckAddressData, ThrowOnError>): RequestResult<CheckAddressResponses, CheckAddressErrors, ThrowOnError> => (options.client ?? client).post<CheckAddressResponses, CheckAddressErrors, ThrowOnError>({
-    url: '/v1/profile/address-check',
+    url: '/v1/address-check',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -738,7 +738,7 @@ export const flagMyAccountForDeletion = <ThrowOnError extends boolean = false>(o
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/profile/flag-delete',
+    url: '/v1/me/flag-delete',
     ...options
 });
 
@@ -1090,7 +1090,7 @@ export const listLowIncomeApplications = <ThrowOnError extends boolean = false>(
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/forms/low-income',
+    url: '/v1/me/low-income-applications',
     ...options
 });
 
@@ -1103,7 +1103,7 @@ export const cancelLowIncomeApplication = <ThrowOnError extends boolean = false>
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/forms/low-income/{sfid}/cancel',
+    url: '/v1/me/low-income-applications/{sfid}/cancel',
     ...options
 });
 
@@ -1136,7 +1136,7 @@ export const listEmbeddedForms = <ThrowOnError extends boolean = false>(options?
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/admin/embedded-forms',
+    url: '/v1/admin/forms',
     ...options
 });
 
@@ -1149,7 +1149,7 @@ export const createEmbeddedForm = <ThrowOnError extends boolean = false>(options
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/admin/embedded-forms',
+    url: '/v1/admin/forms',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1168,7 +1168,7 @@ export const deleteEmbeddedForm = <ThrowOnError extends boolean = false>(options
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/admin/embedded-forms/{form_id}',
+    url: '/v1/admin/forms/{form_id}',
     ...options
 });
 
@@ -1181,7 +1181,7 @@ export const getEmbeddedForm = <ThrowOnError extends boolean = false>(options: O
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/admin/embedded-forms/{form_id}',
+    url: '/v1/admin/forms/{form_id}',
     ...options
 });
 
@@ -1196,7 +1196,7 @@ export const updateEmbeddedForm = <ThrowOnError extends boolean = false>(options
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/admin/embedded-forms/{form_id}',
+    url: '/v1/admin/forms/{form_id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1213,7 +1213,7 @@ export const listAffiliations = <ThrowOnError extends boolean = false>(options?:
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/affiliations',
+    url: '/v1/me/affiliations',
     ...options
 });
 
@@ -1841,7 +1841,7 @@ export const listMyBmpFormAnswers = <ThrowOnError extends boolean = false>(optio
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/bmpforms/responses/mine',
+    url: '/v1/me/form-responses',
     ...options
 });
 
@@ -1858,7 +1858,7 @@ export const getMyBmpFormAnswer = <ThrowOnError extends boolean = false>(options
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/v1/bmpforms/responses/mine/{response_id}',
+    url: '/v1/me/form-responses/{response_id}',
     ...options
 });
 
