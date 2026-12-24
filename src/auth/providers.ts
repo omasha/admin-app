@@ -27,6 +27,7 @@ export const resourcePermission: Record<string, Needs> = {
   cycles: { list: "forms_admin", show: "forms_admin", create: "staff_admin", edit: "staff_admin", delete: "staff_admin" },
   users: { list: "fuser", show: "fuser", edit: "fuser_details" }, // edit: username, email, password (sent to Okta)
   "user-profiles": "fuser_details",
+  "flagged-accounts": "staff_admin", // finishing account deletions
   grants: "staff_admin",
   "service-clients": "staff_admin",
   outbox: "staff_admin", // failed syncs: names, errors from the other system, and resends that write to it

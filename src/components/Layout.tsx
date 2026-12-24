@@ -23,6 +23,7 @@ export const sections = [
   { resource: "bmpforms-responses", label: "Submissions" },
   { resource: "cycles", label: "Cycles" },
   { resource: "users", label: "People" },
+  { resource: "flagged-accounts", label: "Flagged accounts" },
   { resource: "grants", label: "Permissions" },
   { resource: "service-clients", label: "Systems with access" },
   { resource: "outbox", label: "Failed syncs" },

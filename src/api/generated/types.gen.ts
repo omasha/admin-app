@@ -199,6 +199,22 @@ export type AllocatorGroupLink = {
 };
 
 /**
+ * AnonymizeResult
+ */
+export type AnonymizeResult = {
+    /**
+     * Result
+     *
+     * `retrying`: Okta didn't accept it yet, nothing here was changed, and it will be tried again
+     */
+    result: 'anonymized' | 'retrying' | 'failed';
+    /**
+     * Error
+     */
+    error: string | null;
+};
+
+/**
  * AnswerIn
  */
 export type AnswerIn = {
@@ -1156,6 +1172,46 @@ export type FileOut = {
      * Url
      */
     url: string;
+};
+
+/**
+ * FlaggedAccount
+ */
+export type FlaggedAccount = {
+    /**
+     * Id
+     */
+    id: number;
+    /**
+     * Bpguid
+     */
+    bpguid: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Username
+     */
+    username: string;
+    /**
+     * First Name
+     */
+    first_name: string;
+    /**
+     * Last Name
+     */
+    last_name: string;
+    /**
+     * Flagged At
+     *
+     * null: flagged before this was recorded
+     */
+    flagged_at: string | null;
+    /**
+     * null: deactivated in Okta, ready to anonymize
+     */
+    unfinished: UnfinishedStep | null;
 };
 
 /**
@@ -2148,7 +2204,7 @@ export type OutboxOut = {
     /**
      * Action
      */
-    action: 'update' | 'deactivate' | 'profile_changed';
+    action: 'update' | 'deactivate' | 'delete_account' | 'profile_changed';
     /**
      * Status
      */
@@ -2315,6 +2371,20 @@ export type PageEmbeddedFormOut = {
      * Items
      */
     items: Array<EmbeddedFormOut>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
+ * Page[FlaggedAccount]
+ */
+export type PageFlaggedAccount = {
+    /**
+     * Items
+     */
+    items: Array<FlaggedAccount>;
     /**
      * Total
      */
@@ -3126,7 +3196,7 @@ export type ResendFilter = {
     /**
      * Action
      */
-    action?: 'update' | 'deactivate' | 'profile_changed' | null;
+    action?: 'update' | 'deactivate' | 'delete_account' | 'profile_changed' | null;
 };
 
 /**
@@ -3796,6 +3866,28 @@ export type TileGroup = {
      * Locked
      */
     locked: boolean;
+};
+
+/**
+ * UnfinishedStep
+ *
+ * The Okta step didn't work the first time; the job worker retries it, then gives up.
+ */
+export type UnfinishedStep = {
+    /**
+     * Action
+     *
+     * `deactivate`: they may still be able to log in. `delete_account`: staff asked for the details to be removed, and that hasn't happened yet
+     */
+    action: 'deactivate' | 'delete_account';
+    /**
+     * Status
+     */
+    status: 'retrying' | 'failed';
+    /**
+     * Last Error
+     */
+    last_error: string | null;
 };
 
 /**
@@ -7039,6 +7131,134 @@ export type DeleteGrantResponses = {
 
 export type DeleteGrantResponse = DeleteGrantResponses[keyof DeleteGrantResponses];
 
+export type ListFlaggedAccountsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Page
+         *
+         * 1-based page number
+         */
+        page?: number;
+        /**
+         * Per Page
+         *
+         * Items per page (max 100)
+         */
+        per_page?: number;
+        /**
+         * Sort
+         *
+         * Comma-separated fields; a leading minus sorts descending
+         */
+        sort?: string | null;
+        /**
+         * Q
+         *
+         * Free-text search
+         */
+        q?: string | null;
+    };
+    url: '/v1/admin/flagged-accounts';
+};
+
+export type ListFlaggedAccountsErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Conflict
+     */
+    409: ProblemDetails;
+    /**
+     * Unprocessable Content
+     */
+    422: ProblemDetails;
+    /**
+     * Service Unavailable
+     */
+    503: ProblemDetails;
+};
+
+export type ListFlaggedAccountsError = ListFlaggedAccountsErrors[keyof ListFlaggedAccountsErrors];
+
+export type ListFlaggedAccountsResponses = {
+    /**
+     * Successful Response
+     */
+    200: PageFlaggedAccount;
+};
+
+export type ListFlaggedAccountsResponse = ListFlaggedAccountsResponses[keyof ListFlaggedAccountsResponses];
+
+export type AnonymizeUserData = {
+    body?: never;
+    path: {
+        /**
+         * User Id
+         */
+        user_id: number;
+    };
+    query?: never;
+    url: '/v1/admin/users/{user_id}/anonymize';
+};
+
+export type AnonymizeUserErrors = {
+    /**
+     * Bad Request
+     */
+    400: ProblemDetails;
+    /**
+     * Unauthorized
+     */
+    401: ProblemDetails;
+    /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
+     * Not Found
+     */
+    404: ProblemDetails;
+    /**
+     * Conflict
+     */
+    409: ProblemDetails;
+    /**
+     * Unprocessable Content
+     */
+    422: ProblemDetails;
+    /**
+     * Service Unavailable
+     */
+    503: ProblemDetails;
+};
+
+export type AnonymizeUserError = AnonymizeUserErrors[keyof AnonymizeUserErrors];
+
+export type AnonymizeUserResponses = {
+    /**
+     * Successful Response
+     */
+    200: AnonymizeResult;
+};
+
+export type AnonymizeUserResponse = AnonymizeUserResponses[keyof AnonymizeUserResponses];
+
 export type GetPeopleStatsData = {
     body?: never;
     path?: never;
@@ -8941,7 +9161,7 @@ export type ListOutboxData = {
         /**
          * Action
          */
-        action?: 'update' | 'deactivate' | 'profile_changed' | null;
+        action?: 'update' | 'deactivate' | 'delete_account' | 'profile_changed' | null;
         /**
          * User Id
          */
