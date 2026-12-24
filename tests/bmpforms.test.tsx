@@ -60,7 +60,7 @@ describe("BMP Forms", () => {
   it("shows a forms admin only the BMP Forms screens and Embedded forms", async () => {
     as(["forms_admin"]);
     cycles([cycle()]);
-    server.use(http.get(`${API}/v1/admin/embedded-forms`, () => HttpResponse.json({ items: [], total: 0 })));
+    server.use(http.get(`${API}/v1/admin/forms`, () => HttpResponse.json({ items: [], total: 0 })));
     renderAt("/");
     expect(await screen.findByRole("heading", { name: "Embedded forms" })).toBeInTheDocument();
     for (const shown of ["Embedded forms", "BMP Forms", "Submissions", "Cycles"]) {
@@ -163,7 +163,7 @@ describe("Submissions", () => {
     cycles([cycle()]);
     const asked: URL[] = [];
     server.use(
-      http.get(`${API}/v1/admin/embedded-forms`, () => HttpResponse.json({ items: [{ id: 3, title: "DMV 2027" }], total: 1 })),
+      http.get(`${API}/v1/admin/forms`, () => HttpResponse.json({ items: [{ id: 3, title: "DMV 2027" }], total: 1 })),
       http.get(`${API}/v1/admin/bmpforms/responses`, ({ request }) => {
         asked.push(new URL(request.url));
         return HttpResponse.json({ items: [answer], total: 1 });
@@ -198,7 +198,7 @@ describe("Embedded forms: the BMP Forms source", () => {
     cycles([cycle()]);
     forms([form(), form({ id: 2, title: "DMV 2028", entries: [] })]);
     server.use(
-      http.get(`${API}/v1/admin/embedded-forms/3`, () => HttpResponse.json(entry)),
+      http.get(`${API}/v1/admin/forms/3`, () => HttpResponse.json(entry)),
       http.get(`${API}/v1/admin/bmpforms/responses`, () => HttpResponse.json({ items: [], total: answersThisCycle })),
     );
   }
@@ -206,7 +206,7 @@ describe("Embedded forms: the BMP Forms source", () => {
   it("shows the form picker in place of the embed address, and saves the form's id", async () => {
     setup(0);
     let sent: Record<string, unknown> | null = null;
-    server.use(http.put(`${API}/v1/admin/embedded-forms/3`, async ({ request }) => {
+    server.use(http.put(`${API}/v1/admin/forms/3`, async ({ request }) => {
       sent = (await request.json()) as Record<string, unknown>;
       return HttpResponse.json(entry);
     }));
