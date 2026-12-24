@@ -18,6 +18,7 @@ import { SubmissionList } from "./pages/bmpforms/submissions";
 import { CycleForm, CycleList } from "./pages/cycles";
 import { ContentBlockForm, ContentBlockList } from "./pages/contentBlocks";
 import { EmbeddedFormForm, EmbeddedFormList } from "./pages/embeddedForms";
+import { FlaggedAccountList } from "./pages/flaggedAccounts";
 import { GrantCreate, GrantList } from "./pages/grants";
 import { ServiceClientForm, ServiceClientList } from "./pages/serviceClients";
 import { OutboxList } from "./pages/outbox";
@@ -73,6 +74,7 @@ export function App() {
           { name: "users", list: "/users", show: "/users/show/:id", edit: "/users/edit/:id" },
           { name: "user-profiles" },
           { name: "grants", list: "/grants", create: "/grants/create" },
+          { name: "flagged-accounts", list: "/flagged-accounts" },
           { name: "stats", list: "/stats" },
           { name: "outbox", list: "/outbox" },
           { name: "bmpforms", list: "/bmpforms", edit: "/bmpforms/edit/:id" },
@@ -123,6 +125,9 @@ export function App() {
               <Route element={<Guarded resource="grants" action="create" />}>
                 <Route path="create" element={<GrantCreate />} />
               </Route>
+            </Route>
+            <Route path="/flagged-accounts" element={<Guarded resource="flagged-accounts" action="list" />}>
+              <Route index element={<FlaggedAccountList />} />
             </Route>
             <Route path="/outbox" element={<Guarded resource="outbox" action="list" />}>
               <Route index element={<OutboxList />} />

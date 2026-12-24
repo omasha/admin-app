@@ -103,6 +103,11 @@ export const resources: Record<string, ResourceCalls> = {
     remove: asCall(sdk.deleteServiceClient),
     idParam: "service_client_id",
   },
+  // People who asked to be deleted. Removing their details has its own call (src/api/flaggedAccounts.ts).
+  "flagged-accounts": {
+    list: asCall(sdk.listFlaggedAccounts),
+    idParam: "user_id",
+  },
   // Failed syncs to Okta and Salesforce: look, and dismiss. Resend has its own calls (src/api/outbox.ts).
   outbox: {
     list: asCall(sdk.listOutbox),

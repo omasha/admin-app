@@ -83,6 +83,7 @@ src/
   pages/serviceClients.tsx  Systems with access: register an Okta app (client ID, name, what it may do), switch it
                           on or off, delete it, and "Try a lookup": an email or bpguid shows what the system would
                           receive, address fields included (staff admins). Only records it in the API; the Okta side is made in Okta
+  pages/flaggedAccounts.tsx  People who asked for their account to be deleted, and "Remove details" to finish it (staff admins)
   pages/outbox.tsx        Failed syncs: the outbox's failed rows, Resend (one, or all for a system), Dismiss, and the menu badge (staff admins)
   pages/bmpforms/          BMP Forms (../surveyjs/BMPFORMS_PLAN.md), forms admins:
     list.tsx              the builder's forms: new, import a JSON file, clone, "Locked" while open for answers

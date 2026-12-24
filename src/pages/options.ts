@@ -60,6 +60,7 @@ export const outboxTargets = [
 export const outboxActions = [
   { value: "update", label: "update the account" },
   { value: "deactivate", label: "deactivate the account" },
+  { value: "delete_account", label: "deactivate the account, then remove their details here" },
   { value: "profile_changed", label: "tell it the profile changed" },
 ] satisfies Option<OutboxOut["action"]>[];
 
